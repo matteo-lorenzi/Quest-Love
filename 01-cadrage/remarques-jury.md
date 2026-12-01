@@ -3,7 +3,8 @@
 > Toutes les remarques reçues de l'encadrant (Yannis Delmas) et, à terme, du jury : par courriel, en cours ou en soutenance. Chaque remarque est datée, rattachée à sa source et suivie jusqu'à sa résolution.
 > Ce document ne fixe aucune règle : une remarque qui change une règle est d'abord reportée dans le cadrage, puis marquée « traitée » ici avec le renvoi.
 >
-> **Version 1.1 — 14 octobre 2026.** Ajout des réponses du cours du 14/10 ; remarques 07-2 à 07-4 retenues pour les prochains projets.
+> **Version 1.2 — 1er décembre 2026.** Décision du 01/12 sur la refonte graphique.
+> Version 1.1 du 14 octobre 2026 : réponses du cours du 14/10 ; remarques 07-2 à 07-4 retenues pour les prochains projets.
 > Version 1.0 du 14 octobre 2026 : remarques des courriels du 17/09, du 18/09, du 07/10 et du 12/10/2026.
 
 ## Comment tenir ce document
@@ -18,7 +19,7 @@
 | Statut | Nombre |
 |---|---|
 | Ouvertes | 0 |
-| En cours | 2 |
+| En cours | 3 |
 | Traitées | 17 |
 | Retenues pour les prochains projets | 3 |
 
@@ -72,6 +73,12 @@ Points positifs relevés : le projet est clair ; le MVP est bien décrit et la r
 | 14-1 | L'encadrant a accès au dépôt GitHub. | Traitée | Doc technique § 6.4 ; ferme 12-2. |
 | 14-2 | L'outil d'administration de base sur Azrael est phpMyAdmin. | Traitée | Doc technique § 6.3. |
 | 14-3 | Il n'y a pas vraiment de planning à suivre : le plus important est de faire des retours réguliers (checkpoints) aux enseignants. | Traitée | Cadrage § 12 (statut du rétroplanning, checkpoints) et § 3 (schéma présenté à un checkpoint) ; ferme 12-6. |
+
+## Séance de conception du 01/12/2026 (décision du binôme)
+
+| # | Remarque | Statut | Réponse |
+|---|---|---|---|
+| 01-1 | Changement de périmètre de lot : la refonte graphique s'intercale entre le lot 1 et le lot 2, en deux phases (Figma, puis CSS) ; elle reprend la finition graphique du lot 3, les avatars graphiques y restent. La phase CSS se termine avant le gel du code du dimanche 13 décembre ; le lot 2 ne passe qu'ensuite. | En cours | Cadrage V2.19, § 11, § 12 et § 16 ; spec #132. Courriel de confirmation à l'encadrant à envoyer (cadrage § 12, décision structurante). |
 
 ## Questions de jury anticipées
 

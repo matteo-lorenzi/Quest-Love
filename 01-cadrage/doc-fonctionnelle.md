@@ -328,7 +328,7 @@ Schéma des enchaînements entre écrans, à l'échelle de l'application. Détai
 - Catégories et filtres
 - Statistiques du couple — **F4**
 - Changement de mot de passe et de pseudo — **F5**
-- Avatars graphiques, finition graphique
+- Avatars graphiques (la finition graphique passe à la refonte graphique, entre le lot 1 et le lot 2 : cadrage § 11)
 
 #### Lot 4 : perspectives (non développé)
 
