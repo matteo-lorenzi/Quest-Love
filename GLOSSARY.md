@@ -146,6 +146,24 @@ _Éviter_ : vie, cœur, score
 Action libre rédigée par le partenaire, que doit réaliser le joueur tombé à 0 PV (lot 2).
 _Éviter_ : punition, sanction
 
+## Conception
+
+**Refonte graphique** :
+Lot intercalé entre le lot 1 et le lot 2 qui donne à l'application son style définitif. Deux phases : la phase Figma (trames, direction graphique, pistes, design system validé), puis la phase CSS (report dans l'application).
+_Éviter_ : lot A, lot B (« A » et « B » nomment déjà un périmètre et les colonnes de l'accueil), habillage, relooking
+
+**Section** :
+Bloc d'un écran qui remplit un seul rôle : présenter le jeu, montrer le duo face à face, confirmer une action. Un même type de section peut servir sur plusieurs écrans.
+_Éviter_ : zone (réservé au zonage), bloc, composant (désigne la réalisation d'une section dans Figma ou dans le code)
+
+**Trame** :
+Description du contenu d'un type de section : ce qu'elle fait, les écrans où elle sert, puis ses emplacements propres (titre, texte, action, visuel…) avec leur rôle et un exemple. Chaque type de section a la sienne.
+_Éviter_ : gabarit (réservé aux morceaux de page communs à tous les écrans), modèle, template
+
+**Brique** :
+Petit élément d'interface réutilisé par plusieurs sections : bouton, champ, jauge de points de vie, échéance. Une section s'assemble à partir de briques et de son propre contenu ; une brique a une trame courte (rôle, variantes, états).
+_Éviter_ : atome, élément (désigne une partie d'un bloc dans le nommage des classes), composant
+
 ## Technique
 
 **Tentative** :
