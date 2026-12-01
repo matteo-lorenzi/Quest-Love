@@ -107,7 +107,7 @@ Arborescence du lot 1. Les lots suivants n'ajoutent pas de dossier : leurs contr
 4. Si le rattrapage a produit des événements à montrer, le routeur redirige vers l'écran `evenement`.
 5. Le routeur vérifie les préconditions d'accès de l'écran (public, connecté, en duo) et redirige le cas échéant (§ 3.6).
 6. En `POST`, le routeur valide le jeton CSRF, puis le contrôleur appelle un service et redirige ; en `GET`, le contrôleur lit les données et rend sa vue.
-7. Une redirection (`Routeur::rediriger`) et une erreur HTTP (404, 403, 405) ne terminent pas le processus : elles lèvent `Redirection` ou `ErreurHttp`, que `public/index.php` attrape pour envoyer `Location` ou afficher G1, puis terminer. C'est le seul `exit` du cycle ([ADR-0004](../docs/adr/0004-sortie-par-exception.md)).
+7. Une redirection (`Routeur::rediriger`) et une erreur HTTP (404, 403, 405) ne terminent pas le processus : elles lèvent `Redirection` ou `ErreurHttp`, que `public/index.php` attrape pour envoyer `Location` ou, tampons de sortie vidés, afficher G1, puis terminer. C'est le seul `exit` du cycle ([ADR-0004](../docs/adr/0004-sortie-par-exception.md)). Toute autre exception va au gestionnaire de `amorce.php` : détail au journal, tampons de sortie vidés (`Vue::rendre` en ouvre un), puis G1 seule en 500 ; la session n'est pas touchée.
 
 ### 2.3 Table de routage
 
@@ -236,7 +236,7 @@ Le mécanisme central : il remplace la tâche planifiée absente et rejoue tout 
 - **CSRF** : un jeton par session, vérifié par le routeur sur toute requête `POST`, déconnexion comprise ; échec vers G1.
 - **Injection SQL** : requêtes préparées exclusivement.
 - **Injection HTML** : échappement systématique des textes libres à la sortie — pseudos et gages.
-- **Limitation des tentatives** : au-delà de cinq échecs sur la connexion ou la saisie d'un code, un délai s'applique. Comptage en base (table `tentative`), par identifiant et par session ; seuil, fenêtre et durée : cadrage § 6.6. Les échecs sont datés avec `$maintenant` (§ 3.8), ce qui rend le délai testable.
+- **Limitation des tentatives** : au-delà de cinq échecs sur la connexion ou la saisie d'un code, un délai s'applique. Comptage en base (table `tentative`), par identifiant et par session ; session et adresse IP n'y figurent qu'en HMAC-SHA256 calculé avec `CLE_SECRETE_TENTATIVES` (§ 6.1), car un SHA-256 nu d'IPv4 se retrouve en recalculant les quatre milliards d'adresses ; seuil, fenêtre et durée : cadrage § 6.6. Les échecs sont datés avec `$maintenant` (§ 3.8), ce qui rend le délai testable.
 - **Session** : cookie `Secure`, `HttpOnly`, `SameSite=Lax`. `Secure` est posé sans condition sauf sur un poste de développement (`Securite::estLocal` : `localhost`, `127.0.0.1`, `[::1]`, `*.local`, `*.test`), où WAMP sert en HTTP et perdrait la session ; il ne dépend donc pas de `$_SERVER['HTTPS']`, vide derrière un relais. Vérifié sur Azrael (HTTPS terminé par Apache) : les trois attributs sont présents (#32).
 - **HSTS** : `Strict-Transport-Security: max-age=31536000`, sans `includeSubDomains` (le domaine d'Azrael est partagé), envoyé par `Securite::entetes` seulement en HTTPS hors poste de développement.
 - **Hors périmètre, à écrire dans le dossier** : pas de double authentification, pas de journalisation des accès, pas de politique de sécurité de contenu.
@@ -286,6 +286,8 @@ Deux fichiers, sans dépendance. L'application reste utilisable sans eux.
 - **`echeance.js`** — affiche le temps restant avant minuit.
   - L'échéance est **toujours écrite en texte statique** dans le HTML, calculée par le serveur ; le script ne fait que l'enrichir, en décomptant à partir de la durée restante fournie par le serveur (§ 3.8).
   - La zone n'est pas une région dynamique : pas d'annonce répétée aux technologies d'assistance.
+  - Mise à jour au changement de minute, jamais à la seconde ; à zéro, texte figé sans rechargement (le rattrapage est serveur). Seulement sur C3 en cours.
+  - **Mouvement réduit** : le script ne fait rien, le texte du serveur reste.
 
 ### 4.4 Accessibilité
 
@@ -314,14 +316,14 @@ Manifeste des fichiers à produire. Chemins relatifs à `app/` sauf `sql/` et `t
 **Socle** _(commun)_
 
 - [x] `sql/schema.sql` — schéma complet, conforme à l'annexe (validé en S8) _(toutes les tables du lot 1, celles de la journée de jeu comprises ; la table `gage` arrive avec le lot 2)_
-- [ ] `sql/defis.sql` — d'abord un jeu **provisoire** d'environ quinze défis en quatre catégories, marqué comme tel en en-tête ; remplacé par la bibliothèque des 50 défis rédigée selon le cadrage § 8.4 _(en cours : jeu provisoire de quinze défis en quatre catégories)_
+- [x] `sql/defis.sql` — d'abord un jeu **provisoire** d'environ quinze défis en quatre catégories, marqué comme tel en en-tête ; remplacé par la bibliothèque des 50 défis rédigée selon le cadrage § 8.4 _(cinquante défis en quatre catégories avec la spec #122 ; numéros 16 à 50 en premier jet, à valider par le binôme)_
 - [x] `public/index.php` — contrôleur frontal
 - [x] `noyau/amorce.php`, `noyau/Routeur.php` — autoloader, session, fuseau, table de routage, préconditions, appel du rattrapage _(rattrapage branché avec la spec #59)_
 - [x] `noyau/Bdd.php`, `config/config.exemple.php` — connexion PDO et configuration
 - [x] `noyau/Securite.php` — jeton CSRF
 - [x] `noyau/Vue.php` — rendu et échappement de sortie
 - [x] `vues/gabarits/entete.php`, `pied.php`, `navigation.php` _(`navigation.php` avec les onglets Accueil et Profil)_
-- [ ] `public/styles/base.css`, `composants.css`, `ecrans.css` _(en cours : `base.css` et `composants.css` de C1)_
+- [ ] `public/styles/base.css`, `composants.css`, `ecrans.css` _(en cours : `base.css` et `composants.css` de C1 ; `ecrans.css` pas encore créé, le CSS est hors du périmètre de la spec #122)_
 - [x] `sql/reinitialiser.php` — reconstruction d'une base locale en une commande (§ 6.3)
 - [x] `tests/` — tests PHPUnit de la couche modèle (§ 6.4)
 
@@ -333,7 +335,7 @@ Manifeste des fichiers à produire. Chemins relatifs à `app/` sauf `sql/` et `t
 - [x] A1 `BienvenueControleur` + `vues/ecrans/a1-bienvenue.php` — et variante invitation
 - [x] A3 `ConnexionControleur` (et déconnexion) — **écran de référence**, écrit en premier et annoté étape par étape (§ 2.4)
 - [x] A2 `InscriptionControleur` + `vues/ecrans/a2-inscription.php`
-- [ ] A4 `LegalControleur` — vue unique, page en `&page=mentions|confidentialite|conditions`
+- [x] A4 `LegalControleur` — vue unique, page en `&page=mentions|confidentialite|conditions` _(livré avec la spec #120 ; mentions manquantes demandées à l'université, ticket #127)_
 - [x] B1 `SalleAttenteControleur` — et cas « déjà en duo »
 - [x] B2 `OnboardingControleur` — trois règles, une par écran, étape en `&etape=` ; variante d'attente (`&etape=attente`) ; précondition du routeur sur C1, C2, C3 · B3 `ReglesControleur` (retour vers l'écran d'origine)
 - [x] F1 `ProfilControleur` — et cas « duo sans accès au jeu » et « sans duo » _(livré avec la spec #104)_
@@ -353,18 +355,18 @@ Manifeste des fichiers à produire. Chemins relatifs à `app/` sauf `sql/` et `t
 - [x] `vues/composants/carte-defi.php`, `panneau-confirmation.php` _(le statut du défi reçu est écrit par la vue de C3, hors de la carte)_
 - [x] C1 `AccueilControleur` — six états et cas « aucun jeu aujourd'hui » (dont la variante « un des deux n'a pas choisi ») _(états 1 à 6, variante « défi réalisé », journées blanches et premier jour demain)_
 - [x] C2 `TirageControleur` · C3 `DefiRecuControleur` _(C2 livré avec la spec #58, C3 avec #76)_
-- [ ] `public/scripts/eventail.js`, `echeance.js` _(en cours : `eventail.js` livré avec C2)_
+- [x] `public/scripts/eventail.js`, `echeance.js` _(`eventail.js` livré avec C2, `echeance.js` avec la spec #122)_
 
 **Événements et erreurs** _(B, sauf D3)_
 
 - [x] `vues/composants/bloc-evenement.php` _(sans illustration, `TODO(simplif)`)_
 - [x] D1, D3, D5 `EvenementControleur` _(D5 livré avec #79)_
-- [ ] G1 `ErreurControleur` — page introuvable et erreur serveur _(en cours : version minimale pour le routeur)_
+- [x] G1 `ErreurControleur` — page introuvable et erreur serveur _(403, 404, 405 et 500, page seule avec son code HTTP, livrés avec la spec #122)_
 
 **Exploitation** _(commun)_
 
-- [ ] `sql/demonstration.sql` — jeu de données reproductible (§ 6.5) _(en cours : complété ticket par ticket, jusqu'à D1 et D5 avec la spec #61)_
-- [ ] `debug.php` déposé à la racine du dossier Azrael
+- [x] `sql/demonstration.sql` — jeu de données reproductible (§ 6.5) _(attente de B2, D3 à la connexion et historique de Léa et Tom ajoutés avec la spec #122 ; un écran ajouté plus tard y ajoute son groupe)_
+- [ ] `debug.php` déposé à la racine du dossier Azrael _(au binôme : ticket #128, mise en ligne sur Azrael)_
 
 ### 5.2 Lot 2 — gamification
 
@@ -394,7 +396,7 @@ Non développé. Pistes en § 7, à reprendre en recul réflexif.
 1. Copier le dossier `app/` dans `~mlorenzi/quest-love/` sur Azrael, par SFTP : le compte n'a pas d'accès SSH (courriel de l'enseignant du 12/10). Aucune installation de dépendances. `sql/` et `tests/` ne sont pas copiés.
 2. Faire de `app/public/` la racine servie ; à défaut (cas d'Azrael), chaque dossier interne d'`app/` porte un `.htaccess` `Require all denied` et l'application se joint par `quest-love/public/` (ADR-0001). Les `.htaccess` sont pris en compte sur Azrael (même courriel).
 3. Créer la base, puis charger `schema.sql` et `defis.sql` (§ 6.3), par l'onglet Importer de phpMyAdmin. Sur Azrael : base `weuxNN_XXX_quest_love` (`utf8mb4_unicode_ci`), distincte des autres bases du compte. **Ne jamais y charger `demonstration.sql`** : ses comptes de démonstration y deviendraient des comptes réels.
-4. Copier `config/config.exemple.php` en `config/config.php` et y renseigner les identifiants de base ; laisser `HORLOGE_DECALAGE` vide (§ 3.8). Ce fichier n'est jamais versionné et ne se dépose pas depuis le dépôt local, dont le `config.php` vise WAMP : le créer à part, puis le déposer dans `config/`. Sur Azrael, la base écoute sur `localhost:3307` : `BDD_HOTE = '127.0.0.1;port=3307'`. Le compte `weuxNN_XXX` est le seul fourni et phpMyAdmin n'y permet pas de créer d'utilisateur : l'application s'y connecte avec ces droits étendus. En local, créer un utilisateur à droits limités (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, pas de `DROP`) plutôt que `root` sans mot de passe. Garder les marqueurs `/*secret(*/…/*)*/` autour de `BDD_UTILISATEUR` et `BDD_MOT_DE_PASSE`, valeur et marqueurs sur une même ligne : `debug.php` lit `config.php` côté serveur, malgré le `.htaccess` de `config/`, et n'affiche alors que « …secret… ».
+4. Copier `config/config.exemple.php` en `config/config.php` et y renseigner les identifiants de base ; laisser `HORLOGE_DECALAGE` vide (§ 3.8). Ce fichier n'est jamais versionné et ne se dépose pas depuis le dépôt local, dont le `config.php` vise WAMP : le créer à part, puis le déposer dans `config/`. Sur Azrael, la base écoute sur `localhost:3307` : `BDD_HOTE = '127.0.0.1;port=3307'`. Le compte `weuxNN_XXX` est le seul fourni et phpMyAdmin n'y permet pas de créer d'utilisateur : l'application s'y connecte avec ces droits étendus. En local, créer un utilisateur à droits limités (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, pas de `DROP`) plutôt que `root` sans mot de passe. Garder les marqueurs `/*secret(*/…/*)*/` autour de `BDD_UTILISATEUR` et `BDD_MOT_DE_PASSE`, valeur et marqueurs sur une même ligne : `debug.php` lit `config.php` côté serveur, malgré le `.htaccess` de `config/`, et n'affiche alors que « …secret… ». Renseigner aussi `CLE_SECRETE_TENTATIVES`, entre les mêmes marqueurs, avec une valeur propre à Azrael, tirée en local par `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"` (le compte n'a pas de ligne de commande) : clé des empreintes HMAC de la table `tentative` (§ 3.7, modèle de données § 2). Vide ou absente, la première tentative de connexion échoue au lieu de hacher sans secret ; la changer ne fait que remettre à zéro les compteurs en cours.
 5. Déposer `debug.php` à la racine du dossier.
 6. Vérifier que l'heure du serveur et le fuseau `Europe/Paris` concordent : tout le modèle temporel en dépend.
 
@@ -438,7 +440,7 @@ Toutes les bases se construisent à partir des mêmes fichiers, chargés dans ce
 #### Créer sa base locale (une fois)
 
 1. Dans Git Bash : `bash scripts/installer-wamp.sh`. Le script guide l'installation de WAMP, met PHP 8.2 dans le PATH, crée la base vide `quest_love` (`utf8mb4_unicode_ci`) et le VirtualHost `quest-love.local` sur `app/public/`. PHP 8.5 de WAMP est à éviter : son extension Xdebug ne se charge pas. Le script l'ajoute au PATH utilisateur ; or un autre PHP présent dans le PATH système passe devant. Vérifier avec `where php` que le PHP de WAMP sort en premier, sinon le placer en tête du PATH système (droits administrateur).
-2. Copier `app/config/config.exemple.php` en `app/config/config.php` et y renseigner les identifiants de WAMP (`root` sans mot de passe par défaut).
+2. Copier `app/config/config.exemple.php` en `app/config/config.php` et y renseigner les identifiants de WAMP (`root` sans mot de passe par défaut) et une `CLE_SECRETE_TENTATIVES` tirée par `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"`, propre au poste (§ 6.1, étape 4).
 3. En ligne de commande, depuis la racine du dépôt : `php sql/reinitialiser.php`.
 
 #### Réinitialiser sa base locale (à volonté)
@@ -476,7 +478,9 @@ Piège de WAMP : le cache d'opcodes d'Apache (`opcache.revalidate_freq=2`) ne re
 
 `sql/demonstration.sql`, rechargeable en une commande (§ 6.3), **en local seulement : il ne se charge jamais sur Azrael**, où ses comptes seraient réels. Avec le décalage d'horloge (§ 3.8), c'est ce qui permet de démontrer l'expiration sans attendre minuit. Doit contenir :
 
-- un duo formé, avec quelques jours d'historique ;
+- un duo formé, avec quelques jours d'historique (Léa et Tom : missions validées et expirées les trois jours précédents ; les défis reçus ne reviennent pas au tirage) ;
+- un duo formé dont un seul joueur a fini l'onboarding (Chloé voit l'attente de B2 et F1 « duo sans accès au jeu », Enzo l'onboarding) ;
+- un joueur sans duo dont la dissolution est à signaler (Marc lit D3 à la connexion) ;
 - une mission expirée, `date_decouverte` nulle, pour la variante « jamais découvert » ;
 - une journée blanche par refus et une par choix manquant (mission annulée) ; la seconde (duo 8, Jade et Owen) ne se montre qu'après 12 h ou avec `HORLOGE_DECALAGE` (§ 3.8) : avant, Jade lit l'état 4 et Owen l'état 3 ;
 - un joueur à 1 point de vie, pour atteindre D5 en une action ;
@@ -488,15 +492,15 @@ Cadrage § 6.4.
 
 Complète les critères de succès du cadrage § 14, qui restent la référence. Les cases marquées _(test)_ sont couvertes par un test automatique (§ 6.4).
 
-- [ ] _(test)_ Deux sessions du même compte ne produisent ni double pénalité ni double attribution.
-- [ ] _(test)_ Une réponse envoyée après la bascule est refusée avec un message en texte.
-- [ ] _(test)_ Un chargement de page après minuit applique l'expiration et produit l'événement D1.
-- [ ] _(test)_ Un chargement de page après 12 h annule la mission non révélée quand l'autre joueur n'a pas choisi, sans perte de PV ni événement.
-- [ ] La démonstration avec décalage d'horloge (§ 3.8) montre la bascule de 12 h et l'expiration de minuit sur deux téléphones.
-- [ ] La dissolution supprime les données de jeu et affiche D3 au partenaire.
-- [ ] Le parcours complet se fait au clavier, avec focus visible.
-- [ ] L'application reste utilisable avec JavaScript désactivé.
-- [ ] Avant le gel (S12) : audit d'accessibilité, captures sur appareil réel, vidéo du parcours, export du code et sauvegarde de la base.
+- [x] _(test)_ Deux sessions du même compte ne produisent ni double pénalité ni double attribution. _(`RattrapageServiceTest::testDeuxRattrapagesConcurrentsNeRetirentQuUnPv`, `MissionServiceTest::testUneDoubleValidationNEnregistreQuUneValidation`)_
+- [x] _(test)_ Une réponse envoyée après la bascule est refusée avec un message en texte. _(`JourneeServiceTest::testUneReponseApresMidiEstRefuseeSansEcriture`, `TirageServiceTest::testUnChoixApresMidiEstRefuseSansEcriture` ; le message est écrit par `AccueilControleur` et `TirageControleur`, sans test)_
+- [x] _(test)_ Un chargement de page après minuit applique l'expiration et produit l'événement D1. _(`RattrapageServiceTest::testUneMissionNonValideeAMinuitExpireEtCouteUnPv`)_
+- [x] _(test)_ Un chargement de page après 12 h annule la mission non révélée quand l'autre joueur n'a pas choisi, sans perte de PV ni événement. _(`RattrapageServiceTest::testUnSeulChoixAMidiAnnuleLaMissionSansPerteDePv`)_
+- [ ] La démonstration avec décalage d'horloge (§ 3.8) montre la bascule de 12 h et l'expiration de minuit sur deux téléphones. _(non faite sur téléphone : vue seulement dans deux contextes de navigateur à 375 px, expiration de minuit et D1 compris ; à rejouer sur deux téléphones avant la soutenance)_
+- [x] La dissolution supprime les données de jeu et affiche D3 au partenaire. _(`AppairageServiceTest::testDissoudreRemetLesDeuxJoueursAZeroEtPrevientLePartenaire`, suppression en cascade du schéma ; D3 vu dans le navigateur)_
+- [ ] Le parcours complet se fait au clavier, avec focus visible. _(non vérifié à la clôture du lot 1 : à faire avec les feuilles de style, encore en cours, et l'audit d'accessibilité de S12)_
+- [x] L'application reste utilisable avec JavaScript désactivé. _(parcours 1 et 2 complets vus à la clôture du lot 1, voir la note de la spec #122)_
+- [ ] Avant le gel (S12) : audit d'accessibilité, captures sur appareil réel, vidéo du parcours, export du code et sauvegarde de la base. _(prévu en S12, cadrage § 12)_
 
 ---
 

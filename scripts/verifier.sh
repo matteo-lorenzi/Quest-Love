@@ -20,7 +20,8 @@ lectures=$(grep -nE 'new DateTime(Immutable)?\(|\btime\(\)|\bdate\(|strtotime\(|
 [ -n "$lectures" ] && signaler "horloge lue hors de app/public/index.php :"$'\n'"$lectures"
 
 # 3. Horodatages écrits depuis $maintenant, jamais par l'horloge SQL (§ 3.8).
-sql_horloge=$(grep -niE 'NOW\(\)|CURRENT_TIMESTAMP' -- "${fichiers[@]}" /dev/null)
+# PHP et SQL seulement : performance.now() d'echeance.js n'est pas l'horloge SQL.
+sql_horloge=$(grep -niE 'NOW\(\)|CURRENT_TIMESTAMP' -- $(printf '%s\n' "${fichiers[@]}" | grep -E '\.(php|sql)$') /dev/null)
 [ -n "$sql_horloge" ] && signaler "horloge SQL utilisée :"$'\n'"$sql_horloge"
 # Seul le jeu de démonstration date ses lignes du jour du rechargement (sql/demonstration.sql, TODO(simplif)).
 sql_jour=$(grep -niE 'CURDATE\(|CURRENT_DATE' -- "${fichiers[@]}" /dev/null | grep -v '^sql/demonstration.sql:')
@@ -82,6 +83,15 @@ avales=$(grep -nE 'catch \([^)]*\b(Throwable|Exception)\b' -- $(printf '%s\n' "$
     | grep -v '^app/noyau/amorce.php:')
 [ -n "$avales" ] && signaler "catch (Throwable) ou catch (Exception) dans un contrôleur ou le noyau : il avalerait une Redirection (ADR-0004) :"$'\n'"$avales"
 
+# 12. Un TODO(simplif) d'écran manquant s'écrit « écran `cle` absent » (cle : clé de ?ecran=) : il échoue dès que l'écran entre dans la table du routeur.
+#     Sans ce contrôle, trois renvois vers A1 ont survécu à sa livraison (rétro de #120).
+cles=$(grep -oE "^\s*'[a-z-]+' => \[" app/noyau/Routeur.php | grep -oE "[a-z-]+")
+perimes=$(grep -nE "TODO\(simplif\).*écran \`[a-z-]+\` absent" -- "${fichiers[@]}" /dev/null \
+    | while IFS= read -r ligne; do
+        cle=$(grep -oE "écran \`[a-z-]+\` absent" <<< "$ligne" | sed -E 's/écran `([a-z-]+)` absent/\1/')
+        grep -qxF "$cle" <<< "$cles" && printf '%s\n' "$ligne"
+    done)
+[ -n "$perimes" ] && signaler "TODO(simplif) d'un écran qui existe désormais dans Routeur::ECRANS (le lever) :"$'\n'"$perimes"
 
 [ "$echec" -eq 0 ] && echo "Vérifications : tout est conforme."
 exit "$echec"
