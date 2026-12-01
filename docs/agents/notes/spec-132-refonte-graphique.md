@@ -15,7 +15,6 @@ Notes d'implémentation de la spec #132 (tickets #133 à #137). Chaque ticket ti
 - Choix de nommage : un bloc existant garde son nom et ses éléments donnent leur nom aux emplacements ; sinon l'emplacement prend le nom de l'annotation. Une section écrite dans un bloc d'écran (`bienvenue`, `onboarding`, `profil`…) reçoit sa classe en mélange BEM à la phase CSS, sans renommage. Piège : `bienvenue__accroche` porte la « promesse » du zonage, l'« accroche » du zonage est `bienvenue__titre`.
 - Écarts laissés à la phase CSS : le bouton discret est le bloc `lien` (pas `bouton--discret`) ; `invitation` et `texte-coupe` sont des blocs hors trame ; jauge de PV, initiales et illustrations absentes des vues.
 - Emplacement « Origine : choisi / hasard » de la carte (C1 état 5) : retiré avec le défi aléatoire, marqué « à ne pas dessiner » ; le cadre Figma le porte encore.
-- La branche `refonte-graphique` part de `e37334d`, avant A4 et l'échéance de C3 : les trames décrivent les vues de `main` (`legal`, `echeance`), absentes de la branche jusqu'à sa remise à niveau.
 
 ## Pistes (#135, #136)
 

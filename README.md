@@ -156,7 +156,8 @@ erDiagram
 | `02-recherche-utilisateur/proto-personas.*` | Sylvianne (initiatrice) et Joul (invité sceptique). | À confirmer par la recherche utilisateur |
 | `02-recherche-utilisateur/parcours-utilisateur.*` | Customer journey map : découverte → fidélisation. | À jour |
 | `02-recherche-utilisateur/guide-animation-focus-group.md` | Déroulé et questions du focus group (2 h, 6 à 8 participants). | v0.3 (07/10/2026) — exercice, séance non tenue |
-| `03-conception/inventaire-ecrans.md` | Liste des écrans et avancement du zonage Figma. | v2.3 — lot 1 complet (28/28 cadres), D2 retiré |
+| `03-conception/inventaire-ecrans.md` | Liste des écrans et avancement du zonage Figma. | v2.4 — lot 1 complet (28/28 cadres), contenu des sections renvoyé aux trames |
+| `03-conception/trames.md` | Trames des sections et des briques : rôle, écrans, emplacements, noms communs à Figma et au CSS. | v1 — 19 sections, 8 briques (refonte graphique) |
 | `04-technique/doc-technique.md` | Description technique : architecture MVC, mécanismes, interface, manifeste des fichiers par lot, exploitation. Spécification écrite avant le code. | V1.3 (18/11/2026) — rattrapage sans défi aléatoire, annulation à 12 h, barre basse réduite à Accueil |
 | `04-technique/modele-donnees.md` | Annexe : tables, contraintes, index, cycle de vie d'une mission. | V1.8 (18/11/2026) — statut `annule`, colonne `origine` retirée de `mission` · **à valider en S8** |
 
