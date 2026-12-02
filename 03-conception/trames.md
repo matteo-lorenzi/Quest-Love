@@ -1,6 +1,6 @@
 # Quest & Love — Trames des sections et des briques
 
-> 1er décembre 2026 (v1.0), spec #132, ticket #134 ; v1.1 du 2 décembre 2026 (#136) : navigation, jauge de PV, échéance, règle et avatars d'après la combinaison validée (page Figma « Pistes ») ; v1.2 du 2 décembre 2026 (#137) : initiales tranchées, onglet indisponible en pointillés, règle de B2 en \`--fil\` dans la couverture (page Figma « Design system »). Fait foi pour le contenu des sections ; l'inventaire des écrans (\`inventaire-ecrans.md\`) y renvoie au lieu de le décrire.
+> 1er décembre 2026 (v1.0), spec #132, ticket #134 ; v1.1 du 2 décembre 2026 (#136) : navigation, jauge de PV, échéance, règle et avatars d'après la combinaison validée (page Figma « Pistes ») ; v1.2 du 2 décembre 2026 (#137) : initiales tranchées, onglet indisponible en pointillés, règle de B2 en \`--fil\` dans la couverture (page Figma « Design system ») ; v1.3 du 2 décembre 2026 : \`carte-duo\` avec initiales en F1, variante \`--texte\` retirée. Fait foi pour le contenu des sections ; l'inventaire des écrans (\`inventaire-ecrans.md\`) y renvoie au lieu de le décrire.
 > Vocabulaire : écran, section, trame, brique (\`GLOSSARY.md\`). Nommage des classes, des composants Figma et des jetons : doc technique § 2.4.
 > Noms d'emplacements : repris des annotations du zonage Figma (citées entre guillemets dans la colonne « Rôle »), ou de l'élément BEM quand il existe déjà dans les vues.
 > Ton de tous les textes : cadrage § 8.1 et § 8.2. Les textes d'interface définitifs sont rédigés en S6 (cadrage § 8.3) ; un exemple « [TEXTE À RÉDIGER] » est le texte d'attente actuel.
@@ -262,7 +262,7 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 
 - **Rôle** : rappelle avec qui le joueur forme son duo.
 - **Écrans** : B1 · cas déjà en duo, B2 · attente, F1 (avec duo, duo sans accès au jeu).
-- **États et variantes** : défaut avec initiales (B1, B2 : « Carte : duo actuel · initiales du duo et pseudo du partenaire ») ; \`--texte\` (F1 : « le pseudo du partenaire, rien d'autre »).
+- **États et variantes** : défaut avec initiales (B1, B2, F1 : « Carte : duo actuel · initiales du duo et pseudo du partenaire »). F1 passe aux avatars (initiales) sur décision du binôme du 02/12 ; la variante \`--texte\` est retirée.
 - **Code actuel** : paragraphe \`texte-coupe\` (F1).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
@@ -361,8 +361,8 @@ Chaque cadre des bandes 01 à 04 (28 cadres) et les sections qui le composent :
 | C2 · carte piochée | \`entete-ecran\`, \`eventail\` (\`--pioche\`), \`carte-defi\` |
 | C3 · Défi reçu | \`entete-ecran\`, \`carte-defi\`, \`panneau-confirmation\` |
 | D1, D3, D5 (3 cadres) | \`bloc-evenement\` |
-| F1 · avec duo | \`entete-ecran\` (\`--sans-retour\`), \`identite\`, \`carte-duo\` (\`--texte\`), \`liste-liens\`, \`zone-sensible\`, \`navigation\` |
-| F1 · cas : duo sans accès au jeu | \`entete-ecran\`, \`identite\`, \`carte-duo\` (\`--texte\`), \`liste-liens\`, \`zone-sensible\` |
+| F1 · avec duo | \`entete-ecran\` (\`--sans-retour\`), \`identite\`, \`carte-duo\`, \`liste-liens\`, \`zone-sensible\`, \`navigation\` |
+| F1 · cas : duo sans accès au jeu | \`entete-ecran\`, \`identite\`, \`carte-duo\`, \`liste-liens\`, \`zone-sensible\` |
 | F1 · cas : sans duo | \`entete-ecran\`, \`identite\`, \`liste-liens\`, \`zone-sensible\` |
 | F2 · Dissolution du duo | \`entete-ecran\`, \`bloc-evenement\` (\`--irreversible\`) |
 | F3 · Suppression de compte | \`entete-ecran\`, \`bloc-evenement\` (\`--irreversible\`) |

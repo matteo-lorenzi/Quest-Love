@@ -111,8 +111,7 @@ Notes d'implémentation de la spec #132 (tickets #133 à #137). Chaque ticket ti
   - Décor de la liste ci-dessus, et le gabarit « écran d'événement » (fond `couleur/accent`, bouton principal inversé) pour D1, D3, D5.
   - Briques absentes des vues à créer : `jauge-pv`, `initiales`, `illustration` (les huit pictogrammes sont dans la brique `illustration`, à exporter en SVG).
 - **Pièges Figma** (pour la suite) : une variable `fontWeight` ne s'applique que si la famille a la graisse (Anton : 400 seul ; Big Shoulders : 900 utilisé) ; le style s'écrit « SemiBold » pour Instrument Sans, « Semi Bold » pour Inter ; un texte doit recevoir `fontName` de la bonne famille avant la liaison (sinon il reste en Instrument Sans) ; les variantes sur fond sombre sont invisibles dans leur jeu (cadre « sur fond accent » dans la zone Briques) ; `get_screenshot` renvoie une URL à télécharger.
+- **Validé** par le binôme le 02/12 (accord explicite, dernier critère de #137). F1 tranché à cette occasion : `carte-duo` avec avatars, c'est-à-dire la variante par défaut à initiales (les avatars dessinés restent au lot 3) ; la variante `--texte` est retirée des trames (v1.3) et du composant Figma `248:492`.
 - **Ouvert** :
-  - validation de la page par le binôme (dernier critère de #137) ;
-  - F1 : la combinaison validée dessine `carte-duo` avec deux avatars reliés par un fil, les trames gardent `--texte` en F1 : à trancher à la validation (le composant offre les deux variantes) ;
   - textes d'exemple des états dérivés (C1 états 1 à 5, D3, D5, G1, F2) : provisoires, rédaction en S6 (cadrage § 8.3) ;
   - `scripts/verifier.sh` et `scripts/tester.sh` non lancés sur la machine de travail (pas de PHP) ; aucun code applicatif ne change, la CI les relance.
