@@ -62,20 +62,14 @@ class TirageControleur
     }
 
     // $tirage : null quand le choix n'est plus possible, seul $message est alors montré ; $retournee : rang de la carte retournée, ou null.
-    // Cadran de l'échéance : depuis $maintenant, donc décalage de démonstration compris (doc technique § 3.8) ; une soustraction pour l'affichage, pas une règle du jeu.
-    // La matinée va de minuit à la bascule de 12 h : 11 h ou 13 h un jour de changement d'heure, d'où la durée lue plutôt qu'écrite.
     private function rendre(?Tirage $tirage, ?int $retournee, ?string $message): void
     {
-        $bascule = $this->journee->bascule($this->maintenant);
-        $secondesAvantMidi = max(0, $bascule->getTimestamp() - $this->maintenant->getTimestamp());
-        $matinee = $bascule->getTimestamp() - $bascule->modify('today')->getTimestamp();
         Vue::rendre('c2-tirage', 'Tirage', [
             'defis' => $tirage === null ? [] : array_map(fn (int $id) => $this->defis->trouverParId($id), $tirage->defiIds),
             'retournee' => $retournee,
             'message' => $message,
-            'secondesAvantMidi' => $secondesAvantMidi,
-            // Part restante de la matinée, en pourcentage entier : la valeur que le cadran dessine sans JavaScript.
-            'resteMatinee' => min(100, (int) round(100 * $secondesAvantMidi / $matinee)),
+            'secondesAvantMidi' => $this->journee->secondesAvantBascule($this->maintenant),
+            'resteMatinee' => $this->journee->partRestanteMatinee($this->maintenant),
         ]);
     }
 }

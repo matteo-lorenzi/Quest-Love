@@ -1,12 +1,13 @@
 <?php
 // Gabarit de la barre basse — C1, F1 et écrans principaux — lot 1 — commun. Onglets Accueil, Gages, Historique et Profil en pictogrammes (doc technique § 4.1, cadrage § 8.5).
 // L'onglet actif est celui de la vue rendue ($vue, posée par Vue::rendre). Chaque picto est caché au lecteur d'écran : le libellé en texte masqué nomme l'onglet.
+// Tracés exportés du composant Figma navigation/onglet (247:559, page Design system), couleurs retirées : composants.css les pose en currentColor.
 // TODO(simplif): Gages et Historique restent des onglets indisponibles, sans lien (« Gages, bientôt »), jusqu'à leurs écrans au lot 2.
 $onglets = [
-    'accueil' => ['Accueil', 'c1-accueil', '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>'],
-    'gages' => ['Gages', null, '<path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.3 4.5 6.7 4.5c2 0 3.6 1.1 5.3 3.2 1.7-2.1 3.3-3.2 5.3-3.2 3.4 0 5.3 3.5 4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/>'],
-    'historique' => ['Historique', null, '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],
-    'profil' => ['Profil', 'f1-profil', '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6z"/>'],
+    'accueil' => ['Accueil', 'c1-accueil', '<path d="M4 11L12 4L20 11V20H14V14H10V20H4V11Z"/>'],
+    'gages' => ['Gages', null, '<path d="M12 20C12 20 3.5 14.5 3.5 9C3.5 6.2 5.5 4.5 7.8 4.5C9.6 4.5 11.1 5.6 12 7C12.9 5.6 14.4 4.5 16.2 4.5C18.5 4.5 20.5 6.2 20.5 9C20.5 14.5 12 20 12 20Z"/>'],
+    'historique' => ['Historique', null, '<path d="M20.5 12C20.5 16.6944 16.6944 20.5 12 20.5C7.30558 20.5 3.5 16.6944 3.5 12C3.5 7.30558 7.30558 3.5 12 3.5C16.6944 3.5 20.5 7.30558 20.5 12Z"/><path d="M12 7.5V12L15 14"/>'],
+    'profil' => ['Profil', 'f1-profil', '<path d="M15.5 8.5C15.5 10.433 13.933 12 12 12C10.067 12 8.5 10.433 8.5 8.5C8.5 6.567 10.067 5 12 5C13.933 5 15.5 6.567 15.5 8.5Z"/><path d="M5 20C5 16.5 8 14 12 14C16 14 19 16.5 19 20H5Z"/>'],
 ];
 ?>
 <nav class="navigation" aria-label="Navigation principale">

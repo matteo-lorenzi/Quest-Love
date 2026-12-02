@@ -41,11 +41,12 @@ class TirageVueTest extends TestCase
         $this->assertStringNotContainsString('echeance.js', $html);
     }
 
-    // Avant la pioche : trois cartes face cachée, trois liens nommés en texte, sans emplacement ni illustration.
+    // Avant la pioche : titre de l'écran en Anton (tirage__titre), trois cartes face cachée, trois liens nommés en texte, sans emplacement ni illustration.
     public function testLEventailMontreTroisCartesCacheesEnLiens(): void
     {
         $html = $this->rendreTirage();
 
+        $this->assertStringContainsString('<h1 class="entete-ecran__titre tirage__titre">', $html);
         $this->assertStringContainsString('<div class="eventail">', $html);
         $this->assertSame(3, substr_count($html, 'class="carte-defi carte-defi--cachee"'));
         $this->assertStringContainsString('href="index.php?ecran=tirage&amp;carte=3"><span class="texte-masque">Carte 3</span></a>', $html);

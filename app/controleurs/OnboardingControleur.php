@@ -26,7 +26,7 @@ class OnboardingControleur
         if ($page->attente) {
             Vue::rendre('b2-onboarding', 'En attente de ton partenaire', [
                 'attente' => true,
-                // Initiales de la carte du duo (refonte graphique, spec #139).
+                // La carte du duo met l'initiale du joueur face à celle de son partenaire.
                 'pseudo' => $joueur->pseudo,
                 'partenaire' => $page->partenaire,
             ]);

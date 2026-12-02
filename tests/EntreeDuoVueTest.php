@@ -39,13 +39,16 @@ class EntreeDuoVueTest extends TestCase
         $this->assertStringContainsString('class="connexion__erreur formulaire__erreur-generale zone-erreur zone-erreur--generale" id="erreur-general"', $html);
     }
 
-    // B1 : le code dans sa section code-invitation, le message d'attente illustré (alt vide), le refus en erreur générale.
+    // B1 : le code dans sa section code-invitation, en tuiles cachées au lecteur d'écran et lu une fois en entier (récit 22), le message d'attente illustré (alt vide), le refus en erreur générale.
     public function testSalleAttenteCodeEtMessage(): void
     {
         $html = self::salleAttente(RefusCode::Expire);
 
         $this->assertStringContainsString('<section class="code-invitation" aria-labelledby="titre-code">', $html);
-        $this->assertStringContainsString('<p class="salle-attente__code code-invitation__code">K7RM-42QX</p>', $html);
+        $this->assertStringContainsString('<span class="texte-masque">K7RM-42QX</span>', $html);
+        $this->assertStringContainsString('<span class="code-invitation__tuiles" aria-hidden="true"><span class="code-invitation__tuile">K</span>', $html);
+        $this->assertSame(8, substr_count($html, 'class="code-invitation__tuile"'));
+        $this->assertSame(1, substr_count($html, 'class="code-invitation__separateur"'));
         $this->assertStringContainsString('<div class="message-attente">', $html);
         $this->assertStringContainsString('src="medias/illustration-attente.svg" alt=""', $html);
         $this->assertStringContainsString('zone-erreur zone-erreur--generale" id="erreur-code"', $html);

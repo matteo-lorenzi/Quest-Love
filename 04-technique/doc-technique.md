@@ -84,7 +84,7 @@ Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/quest-love/`
   - `CodeRecu.php` — code d'invitation d'un lien, gardé en session par A2 et A3 jusqu'à B1
   - `Bdd.php` — connexion PDO, mode exception, jeu de caractères `utf8mb4`
   - `Securite.php` — jeton CSRF
-  - `Vue.php` — rendu d'une vue dans le gabarit, fonction d'échappement unique
+  - `Vue.php` — rendu d'une vue dans le gabarit, fonction d'échappement unique, format des durées `heuresMinutes()` (C2, C3)
 - **`app/controleurs/`** — un contrôleur par écran de l'inventaire (table § 2.3)
 - **`app/modeles/`** — le M du MVC, en trois rôles
   - `entites/` — les objets du domaine et leurs états : `Joueur`, `Duo`, `Participation`, `Defi`, `Tirage`, `Mission` ; énumérations `StatutMission`, `Reponse`
@@ -280,7 +280,7 @@ Les quatre composants isolés au zonage Figma, et les briques portées par plusi
 - **`carte-defi.php`** — titre, description, catégorie, statut. Utilisé par C1, C2 et C3.
 - **`panneau-confirmation.php`** — panneau bas générique : question, confirmation, annulation. Porte « pas aujourd'hui », « défi réalisé », et au lot 2 la contestation. Exceptions F2 et F3, écrans dédiés exigés par le cadrage § 10.
 - **`bloc-evenement.php`** — gabarit de D1, D3, D5 : étiquette datée (D1), illustration (D3, D5), titre, texte, jauge en rappel (D1, D5), action unique ; modificateur `--expire`, `--zero` ou `--dissous`. F2, F3 et G1 portent la même section en mélange BEM (`--irreversible`, `--erreur`), sans le composant.
-- **`jauge-pv.php`** et **`initiales.php`** — briques de C1, reprises par D1, D5, B2 et F1 : un cœur SVG `aria-hidden` par `Joueur::PV_DEPART`, le perdu en creux, chiffre en texte ; initiale du pseudo en bulle `aria-hidden` à côté du pseudo écrit. Classes de variante et de section reçues en paramètre (`$classesJauge`, `$classesInitiales`).
+- **`jauge-pv.php`** et **`initiales.php`** — briques de C1 ; la jauge est reprise par D1 et D5 (`bloc-evenement.php`), les initiales par B1, B2 et F1 (`carte-duo.php`) : un cœur SVG `aria-hidden` par `Joueur::PV_DEPART`, le perdu en creux, chiffre en texte ; initiale du pseudo en bulle `aria-hidden` à côté du pseudo écrit. Classes de variante et de section reçues en paramètre (`$classesJauge`, `$classesInitiales`).
 - **`carte-duo.php`** — B1 (déjà en duo), B2 (attente), F1 : deux `initiales` face à face et « Tu es en duo avec {pseudo} » en `texte-coupe`. Reçoit `$pseudoDuo` et `$partenaireDuo` (null : sans initiale du partenaire).
 
 ### 4.3 JavaScript du lot 1

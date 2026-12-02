@@ -1,5 +1,5 @@
 <?php
-// Composant carte du duo — B1 (déjà en duo), B2 (attente), F1 — refonte graphique (lot 1) — commun : rappelle avec qui le joueur forme son duo.
+// Composant carte du duo — B1 (déjà en duo), B2 (attente), F1 — lot 1 — commun : rappelle avec qui le joueur forme son duo.
 // Reçoit : $pseudoDuo (pseudo du joueur) et $partenaireDuo (pseudo du partenaire, ou null s'il n'a pas pu être lu).
 // Le pseudo reste écrit en entier dans la page : texte-coupe ajoute « … » à l'affichage s'il déborde (cadrage § 9).
 ?>

@@ -93,7 +93,7 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : montre au joueur sans duo le code qu'il donne à son partenaire.
 - **Écrans** : B1.
 - **États et variantes** : valable ; régénéré (même zonage, nouveau code et nouvelle échéance).
-- **Code actuel** : \`section\` \`code-invitation\` dans le bloc d'écran \`salle-attente\` ; code dans \`salle-attente__code code-invitation__code\`.
+- **Code actuel** : \`section\` \`code-invitation\` dans le bloc d'écran \`salle-attente\` ; code dans \`salle-attente__code code-invitation__code\` : une tuile par caractère (\`code-invitation__tuiles\`, \`__tuile\`, \`__separateur\` pour le tiret), \`aria-hidden\`, et le code entier en \`texte-masque\`, lu une seule fois.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -223,7 +223,7 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 | \`consigne\` | « Consigne du tirage » | O | 80 | zoné, absent des vues |
 | \`echeance\` | Brique \`echeance\`, variante 12 h (« Échéance du choix, 12 h ») en \`--cadran\` | O | 50 | Choix avant 12 h 00, encore 2 h 40. |
 | \`emplacement\` | « Emplacement de la carte piochée (vide) », puis la carte piochée (\`carte-defi\`) | O | — | — |
-| \`geste\` | « Indication du geste : toucher une carte » | F | 40 | zoné, absent des vues |
+| \`geste\` | « Indication du geste : toucher une carte » | F | 40 | flèche manuscrite en \`::after\` de \`eventail__places\` (décor sans contenu, éventail seulement) |
 | \`place\` | Une place par carte, cible d'au moins 44 px (cadrage § 9) | O | — | Carte 1 |
 | \`rappel\` | Carte piochée : « Rappel : choix définitif, sans confirmation » | F | 80 | Choix définitif, sans confirmation. |
 | \`restantes\` | Carte piochée : « Cartes restantes : toucher pour changer » | F | 40 | zoné, absent des vues |

@@ -40,6 +40,13 @@ class TirageService
         return $this->tirages->trouverParEmetteurEtJour($emetteur->id, $jour);
     }
 
+    // C1 — défi de la carte du jour (envoyé à l'état 4, reçu découvert à l'état 6), ou null : la mission du jour lue par JourneeService, puis son défi.
+    public function defiDuJour(Joueur $joueur, EtatAccueil $etat, DateTimeImmutable $maintenant): ?Defi
+    {
+        $mission = $this->journee->missionDuJour($joueur, $etat, $maintenant);
+        return $mission === null ? null : $this->defis->trouverParId($mission->defiId);
+    }
+
     // Vrai si l'émetteur a choisi aujourd'hui, mission annulée depuis comprise : passé 12 h, C2 distingue ainsi celui qui avait choisi de celui qui n'a pas choisi.
     public function aChoisi(Joueur $emetteur, DateTimeImmutable $maintenant): bool
     {

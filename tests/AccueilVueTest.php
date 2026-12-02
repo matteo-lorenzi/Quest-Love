@@ -47,6 +47,16 @@ class AccueilVueTest extends TestCase
         $this->assertStringContainsString('<p class="socle-c1__pseudo">Owen</p>', $html);
     }
 
+    // Sans partenaire : « ton partenaire » écrit, sans bulle d'initiale qui ne désignerait personne, et sans sa jauge.
+    public function testSansPartenaireNiBulleNiJauge(): void
+    {
+        $html = $this->rendre(EtatAccueil::JourneeBlanche, pvPartenaire: null);
+
+        $this->assertStringNotContainsString('initiales--partenaire', $html);
+        $this->assertStringContainsString('<p class="socle-c1__pseudo">ton partenaire</p>', $html);
+        $this->assertSame(1, substr_count($html, 'class="jauge-pv jauge-pv--colonne socle-c1__pv"'));
+    }
+
     // Barre basse : Accueil actif, Gages et Historique indisponibles sans lien mais nommés, chaque picto caché derrière son libellé en texte masqué.
     public function testLaBarreBasseNommeChaqueOngletEtNeLiePasLesIndisponibles(): void
     {

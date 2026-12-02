@@ -3,8 +3,7 @@
 // Reçoit : $etat (EtatAccueil), $pseudo, $partenaire (pseudo ou null), $pv, $pvPartenaire (null sans partenaire), $defi (carte du jour : défi envoyé à l'état 4, défi reçu découvert à l'état 6, sinon null), $defiEnvoye (StatutMission du défi envoyé une fois révélé, ou null), $jeton. Chaque état de l'accueil est une variante de ce socle (doc technique § 4.2).
 
 $nomPartenaire = $partenaire ?? 'ton partenaire';
-// Modificateur de l'état aux noms des trames (socle-c1--defi-en-cours) : le nom du cas en kebab.
-$modificateur = strtolower(preg_replace('/(?<!^)[A-Z]/', '-$0', $etat->name));
+$modificateur = $etat->modificateur();
 // Dès la révélation, la colonne du partenaire porte le statut du défi que le joueur lui a envoyé (spec #60, récit 5).
 $statutEnvoye = match ($defiEnvoye) {
     StatutMission::EnCours => 'Défi en cours',
@@ -46,13 +45,17 @@ $statutEnvoye = match ($defiEnvoye) {
     <p class="socle-c1__centre"><?= e($centre) ?></p>
     <div class="socle-c1__colonne">
         <?php
-        $pseudoInitiales = $nomPartenaire;
-        $classesInitiales = 'initiales--partenaire socle-c1__initiales';
-        require __DIR__ . '/initiales.php';
+        // Sans partenaire, pas de bulle : l'initiale de « ton partenaire » ne désignerait personne.
+        if ($partenaire !== null) {
+            $pseudoInitiales = $partenaire;
+            $classesInitiales = 'initiales--partenaire socle-c1__initiales';
+            require __DIR__ . '/initiales.php';
+        }
         ?>
         <p class="socle-c1__pseudo"><?= e($nomPartenaire) ?></p>
         <?php if ($pvPartenaire !== null) {
             $pvJauge = $pvPartenaire;
+            $classesJauge = 'jauge-pv--colonne socle-c1__pv';
             require __DIR__ . '/jauge-pv.php';
         } ?>
         <p class="socle-c1__statut"><?= e($statutPartenaire) ?></p>

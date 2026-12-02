@@ -206,6 +206,29 @@ class MissionServiceTest extends TestCase
         $this->assertSame(StatutMission::Valide, $journee->statutDefiEnvoye($this->lou, new DateTimeImmutable('2026-10-20 18:05:00')));
     }
 
+    // D1, parcours journée de jeu : l'étiquette datée est l'échéance du défi expiré (minuit qui suit son jour), pas l'heure de l'affichage ; rien sans défi expiré.
+    public function testLEcheanceDuDernierDefiExpireDateLEvenement(): void
+    {
+        $id = $this->missionPour($this->lou, $this->mia);
+        $this->assertNull($this->service->derniereEcheanceExpiree($this->mia));
+
+        $this->service->expirer($this->missions->trouverParId($id), new DateTimeImmutable('2026-10-22 09:00:00'));
+        $this->assertEquals(new DateTimeImmutable('2026-10-21 00:00:00'), $this->service->derniereEcheanceExpiree($this->mia));
+        $this->assertNull($this->service->derniereEcheanceExpiree($this->lou));
+    }
+
+    // C1 : le défi de la carte du jour se lit en un appel, depuis la mission du jour ; rien à l'état 5.
+    public function testLeDefiDuJourEstCeluiDeLaMissionDuJour(): void
+    {
+        $this->missionPour($this->lou, $this->mia);
+        $journee = $this->journeeDesDeuxOui();
+        $tirage = new TirageService($this->pdo, $journee, new TirageDepot($this->pdo), new DefiDepot($this->pdo), new JoueurDepot($this->pdo), $this->missions);
+        $instant = new DateTimeImmutable('2026-10-20 10:30:00');
+
+        $this->assertSame(self::$defi, $tirage->defiDuJour($this->lou, EtatAccueil::DefiEnvoye, $instant)?->id);
+        $this->assertNull($tirage->defiDuJour($this->mia, EtatAccueil::DefiRevele, $instant));
+    }
+
     // C1, parcours journée de jeu : la carte du jour est le défi envoyé à l'état 4, rien à l'état 5 (pas encore découvert), le défi reçu à l'état 6.
     public function testLaCarteDuJourSuitLEtatDeLAccueil(): void
     {

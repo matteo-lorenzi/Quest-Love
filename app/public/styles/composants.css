@@ -135,7 +135,7 @@
     height: 1.25rem;
     fill: var(--couleur-accent-vif);
     stroke: var(--couleur-accent);
-    stroke-width: 2;
+    stroke-width: 1.5;
 }
 
 .jauge-pv__coeur--perdu {
@@ -481,6 +481,25 @@
     color: var(--couleur-accent);
 }
 
+/* Code en tuiles (récit 22) : un caractère par tuile, le tiret en simple séparateur ; les tuiles passent à la ligne à 200 %. */
+.code-invitation__tuiles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-1);
+}
+
+.code-invitation__tuile {
+    min-width: 1.1em;
+    padding: var(--espace-1);
+    border: var(--bordure-1) solid var(--couleur-trait);
+    border-radius: var(--rayon-1);
+    background: var(--couleur-fond);
+    text-align: center;
+}
+
+.code-invitation__separateur { color: var(--couleur-trait); }
+
 .code-invitation__echeance { font-size: var(--taille-2); color: var(--couleur-discret); }
 .code-invitation__nouveau-code { align-self: flex-end; }
 
@@ -666,6 +685,19 @@
     border: var(--bordure-1) dashed var(--couleur-accent);
     border-radius: 50%;
     transform: translateX(-50%);
+}
+
+/* Geste (« toucher une carte ») : flèche manuscrite vers les cartes, décor hors trames sans contenu ; inutile une fois la carte piochée. */
+.eventail:not(.eventail--pioche) .eventail__places::after {
+    content: "⤵";
+    content: "⤵" / "";
+    position: absolute;
+    top: 0;
+    left: var(--espace-3);
+    font-family: var(--police-manuscrite);
+    font-size: var(--taille-5);
+    line-height: 1;
+    color: var(--couleur-accent);
 }
 
 .eventail__place { flex: 0 1 6.5rem; }
@@ -887,11 +919,11 @@ body:has(> :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--
 .jauge-pv--evenement .jauge-pv__coeur { width: 1.5rem; height: 1.5rem; stroke: none; }
 .jauge-pv--evenement .jauge-pv__coeur--perdu { stroke: var(--couleur-texte-inverse); }
 
-/* D1 : « −1 » géant derrière le contenu et fil coupé sous le titre, décor sans contenu.
+/* D1 : « −1 » géant (data-penalite, posé par le contrôleur depuis la constante) derrière le contenu et fil coupé sous le titre, décor sans contenu.
    Les blocs de texte prennent le fond accent pour rester lisibles s'ils passent sur le chiffre (200 %). */
 .bloc-evenement--expire::before {
-    content: "−1";
-    content: "−1" / "";
+    content: attr(data-penalite);
+    content: attr(data-penalite) / "";
     position: absolute;
     right: -0.1em;
     bottom: -0.15em;

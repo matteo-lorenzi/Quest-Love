@@ -15,14 +15,12 @@
     <?php if ($enCours): ?>
         <?php
         $texteFin = '[TEXTE À RÉDIGER : minuit est passé, recharge la page]';
-        // Minute supérieure : 30 s restantes ne s'affichent pas « 0 h 00 min ». Même calcul dans echeance.js.
-        $minutes = intdiv($secondesRestantes + 59, 60);
         ?>
         <?php // Pas d'aria-live : le décompte ne s'annonce pas à chaque minute (doc technique § 4.3). ?>
         <p class="echeance">
             À relever avant <time datetime="<?= $dateLimite->format(DATE_ATOM) ?>"><?= $dateLimite->format('H \h i') ?></time>.
             [TEXTE À RÉDIGER : temps restant]
-            <span class="echeance__reste" data-secondes="<?= $secondesRestantes ?>" data-fin="<?= e($texteFin) ?>"><?= $secondesRestantes > 0 ? sprintf('%d h %02d min', intdiv($minutes, 60), $minutes % 60) : e($texteFin) ?></span>
+            <span class="echeance__reste" data-secondes="<?= $secondesRestantes ?>" data-fin="<?= e($texteFin) ?>"><?= $secondesRestantes > 0 ? heuresMinutes($secondesRestantes) . ' min' : e($texteFin) ?></span>
         </p>
         <?php // La déclaration est définitive : elle passe d'abord par le panneau de confirmation (cadrage § 4.3). ?>
         <a class="bouton" href="index.php?ecran=defi-recu&amp;confirmer=realise">J'ai réalisé ce défi</a>

@@ -95,12 +95,12 @@ perimes=$(grep -nE "TODO\(simplif\).*écran \`[a-z-]+\` absent" -- "${fichiers[@
     done)
 [ -n "$perimes" ] && signaler "TODO(simplif) d'un écran qui existe désormais dans Routeur::ECRANS (le lever) :"$'\n'"$perimes"
 
-# 13 à 16. Feuilles de style (spec #139) : le design system de base.css reste la seule source des valeurs (doc technique § 2.4, § 4.5).
+# 13 à 16. Feuilles de style : le design system de base.css reste la seule source des valeurs (doc technique § 2.4, § 4.5).
 mapfile -t feuilles < <(printf '%s\n' "${fichiers[@]}" | grep '\.css$')
-# 13. Couleur brute (#…, rgb(, hsl() hors de base.css : une couleur passe par sa variable. Commentaires d'une ligne retirés (« #137 » n'est pas une couleur).
+# 13. Couleur brute (#…, rgb(, hsl(, hwb(, lab(, lch(, oklab(, oklch(, color() hors de base.css : une couleur passe par sa variable. Commentaires d'une ligne retirés (« #137 » n'est pas une couleur).
 brutes=$(for f in "${feuilles[@]}"; do
     [ "$f" = app/public/styles/base.css ] && continue
-    sed -E 's#/\*.*\*/##g' "$f" | grep -nE '#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?)\(' | sed "s#^#$f:#"
+    sed -E 's#/\*.*\*/##g' "$f" | grep -nE '#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(' | sed "s#^#$f:#"
 done)
 [ -n "$brutes" ] && signaler "couleur brute hors de base.css (employer une variable du design system) :"$'\n'"$brutes"
 # 14. var(--x) employé dans une feuille ou une vue mais défini nulle part dans base.css : une faute de frappe ne passerait qu'en silence.

@@ -16,7 +16,7 @@ class QuitterDuoControleur
         $retour = $origine !== null ? self::parametre($origine) : Routeur::ecranDeLEtape($service->etapeAcces($joueur));
         Vue::rendre('f2-quitter-duo', 'Quitter mon duo', [
             'retour' => $retour,
-            'partenaire' => $service->pseudoPartenaire($joueur),
+            'partenaire' => $service->partenaire($joueur)?->pseudo,
         ]);
     }
 

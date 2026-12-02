@@ -16,7 +16,7 @@ class ProfilControleur
         Vue::rendre('f1-profil', 'Mon profil', [
             'pseudo' => $joueur->pseudo,
             'identifiant' => $joueur->identifiant,
-            'partenaire' => $elements['carteDuo'] ? $service->pseudoPartenaire($joueur) : null,
+            'partenaire' => $elements['carteDuo'] ? $service->partenaire($joueur)?->pseudo : null,
             ...$elements,
         ]);
     }
