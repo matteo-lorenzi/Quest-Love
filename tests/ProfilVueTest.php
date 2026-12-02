@@ -35,6 +35,32 @@ class ProfilVueTest extends TestCase
         $this->assertStringContainsString('Tu es en duo avec Tom', $html);
     }
 
+    // Sections des trames : identité, carte du duo à initiales cachées au lecteur d'écran (pseudo du partenaire en texte), liste de liens, zone sensible ; en-tête sans retour avec duo.
+    public function testLesSectionsPortentLeursClassesEtLesInitialesSontCachees(): void
+    {
+        $html = $this->rendre();
+
+        $this->assertStringContainsString('<header class="entete-ecran entete-ecran--sans-retour">', $html);
+        $this->assertStringContainsString('<p class="identite__pseudo texte-coupe">Léa &lt;b&gt;</p>', $html);
+        $this->assertStringContainsString('<span class="identite__identifiant texte-coupe">lea.martin&amp;co</span>', $html);
+        $this->assertStringContainsString('<span class="initiales initiales--joueur carte-duo__initiales" aria-hidden="true">L</span>', $html);
+        $this->assertStringContainsString('<span class="initiales initiales--partenaire carte-duo__initiales" aria-hidden="true">T</span>', $html);
+        $this->assertStringContainsString('<p class="carte-duo__texte texte-coupe">Tu es en duo avec Tom</p>', $html);
+        $this->assertSame(3, substr_count($html, 'class="liste-liens__lien"'));
+        $this->assertStringContainsString('class="zone-sensible__lien bouton bouton--secondaire"', $html);
+        $this->assertStringContainsString('class="zone-sensible__lien zone-sensible__lien--discret lien"', $html);
+    }
+
+    // Sans duo : ni carte du duo ni initiales, l'en-tête garde sa flèche.
+    public function testSansDuoNiCarteDuoNiInitiales(): void
+    {
+        $html = $this->rendre(sansDuo: true);
+
+        $this->assertStringNotContainsString('carte-duo', $html);
+        $this->assertStringNotContainsString('initiales', $html);
+        $this->assertStringContainsString('<header class="entete-ecran">', $html);
+    }
+
     // La déconnexion est un formulaire POST vers deconnexion qui porte le jeton : un aperçu de lien ne déconnecte pas.
     public function testLaDeconnexionEstUnPostAvecJeton(): void
     {

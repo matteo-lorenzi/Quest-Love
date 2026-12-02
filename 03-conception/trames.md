@@ -263,11 +263,11 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : rappelle avec qui le joueur forme son duo.
 - **Écrans** : B1 · cas déjà en duo, B2 · attente, F1 (avec duo, duo sans accès au jeu).
 - **États et variantes** : défaut avec initiales (B1, B2, F1 : « Carte : duo actuel · initiales du duo et pseudo du partenaire »). F1 passe aux avatars (initiales) sur décision du binôme du 02/12 ; la variante \`--texte\` est retirée.
-- **Code actuel** : paragraphe \`texte-coupe\` (F1).
+- **Code actuel** : composant \`carte-duo.php\` (F1), bloc \`carte-duo\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
-| \`initiales\` | Deux briques \`initiales\` face à face | F | 1 | zoné, absent des vues |
+| \`initiales\` | Deux briques \`initiales\` face à face | F | 1 | élément \`carte-duo__initiales\` |
 | \`texte\` | Phrase qui porte le pseudo du partenaire, coupé par « … » s'il déborde | O | 30 (base) + 20 | Tu es en duo avec Owen |
 
 ### \`identite\`
@@ -275,7 +275,7 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : montre au joueur son pseudo et son identifiant, lus par lui seul.
 - **Écrans** : F1 (tous cas).
 - **États et variantes** : aucun.
-- **Code actuel** : éléments du bloc d'écran \`profil\` (\`profil__libelle\`, \`texte-coupe\`).
+- **Code actuel** : bloc \`identite\` dans le bloc d'écran \`profil\` (\`identite__libelle profil__libelle\`).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -313,7 +313,7 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : annonce un événement ou une conséquence, avec une seule issue principale.
 - **Écrans** : D1, D3, D5 (gabarit « écran d'événement ») ; F2, F3 (avertissement et confirmation) ; G1 (erreur).
 - **États et variantes** : \`--expire\` (D1, variante « jamais découvert » sur le seul texte) ; \`--zero\` (D5) ; \`--dissous\` (D3) ; \`--irreversible\` (F2, F3 : avertissement, action principale et annulation) ; \`--erreur\` (G1 ; variante « action impossible » avec « Réessayer »).
-- **Code actuel** : bloc \`bloc-evenement\` (D1, D3, D5) ; blocs d'écran \`quitter-duo\`, \`supprimer-compte\`, \`erreur\` (F2, F3, G1).
+- **Code actuel** : bloc \`bloc-evenement\` (D1, D3, D5, composant \`bloc-evenement.php\`) ; en mélange BEM sur les blocs d'écran \`quitter-duo\`, \`supprimer-compte\`, \`erreur\` (F2, F3, G1).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -321,7 +321,7 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 | \`illustration\` | Brique \`illustration\` | F | — | zoné, absent des vues |
 | \`titre\` | « Titre de l'événement » | O | 30 | Défi expiré · Duo dissous · Plus de points de vie |
 | \`texte\` | Message du maître du jeu, sans jugement (« Message ») | O | 160 | [TEXTE À RÉDIGER : ton défi n'a pas été réalisé avant minuit ; tu perds 1 PV] |
-| \`rappel\` | « Encart de rappel · ce qui s'est passé et son effet » : étiquette, ligne, brique \`jauge-pv\` en D1 et D5 | F | 80 | zoné, absent des vues (D1 : rappel du défi, −1 PV) |
+| \`rappel\` | « Encart de rappel · ce qui s'est passé et son effet » : étiquette, ligne, brique \`jauge-pv\` en D1 et D5 | F | 80 | jauge seule, \`jauge-pv--evenement bloc-evenement__rappel\` (rappel du défi : pas encore lu par le contrôleur) |
 | \`avertissement\` | F2, F3 : « Avertissement · action irréversible, conséquence annoncée en une phrase » ; code : \`quitter-duo__avertissement\`, \`supprimer-compte__avertissement\` | F | 160 | Cette action est irréversible. Ton compte et tout ce qui te concerne seront supprimés. |
 | \`action\` | Brique \`bouton\` principal (« Continuer → événement suivant, puis C1 ») | O | 30 | [TEXTE À RÉDIGER : revenir à l'accueil] · Quitter mon duo |
 | \`action-secondaire\` | F2, F3 : « Annuler → écran d'origine » ; G1 · action impossible : « Réessayer » | F | 15 | Annuler |

@@ -1,5 +1,5 @@
 <?php
-// Composant jauge de points de vie — C1 (D1 et D5 à venir) — refonte graphique (lot 1) — commun : un cœur par point de départ, le perdu dessiné en creux, puis le chiffre (cadrage § 8.5).
+// Composant jauge de points de vie — C1, D1, D5 (B2 à venir) — refonte graphique (lot 1) — commun : un cœur par point de départ, le perdu dessiné en creux, puis le chiffre (cadrage § 8.5).
 // Reçoit : $pvJauge (points de vie montrés), $classesJauge (modificateur de variante, --colonne ou --evenement, et classe de la section qui la porte).
 // Cœurs cachés au lecteur d'écran : le chiffre en texte porte l'information, sans dépendre de la forme ni de la couleur (cadrage § 9).
 ?>

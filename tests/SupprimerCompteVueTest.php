@@ -25,6 +25,16 @@ class SupprimerCompteVueTest extends TestCase
         $this->assertStringContainsString('Ton duo avec Tom &lt;b&gt; sera aussi dissous.', $html);
     }
 
+    // Section bloc-evenement --irreversible des trames : avertissement et action principale portent leurs éléments.
+    public function testLEcranPorteLaSectionIrreversible(): void
+    {
+        $html = $this->rendre(null);
+
+        $this->assertStringContainsString('<main class="supprimer-compte bloc-evenement bloc-evenement--irreversible">', $html);
+        $this->assertStringContainsString('class="supprimer-compte__avertissement bloc-evenement__avertissement"', $html);
+        $this->assertStringContainsString('<button class="bouton bloc-evenement__action" type="submit">', $html);
+    }
+
     // Sans duo : pas de phrase sur le duo.
     public function testSansDuoAucunePhraseSurLeDuo(): void
     {
@@ -47,7 +57,7 @@ class SupprimerCompteVueTest extends TestCase
             '#<form method="post" action="index\.php\?ecran=supprimer-compte">\s*<input type="hidden" name="jeton" value="jeton-de-test">#',
             $html,
         );
-        $this->assertStringContainsString('<a href="index.php?ecran=profil">Annuler</a>', $html);
+        $this->assertStringContainsString('<a class="lien bloc-evenement__action-secondaire" href="index.php?ecran=profil">Annuler</a>', $html);
         $this->assertStringContainsString('href="index.php?ecran=profil" aria-label="Retour"', $html);
     }
 }

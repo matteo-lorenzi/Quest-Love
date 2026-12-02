@@ -1,0 +1,81 @@
+<?php
+// Tests de la vue d-evenement et de G1 (composant bloc-evenement) — D1, D3, D5, G1 — parcours 2 (journée de jeu) et sortie d'erreur — refonte graphique (lot 1) — B.
+
+use PHPUnit\Framework\TestCase;
+
+// Vue.php définit e() ; Joueur vient du chargement automatique de l'amorce.
+require_once __DIR__ . '/../app/noyau/Vue.php';
+
+class EvenementVueTest extends TestCase
+{
+    // Rend l'écran d'événement comme Vue::rendre le ferait, sans gabarit d'en-tête ni de pied.
+    private function rendre(string $variante, ?int $pv, ?string $etiquette = null): string
+    {
+        $vue = 'd-evenement';
+        $titre = 'Défi expiré';
+        $texte = 'Ton défi <b>';
+        $ecranAction = 'accueil';
+        $libelleAction = 'Revenir';
+        ob_start();
+        require __DIR__ . '/../app/vues/ecrans/d-evenement.php';
+        return ob_get_clean();
+    }
+
+    // D1 : la variante --expire, l'étiquette datée du serveur, la jauge en rappel (cœurs cachés, perdus en creux, chiffre en texte) et l'action principale.
+    public function testD1PorteSaVarianteSonEtiquetteEtLaJaugeEnRappel(): void
+    {
+        $html = $this->rendre('expire', 4, '02/12 — 00 h 00');
+
+        $this->assertStringContainsString('<main class="bloc-evenement bloc-evenement--expire">', $html);
+        $this->assertStringContainsString('<p class="bloc-evenement__etiquette">02/12 — 00 h 00</p>', $html);
+        $this->assertStringContainsString('class="jauge-pv jauge-pv--evenement bloc-evenement__rappel"', $html);
+        $this->assertSame(Joueur::PV_DEPART, preg_match_all('#<svg class="jauge-pv__coeur[^"]*" aria-hidden="true"#', $html));
+        $this->assertSame(Joueur::PV_DEPART - 4, substr_count($html, 'jauge-pv__coeur--perdu'));
+        $this->assertStringContainsString('<span class="jauge-pv__chiffre">4 PV</span>', $html);
+        $this->assertStringContainsString('<a class="bouton bloc-evenement__action" href="index.php?ecran=accueil">Revenir</a>', $html);
+        $this->assertStringContainsString('Ton défi &lt;b&gt;', $html);
+    }
+
+    // D1 suivi de D5 : la jauge montre la chute à zéro, tous les cœurs en creux.
+    public function testD1AZeroMontreTousLesCoeursEnCreux(): void
+    {
+        $html = $this->rendre('expire', 0, '02/12 — 00 h 00');
+
+        $this->assertSame(Joueur::PV_DEPART, substr_count($html, 'jauge-pv__coeur--perdu'));
+        $this->assertStringContainsString('<span class="jauge-pv__chiffre">0 PV</span>', $html);
+    }
+
+    // D3 : variante --dissous, ni étiquette ni jauge ; le décor de D1 n'a aucun contenu dans le HTML.
+    public function testD3SansEtiquetteNiJauge(): void
+    {
+        $html = $this->rendre('dissous', null);
+
+        $this->assertStringContainsString('bloc-evenement--dissous', $html);
+        $this->assertStringNotContainsString('bloc-evenement__etiquette', $html);
+        $this->assertStringNotContainsString('jauge-pv', $html);
+        $this->assertStringNotContainsString('−1', $html);
+    }
+
+    // D5 : variante --zero, jauge pleine sans cœur perdu.
+    public function testD5MontreLaJaugePleine(): void
+    {
+        $html = $this->rendre('zero', Joueur::PV_DEPART);
+
+        $this->assertStringContainsString('bloc-evenement--zero', $html);
+        $this->assertSame(0, substr_count($html, 'jauge-pv__coeur--perdu'));
+    }
+
+    // G1 : la section bloc-evenement --erreur en mélange BEM, une action principale vers l'entrée.
+    public function testG1PorteLaVarianteErreur(): void
+    {
+        $titre = 'Page introuvable';
+        $texte = 'Rien ici';
+        ob_start();
+        require __DIR__ . '/../app/vues/ecrans/g1-erreur.php';
+        $html = ob_get_clean();
+
+        $this->assertStringContainsString('<main class="erreur bloc-evenement bloc-evenement--erreur">', $html);
+        $this->assertStringContainsString('class="erreur__titre bloc-evenement__titre"', $html);
+        $this->assertStringContainsString('class="erreur__lien bouton bloc-evenement__action" href="index.php"', $html);
+    }
+}

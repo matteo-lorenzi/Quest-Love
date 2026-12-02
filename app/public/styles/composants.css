@@ -366,42 +366,102 @@
     text-overflow: ellipsis;
 }
 
-/* Liste de liens et d'actions en ligne (F1) : chaque ligne est une cible de 44 px au moins (cadrage § 9). */
+/* Identité de F1 : le pseudo en très grand, coupé par « … » s'il déborde, l'identifiant dessous. */
+.identite__pseudo {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-8);
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+.identite__identifiant { font-weight: var(--graisse-grasse); }
+
+/* Carte du duo (F1) : les deux initiales face à face, la phrase à côté ; min-width laisse la coupe « … » jouer. */
+.carte-duo {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+    margin-block: var(--espace-4);
+}
+
+.carte-duo__texte { flex: 1; min-width: 0; font-weight: var(--graisse-demi); }
+
+/* Liste de liens et d'actions en ligne (F1) : chaque ligne est une cible de 44 px au moins (cadrage § 9), séparée par un filet, numérotée par un compteur (décor). */
 .liste-liens {
     margin: var(--espace-4) 0;
     padding: 0;
     list-style: none;
+    counter-reset: lien;
 }
 
-.liste-liens__lien,
-.zone-sensible__lien {
+.liste-liens > li { border-top: var(--bordure-1) solid var(--couleur-trait); }
+.liste-liens > li:last-child { border-bottom: var(--bordure-1) solid var(--couleur-trait); }
+
+.liste-liens__lien {
     display: flex;
-    align-items: center;
-    gap: var(--espace-1);
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espace-1) var(--espace-2);
     min-height: 44px;
     width: 100%;
-    padding: 0;
+    padding: var(--espace-2) 0;
     border: 0;
     background: none;
-    color: var(--couleur-accent);
+    color: var(--couleur-texte);
     font: inherit;
+    font-weight: var(--graisse-grasse);
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
+}
+
+.liste-liens__lien:hover { text-decoration: underline; }
+
+/* Numéro du filet : décor, sans texte de remplacement pour le lecteur d'écran. */
+.liste-liens__lien::before {
+    counter-increment: lien;
+    content: counter(lien, decimal-leading-zero);
+    content: counter(lien, decimal-leading-zero) / "";
+    min-width: 1.5rem;
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-normale);
+    color: var(--couleur-accent);
 }
 
 /* profil__libelle : libellé de l'identifiant en tête de F1, hors de la liste de liens, au même ton que les précisions. */
 .liste-liens__precision,
-.profil__libelle { color: var(--couleur-discret); }
+.profil__libelle { color: var(--couleur-discret); font-weight: var(--graisse-normale); }
 
-/* Zone des actions destructrices, séparée du reste et sobre (F1, cadrage § 10). */
+/* Zone des actions irréversibles, séparée du reste par un filet et un grand écart (F1, cadrage § 10). Liens : bouton secondaire et bloc lien. */
 .zone-sensible {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-3);
     margin-top: var(--espace-5);
-    padding-top: var(--espace-3);
-    border-top: 1px solid var(--couleur-trait);
+    padding-top: var(--espace-4);
+    border-top: var(--bordure-1) solid var(--couleur-trait);
 }
 
-.zone-sensible__titre { font-size: 1rem; color: var(--couleur-discret); }
-.zone-sensible__lien--discret { font-size: 0.875rem; color: var(--couleur-discret); }
+.zone-sensible__titre {
+    flex-basis: 100%;
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+/* Flèche manuscrite vers les actions : décor, sans texte de remplacement. */
+.zone-sensible__titre::after {
+    content: " ⤵";
+    content: " ⤵" / "";
+    font-family: var(--police-manuscrite);
+    color: var(--couleur-texte);
+}
 
 /* Flèche ← de l'en-tête (A2, A3, B1, B3, F1, F2) : zone de 44 × 44 px au moins (cadrage § 9). */
 .entete-ecran__retour {
@@ -413,20 +473,103 @@
     text-decoration: none;
 }
 
-/* Écran d'événement (D1, D3, D5) : fond accent, bouton principal inversé pour rester distinct du fond. */
+/* Bloc d'événement : un titre en Anton, un texte, une seule action principale ; F2, F3 et G1 sur le fond de la page. */
 .bloc-evenement {
     display: flex;
     flex-direction: column;
     gap: var(--espace-4);
-    padding: var(--espace-4);
+}
+
+.bloc-evenement__titre {
+    font-family: var(--police-titre-evenement);
+    font-weight: var(--graisse-normale);
+    font-size: var(--taille-6);
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    color: var(--couleur-accent);
+}
+
+/* Avertissement de F2 et F3 : l'action irréversible se lit avant le bouton, filet accent à gauche. */
+.bloc-evenement__avertissement {
+    padding-left: var(--espace-3);
+    border-left: var(--bordure-2) solid var(--couleur-accent);
+    font-weight: var(--graisse-demi);
+}
+
+.bloc-evenement__action { width: 100%; }
+.bloc-evenement__action-secondaire { align-self: center; }
+
+/* Gabarit « écran d'événement » (D1, D3, D5) : toute la page en fond accent, sans barre basse à réserver. */
+body:has(> :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous)) {
+    padding-bottom: var(--espace-3);
     background: var(--couleur-accent);
+}
+
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: calc(100vh - 2 * var(--espace-3));
+    padding-top: var(--espace-5);
     color: var(--couleur-texte-inverse);
 }
 
-.bloc-evenement :focus-visible { outline-color: var(--couleur-focus-inverse); }
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__titre { font-size: var(--taille-7); color: var(--couleur-texte-inverse); }
 
-.bloc-evenement .bouton {
+/* Sur fond accent, encre sur brique ne donne que 2,25:1 : le contour de focus passe en crème (note de la spec #132, correction 8). */
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) :focus-visible { outline-color: var(--couleur-focus-inverse); }
+
+/* Bouton principal inversé, poussé en bas de l'écran. */
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__action {
+    margin-top: auto;
     border-color: var(--couleur-texte-inverse);
     background: var(--couleur-texte-inverse);
     color: var(--couleur-accent);
+}
+
+/* Étiquette datée de D1 : le texte vient du serveur. */
+.bloc-evenement__etiquette {
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-demi);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--couleur-discret-inverse);
+}
+
+/* Rappel de D1 et D5 : la jauge entre deux filets. */
+.bloc-evenement__rappel {
+    padding-block: var(--espace-3);
+    border-block: var(--bordure-1) solid var(--couleur-texte-inverse);
+}
+
+/* Jauge sur fond accent : cœur plein orange (3,57:1, note de la spec #132), perdu en creux crème. */
+.jauge-pv--evenement .jauge-pv__coeur { width: 1.5rem; height: 1.5rem; stroke: none; }
+.jauge-pv--evenement .jauge-pv__coeur--perdu { stroke: var(--couleur-texte-inverse); }
+
+/* D1 : « −1 » géant derrière le contenu et fil coupé sous le titre, décor sans contenu.
+   Les blocs de texte prennent le fond accent pour rester lisibles s'ils passent sur le chiffre (200 %). */
+.bloc-evenement--expire::before {
+    content: "−1";
+    content: "−1" / "";
+    position: absolute;
+    right: -0.1em;
+    bottom: -0.15em;
+    z-index: -1;
+    font-family: var(--police-titre-evenement);
+    font-size: min(30rem, 65vh);
+    line-height: 1;
+    color: var(--couleur-accent-vif);
+}
+
+.bloc-evenement--expire > :not(.bloc-evenement__action) { background: var(--couleur-accent); }
+
+.bloc-evenement--expire .bloc-evenement__titre::after {
+    content: "";
+    display: block;
+    height: 0.5rem;
+    margin: var(--espace-3) calc(-1 * var(--espace-3)) 0;
+    border-radius: var(--rayon-3);
+    background: linear-gradient(to right, var(--couleur-accent-vif) 0 45%, transparent 45% 55%, var(--couleur-accent-vif) 55%);
+    transform: rotate(-2deg);
 }
