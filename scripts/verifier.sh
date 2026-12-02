@@ -35,7 +35,7 @@ for f in "${fichiers[@]}"; do
         *.php) [[ "$l1" =~ ^\<\?php\ //\  || ( "$l1" == '<?php' && "$l2" =~ ^//\  ) ]] ;;
         *.sql) [[ "$l1" =~ ^--\  ]] ;;
         *.css | *.js) [[ "$l1" =~ ^/[*/] ]] ;;
-        *.svg) [[ "$l1" == '<!-- '* ]] ;;
+        *.svg) [[ "$l1" =~ ^\<!--\  ]] ;; # image servie par l'application (brique illustration) : commentaire XML avant <svg>
         *) [[ "$l1" =~ ^#\  ]] ;;
     esac || signaler "ligne d'en-tête absente : $f"
 done

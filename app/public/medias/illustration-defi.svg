@@ -1,6 +1,6 @@
-<!-- Pictogramme « defi » de la brique illustration — C2, C3 à venir — refonte graphique (lot 1) — commun : exporté de la page Figma « Design system » (247:487), décoratif (alt=""). -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
-<rect x="0.75" y="0.75" width="54.5" height="54.5" rx="13.25" fill="#FFFFFF" stroke="#1E1712" stroke-width="1.5"/>
-<path d="M24 18H32C33.6569 18 35 19.3431 35 21V35C35 36.6569 33.6569 38 32 38H24C22.3431 38 21 36.6569 21 35V21C21 19.3431 22.3431 18 24 18Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
-<path d="M28 31.9998C28 31.9998 24 29.4998 24 26.7998C24 25.5998 24.9 24.7998 25.9 24.7998C26.8 24.7998 27.6 25.3998 28 25.9998C28.4 25.3998 29.2 24.7998 30.1 24.7998C31.1 24.7998 32 25.5998 32 26.7998C32 29.4998 28 31.9998 28 31.9998Z" fill="#F29C23"/>
+<!-- Illustration du défi — C2 et C3 — refonte graphique (lot 1) — commun : variante « defi » de la brique illustration, exportée de Figma (247:487), décorative (alt=""). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56" fill="none">
+<rect x="0.75" y="0.75" width="54.5" height="54.5" rx="13.25" fill="#ffffff" stroke="#1e1712" stroke-width="1.5"/>
+<path d="M24 18H32C33.6569 18 35 19.3431 35 21V35C35 36.6569 33.6569 38 32 38H24C22.3431 38 21 36.6569 21 35V21C21 19.3431 22.3431 18 24 18Z" stroke="#1e1712" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M28 32C28 32 24 29.5 24 26.8C24 25.6 24.9 24.8 25.9 24.8C26.8 24.8 27.6 25.4 28 26C28.4 25.4 29.2 24.8 30.1 24.8C31.1 24.8 32 25.6 32 26.8C32 29.5 28 32 28 32Z" fill="#f29c23"/>
 </svg>
