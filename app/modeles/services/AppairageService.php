@@ -32,7 +32,13 @@ class AppairageService
     // Pseudo du partenaire du joueur, ou null s'il n'a pas de duo : B1 (variante), B2 (attente) et F2 l'affichent.
     public function pseudoPartenaire(Joueur $joueur): ?string
     {
-        return $this->joueurs->trouverPartenaire($joueur)?->pseudo;
+        return $this->partenaire($joueur)?->pseudo;
+    }
+
+    // Partenaire du joueur, ou null s'il n'a pas de duo : C1 montre son pseudo et ses PV.
+    public function partenaire(Joueur $joueur): ?Joueur
+    {
+        return $this->joueurs->trouverPartenaire($joueur);
     }
 
     // B1 — aiguillage de l'affichage. B1 vérifie la formation du duo à chaque chargement (cadrage § 8.5). Un duo formé pendant l'attente renvoie à B2,

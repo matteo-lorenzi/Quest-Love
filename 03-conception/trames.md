@@ -44,7 +44,7 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : barre basse qui mène aux onglets principaux (cadrage § 8.5).
 - **Écrans** : C1 (tous états), F1 avec duo. Jamais sur B2, les écrans d'événement ni les sous-écrans focalisés.
 - **États et variantes** : onglet \`--actif\` (\`aria-current="page"\`) : fond plein et \`repere\` (un point) ; onglet \`--indisponible\` (Gages, Historique avant le lot 2), grisé (\`couleur/indisponible\`) et tracé en pointillés, pour ne pas reposer sur la couleur seule (cadrage § 9) ; pas un lien tant que l'onglet n'existe pas.
-- **Code actuel** : bloc \`navigation\` (\`gabarits/navigation.php\`).
+- **Code actuel** : bloc \`navigation\` (\`gabarits/navigation.php\`) ; picto \`navigation__picto\`, libellé en \`texte-masque\`, onglet indisponible en \`span\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -165,9 +165,9 @@ Le titre de la page est le \`titre\` de \`entete-ecran\`.
 |---|---|---|---|---|
 | \`centre\` | Élément commun au duo (« Jour de jeu · élément commun au duo, centré ») | O | 30 | À toi de piocher |
 | \`colonne\` | Une par joueur, symétriques (« Colonne joueur »), joueur à gauche | O | — | — |
-| \`colonne\` › \`initiales\` | Brique \`initiales\` (« initiale et pseudo ») ; tranché le 02/12 (#137) : l'initiale dans une bulle ronde colorée ; les avatars dessinés de la combinaison validée restent au lot 3 (cadrage § 8.5) | O | 1 | zoné, absent des vues |
+| \`colonne\` › \`initiales\` | Brique \`initiales\` (« initiale et pseudo ») ; tranché le 02/12 (#137) : l'initiale dans une bulle ronde colorée ; les avatars dessinés de la combinaison validée restent au lot 3 (cadrage § 8.5) | O | 1 | composant \`initiales.php\`, élément \`socle-c1__initiales\` |
 | \`pseudo\` | Pseudo, coupé par « … » s'il déborde | O | 30 (base) | Jade |
-| \`colonne\` › \`pv\` | Brique \`jauge-pv\` (« points de vie : forme + chiffre ») ; calque Figma \`pv\` | O | — | zoné, absent des vues |
+| \`colonne\` › \`pv\` | Brique \`jauge-pv\` (« points de vie : forme + chiffre ») ; calque Figma \`pv\` | O | — | composant \`jauge-pv.php\`, élément \`socle-c1__pv\` |
 | \`statut\` | État du jour du joueur (« état du jour ») | F | 20 | Défi envoyé |
 | \`colonne\` › \`gages\` | Gages en attente (« gages en attente (lot 2) ») | F | 15 | lot 2, pas encore implémenté |
 | \`action\` | Section \`zone-action\`, pleine largeur | O | — | voir \`zone-action\` |
@@ -179,7 +179,7 @@ Le socle Figma porte aussi l'en-tête et la navigation : ce sont les sections \`
 - **Rôle** : dit au joueur où en est sa journée et lui donne la seule action utile.
 - **Écrans** : C1, colonne B de la bande 02 : états 1 à 6 et cas « aucun jeu ».
 - **États et variantes** : mêmes états que \`socle-c1\`. Variantes de \`--journee-blanche\` sur le seul message (ton refus, celui du partenaire, absence de réponse) ; \`--premier-jour-demain\` ajoute illustration et lien vers B3.
-- **Code actuel** : élément \`socle-c1__action\`.
+- **Code actuel** : élément \`socle-c1__action\`, mélangé \`zone-action zone-action--<état>\` (C1 ; carte du jour en \`carte-defi--resume zone-action__carte\`, messages en \`zone-action__message\`).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -335,8 +335,8 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 | \`champ\` | Recueille une donnée : libellé, règle, saisie, erreur | texte, mot de passe, code | vide, rempli, focus, en erreur (\`aria-invalid\`, \`aria-describedby\`) | élément \`formulaire__champ\` |
 | \`zone-erreur\` | Dit en texte ce qui a échoué, à côté de ce qui l'a causé | sous un champ, générale (en tête d'écran ou de panneau) | absente, présente | \`formulaire__erreur\`, \`connexion__erreur\`, \`inscription__erreur\`, \`salle-attente__erreur\`, \`accueil__message\`, \`tirage__message\` |
 | \`echeance\` | Donne l'heure limite en texte statique et, pour le défi, le temps restant (doc technique § 3.8, § 4.3) | 12 h (participation, choix), minuit (défi), code d'invitation (60 min) ; \`--cadran\` (C2 : part de la matinée écoulée en cadran circulaire, \`cadran\`, \`reste\`, \`legende\` ; dessin statique calculé par le serveur à l'affichage, sans décompte, à côté du texte statique : \`echeance.js\` reste réservé à C3, doc technique § 4.3) | en cours, passée | bloc \`echeance\`, \`echeance__reste\` (C3) |
-| \`jauge-pv\` | Montre les points de vie par une forme et un chiffre, jamais par la couleur seule (cadrage § 8.5) : cinq \`coeur\`, un par point, le cœur perdu reste dessiné en creux (\`--perdu\`), puis le \`chiffre\` (« 4 PV ») | colonne du socle, événement (perte en D1, remise à 5 en D5) | 5 à 1 PV, perte en cours | absente des vues |
-| \`initiales\` | Représente un joueur par l'initiale de son pseudo (avatars graphiques : lot 3) | joueur, partenaire | aucun | absente des vues |
+| \`jauge-pv\` | Montre les points de vie par une forme et un chiffre, jamais par la couleur seule (cadrage § 8.5) : cinq \`coeur\`, un par point, le cœur perdu reste dessiné en creux (\`--perdu\`), puis le \`chiffre\` (« 4 PV ») | colonne du socle, événement (perte en D1, remise à 5 en D5) | 5 à 1 PV, perte en cours | composant \`jauge-pv.php\` (\`--colonne\` en C1) |
+| \`initiales\` | Représente un joueur par l'initiale de son pseudo (avatars graphiques : lot 3) | joueur, partenaire | aucun | composant \`initiales.php\` (\`--joueur\`, \`--partenaire\`) |
 | \`progression\` | Situe l'écran dans une suite : « 1 / n » | onboarding, événements enchaînés | étape courante | élément \`onboarding__progression\` |
 | \`illustration\` | Porte la chaleur ponctuelle aux quatre moments du cadrage § 8.5 ; décorative, texte de remplacement vide | ambiance (A1), attente (B1, C1 état 2), règle, révélation, défi, journée blanche, événement, erreur | aucun | absente des vues (\`TODO(simplif)\` de G1) |
 

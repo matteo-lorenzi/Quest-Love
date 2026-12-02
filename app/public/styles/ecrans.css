@@ -1,1 +1,8 @@
 /* Styles propres à un seul écran — tous écrans — refonte graphique (lot 1) — commun. Doit rester la plus petite des trois feuilles (doc technique § 4.5) : un style répété devient un composant. */
+
+/* C1 : lien « Quitter mon duo » sous le socle, cible de 44 px de haut (cadrage § 9). */
+.accueil__quitter a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}

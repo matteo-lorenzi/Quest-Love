@@ -36,14 +36,19 @@ class AccueilControleur
         Routeur::rediriger('accueil');
     }
 
-    // L'état vient du service ; $message (ou null) explique une réponse refusée.
+    // L'état vient du service ; $message (ou null) explique une réponse refusée. Le partenaire est lu en entier : sa colonne montre son pseudo et ses PV.
     private function rendre(Joueur $joueur, ?string $message): void
     {
         $etat = $this->journee->etatAccueil($joueur, $this->maintenant);
+        $partenaire = AppairageService::construire($this->pdo)->partenaire($joueur);
+        $mission = $this->journee->missionDuJour($joueur, $etat, $this->maintenant);
         Vue::rendre('c1-accueil', 'Accueil', [
             'etat' => $etat,
             'pseudo' => $joueur->pseudo,
-            'partenaire' => AppairageService::construire($this->pdo)->pseudoPartenaire($joueur),
+            'partenaire' => $partenaire?->pseudo,
+            'pv' => $joueur->pv,
+            'pvPartenaire' => $partenaire?->pv,
+            'defi' => $mission === null ? null : (new DefiDepot($this->pdo))->trouverParId($mission->defiId),
             'defiEnvoye' => $this->journee->statutDefiEnvoye($joueur, $this->maintenant),
             // Le panneau « pas aujourd'hui » s'ouvre par un lien, sans JavaScript (la CSP n'en permet aucun), et seulement tant que la question se pose.
             'confirmerNon' => $etat === EtatAccueil::Question && ($_GET['confirmer'] ?? null) === 'non',

@@ -206,6 +206,19 @@ class MissionServiceTest extends TestCase
         $this->assertSame(StatutMission::Valide, $journee->statutDefiEnvoye($this->lou, new DateTimeImmutable('2026-10-20 18:05:00')));
     }
 
+    // C1, parcours journée de jeu : la carte du jour est le défi envoyé à l'état 4, rien à l'état 5 (pas encore découvert), le défi reçu à l'état 6.
+    public function testLaCarteDuJourSuitLEtatDeLAccueil(): void
+    {
+        $id = $this->missionPour($this->lou, $this->mia);
+        $journee = $this->journeeDesDeuxOui();
+        $instant = new DateTimeImmutable('2026-10-20 10:30:00');
+
+        $this->assertSame($id, $journee->missionDuJour($this->lou, EtatAccueil::DefiEnvoye, $instant)?->id);
+        $this->assertNull($journee->missionDuJour($this->mia, EtatAccueil::DefiRevele, $instant));
+        $this->service->decouvrir($this->mia, $instant);
+        $this->assertSame($id, $journee->missionDuJour($this->mia, EtatAccueil::DefiEnCours, $instant)?->id);
+    }
+
     // Les deux joueurs ont dit oui ce matin : l'accueil lit alors les missions du jour.
     private function journeeDesDeuxOui(): JourneeService
     {

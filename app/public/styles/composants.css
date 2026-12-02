@@ -1,69 +1,208 @@
-/* Styles des composants partagés — C1 et écrans du lot 1 — lot 1 — commun : boutons, socle C1, carte de défi, panneau de confirmation, barre basse. */
+/* Styles des composants partagés — C1 et écrans du lot 1 — lot 1 — commun : boutons, liens discrets, socle C1, jauge de PV, initiales, carte de défi, panneau de confirmation, barre basse. */
 
 /* 44 × 44 px minimum pour toute zone interactive (cadrage § 9). */
 .bouton {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: var(--espace-3);
     min-height: 44px;
     min-width: 44px;
-    padding: var(--espace-2) var(--espace-4);
-    border: 2px solid var(--couleur-accent);
-    border-radius: 0.5rem;
+    padding: var(--espace-2) var(--espace-2) var(--espace-2) var(--espace-4);
+    border: var(--bordure-1) solid var(--couleur-accent);
+    border-radius: var(--rayon-3);
     background: var(--couleur-accent);
     color: var(--couleur-texte-inverse);
     font: inherit;
+    font-weight: var(--graisse-demi);
+    text-align: left;
     text-decoration: none;
     cursor: pointer;
 }
 
-.bouton--secondaire {
-    background: transparent;
-    color: var(--couleur-accent);
+/* Pastille fléchée du bouton principal : décor, sans texte de remplacement pour le lecteur d'écran. */
+.bouton::after {
+    content: "→";
+    content: "→" / "";
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--rayon-3);
+    background: var(--couleur-accent-vif);
+    color: var(--couleur-texte);
 }
 
+.bouton:hover { text-decoration: underline; }
+.bouton:active { transform: translateY(1px); }
+
+.bouton--secondaire {
+    justify-content: center;
+    padding-right: var(--espace-4);
+    border-color: var(--couleur-trait);
+    background: transparent;
+    color: var(--couleur-texte);
+    text-align: center;
+}
+
+.bouton--secondaire::after { content: none; }
+
+/* Bouton discret (« Nouveau code », « Passer ») : le bloc lien des trames, 44 px de haut (note de la spec #132, correction 4). */
+.lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--couleur-accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Socle C1 : une colonne par joueur, empilées à 200 % de zoom, côte à côte dès 22 rem ; l'élément commun passe sous les deux colonnes. */
 .socle-c1 {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: var(--espace-3);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espace-4) var(--espace-3);
     margin-block: var(--espace-4);
 }
 
-.socle-c1__colonne { text-align: center; }
-.socle-c1__pseudo { font-weight: 700; }
-.socle-c1__statut { color: var(--couleur-discret); min-height: 1.5em; }
-.socle-c1__centre { text-align: center; font-size: 1.25rem; font-weight: 700; }
+.socle-c1__colonne {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--espace-1) var(--espace-2);
+}
 
-.socle-c1__action {
+.socle-c1__pseudo {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+.socle-c1__pv,
+.socle-c1__statut { grid-column: 1 / -1; }
+.socle-c1__statut { min-height: 1.5em; font-size: var(--taille-2); color: var(--couleur-discret); }
+
+.socle-c1__centre {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: var(--espace-1) var(--espace-3);
+    border-radius: var(--rayon-3);
+    background: var(--couleur-fond-sombre);
+    color: var(--couleur-texte-inverse);
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-demi);
+    text-align: center;
+}
+
+@media (min-width: 22rem) {
+    .socle-c1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .socle-c1__pseudo { font-size: var(--taille-6); }
+}
+
+/* Zone d'action : la seule action utile de la journée, pleine largeur sous le socle. */
+.zone-action {
     grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
-    gap: var(--espace-2);
+    gap: var(--espace-3);
 }
 
-.socle-c1__action .bouton { width: 100%; }
+.zone-action .bouton { width: 100%; }
+
+/* Jauge de PV : la forme et le chiffre, jamais la couleur seule ; le cœur perdu reste dessiné en creux (cadrage § 8.5). */
+.jauge-pv {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-1);
+}
+
+.jauge-pv__coeur {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: var(--couleur-accent-vif);
+    stroke: var(--couleur-accent);
+    stroke-width: 2;
+}
+
+.jauge-pv__coeur--perdu {
+    fill: none;
+    stroke: var(--couleur-trait);
+}
+
+.jauge-pv__chiffre {
+    margin-left: var(--espace-1);
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-grasse);
+}
+
+/* Initiale dans une bulle ronde : rose pour le joueur, orange pour le partenaire (avatars dessinés : lot 3). */
+.initiales {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--rayon-3);
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    color: var(--couleur-texte);
+}
+
+.initiales--joueur { background: var(--couleur-joueur); }
+.initiales--partenaire { background: var(--couleur-partenaire); }
 
 .panneau-confirmation {
     position: fixed;
     inset: auto 0 0 0;
     display: flex;
     flex-direction: column;
-    gap: var(--espace-2);
+    gap: var(--espace-3);
     padding: var(--espace-4) var(--espace-3);
     background: var(--couleur-fond);
-    border-top: var(--bordure-1) solid var(--couleur-trait);
-    /* Au-dessus de la barre basse : le panneau focalise le choix. */
+    /* Voile sur l'écran d'origine, qui reste visible dessous ; au-dessus de la barre basse : le panneau focalise le choix. */
+    box-shadow: 0 0 0 100vmax var(--couleur-voile);
     z-index: 2;
+}
+
+.panneau-confirmation__question {
+    font-weight: var(--graisse-demi);
+    text-align: center;
+}
+
+/* Vague du bord haut : décor hors trames, sans contenu. */
+.panneau-confirmation::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100% 0;
+    height: 1rem;
+    background: radial-gradient(circle at 50% 100%, var(--couleur-fond) 0.9rem, transparent calc(0.9rem + 1px)) 0 0 / 3rem 1rem repeat-x;
 }
 
 .panneau-confirmation .bouton { width: 100%; }
 
 .navigation {
     position: fixed;
-    inset: auto 0 0 0;
+    inset: auto var(--espace-3) var(--espace-3);
     display: flex;
     justify-content: space-around;
+    padding: var(--espace-1);
+    border-radius: var(--rayon-2);
     background: var(--couleur-accent);
     z-index: 1;
 }
@@ -71,35 +210,101 @@
 /* Sur fond accent, encre sur brique ne donne que 2,25:1 : le contour de focus passe en crème (note de la spec #132, correction 8). */
 .navigation :focus-visible { outline-color: var(--couleur-focus-inverse); }
 
+/* Pictogramme seul, cible de 44 × 44 px (note de la spec #132, correction 4). */
 .navigation__onglet {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     flex: 1;
-    text-decoration: none;
     color: var(--couleur-texte-inverse);
 }
 
-/* L'onglet actif se lit aussi par la forme (souligné), jamais par la couleur seule (cadrage § 9). */
-.navigation__onglet--actif {
-    font-weight: 700;
-    text-decoration: underline;
+.navigation__picto {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+/* L'onglet actif se lit par la forme, jamais par la couleur seule (cadrage § 9) : picto plein et un point dessous. */
+.navigation__onglet--actif .navigation__picto { fill: currentColor; }
+
+.navigation__onglet--actif::after {
+    content: "";
+    position: absolute;
+    bottom: 0.25rem;
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: var(--rayon-3);
+    background: currentColor;
+}
+
+/* Onglet du lot 2 : grisé et cerné de pointillés, pas un lien (note de la spec #132, correction 3). */
+.navigation__onglet--indisponible {
+    color: var(--couleur-indisponible);
+    border: var(--bordure-1) dashed var(--couleur-indisponible);
+    border-radius: var(--rayon-1);
 }
 
 /* Carte de défi (C1, C2, C3). Cachée dans l'éventail de C2 : un lien de 44 px de haut au moins (cadrage § 9). */
 .carte-defi {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--espace-2);
     min-height: 44px;
-    padding: var(--espace-3);
-    border: 2px solid var(--couleur-accent);
-    border-radius: 0.75rem;
+    padding: var(--espace-4);
+    border-radius: var(--rayon-2);
+    background: var(--couleur-fond-carte);
 }
 
-.carte-defi__categorie { color: var(--couleur-discret); }
-.carte-defi__titre { font-size: 1.25rem; }
+.carte-defi__categorie {
+    align-self: flex-start;
+    padding: var(--espace-1) var(--espace-3);
+    border-radius: var(--rayon-3);
+    background: var(--couleur-accent-vif);
+    color: var(--couleur-texte);
+    font-size: var(--taille-2);
+    transform: rotate(-4deg);
+}
+
+.carte-defi__titre {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-6);
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    color: var(--couleur-accent);
+}
+
+/* Résumé de C1 : description coupée à deux lignes à l'affichage, le texte entier reste dans la page (cadrage § 9). */
+.carte-defi--resume { padding-left: var(--espace-5); }
+
+.carte-defi--resume .carte-defi__description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+/* Album relié : un trou et un anneau tous les 2,5 rem sur le bord gauche, décor hors trames sans contenu. */
+.carte-defi--resume::before {
+    content: "";
+    position: absolute;
+    inset: var(--espace-4) auto var(--espace-4) -0.75rem;
+    width: 2rem;
+    background:
+        radial-gradient(circle at 1.5rem 1.25rem, var(--couleur-fond) 0 0.2rem, var(--couleur-trait) 0.2rem 0.32rem, transparent 0.32rem),
+        radial-gradient(ellipse 0.9rem 0.45rem at 0.9rem 1rem, transparent 0 75%, var(--couleur-trait) 75% 100%, transparent 100%);
+    background-size: 100% 2.5rem;
+}
 
 .carte-defi--cachee {
     align-items: center;
@@ -141,6 +346,16 @@
     gap: var(--espace-3);
     padding: 0;
     list-style: none;
+}
+
+/* Libellé lu par le lecteur d'écran, invisible à l'écran (onglets en pictogrammes seuls). */
+.texte-masque {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* Texte entier dans la page, « … » ajouté à l'affichage quand il déborde : le lecteur d'écran lit tout (F1, cadrage § 9). */
