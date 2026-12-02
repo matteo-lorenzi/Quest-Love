@@ -1,0 +1,6 @@
+<!-- Pictogramme « revelation » de la brique illustration — C1 à venir — refonte graphique (lot 1) — commun : exporté de la page Figma « Design system » (247:483), décoratif (alt=""). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+<rect x="0.75" y="0.75" width="54.5" height="54.5" rx="13.25" fill="#FFFFFF" stroke="#1E1712" stroke-width="1.5"/>
+<path d="M24 19H32C33.6569 19 35 20.3431 35 22V35C35 36.6569 33.6569 38 32 38H24C22.3431 38 21 36.6569 21 35V22C21 20.3431 22.3431 19 24 19Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
+<path d="M28 24L29.2 27.3L32.5 28.5L29.2 29.7L28 33L26.8 29.7L23.5 28.5L26.8 27.3L28 24Z" fill="#F29C23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
+</svg>

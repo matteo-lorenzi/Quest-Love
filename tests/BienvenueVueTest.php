@@ -50,6 +50,22 @@ class BienvenueVueTest extends TestCase
         $this->assertStringNotContainsString('ABCD-EFGH', $avec);
     }
 
+    // Section presentation des trames : la variante invitation porte son modificateur et l'étiquette « invitation reçue », l'illustration est décorative (alt vide).
+    public function testPresentationEtEtiquetteDInvitation(): void
+    {
+        $sans = $this->rendre(null);
+        $avec = $this->rendre('ABCD-EFGH');
+
+        $this->assertStringContainsString('class="bienvenue presentation"', $sans);
+        $this->assertStringNotContainsString('presentation__etiquette', $sans);
+        $this->assertStringContainsString('class="bienvenue presentation presentation--invitation"', $avec);
+        $this->assertStringContainsString('<p class="presentation__etiquette">invitation reçue</p>', $avec);
+        foreach (['presentation__accroche', 'presentation__promesse', 'presentation__actions', 'presentation__liens-legaux'] as $classe) {
+            $this->assertStringContainsString($classe, $sans, $classe);
+        }
+        $this->assertStringContainsString('<img class="illustration presentation__illustration" src="medias/illustration-ambiance.svg" alt="">', $sans);
+    }
+
     private static function titre(string $html): string
     {
         preg_match('#<h1[^>]*>(.*?)</h1>#s', $html, $m);

@@ -10,9 +10,9 @@
 <main class="regles">
     <p class="regles__intro">Voici tout ce qu'il faut savoir pour jouer à deux.</p>
     <?php foreach ($regles as $i => $regle): ?>
-        <section aria-labelledby="regle-<?= (int) $i ?>">
-            <h2 id="regle-<?= (int) $i ?>"><?= e($regle['titre']) ?></h2>
-            <p><?= e($regle['texte']) ?></p>
+        <section class="regle" aria-labelledby="regle-<?= (int) $i ?>">
+            <h2 class="regle__titre" id="regle-<?= (int) $i ?>"><?= e($regle['titre']) ?></h2>
+            <p class="regle__texte"><?= e($regle['texte']) ?></p>
         </section>
     <?php endforeach ?>
 </main>

@@ -1,0 +1,7 @@
+<!-- Pictogramme « erreur » de la brique illustration — G1 à venir — refonte graphique (lot 1) — commun : exporté de la page Figma « Design system » (247:499), décoratif (alt=""). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+<rect x="0.75" y="0.75" width="54.5" height="54.5" rx="13.25" fill="#FFFFFF" stroke="#1E1712" stroke-width="1.5"/>
+<path d="M28 18L39 37H17L28 18Z" fill="#F29C23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
+<path d="M28 25V30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
+<path d="M28 34.8002C28.718 34.8002 29.3 34.2182 29.3 33.5002C29.3 32.7822 28.718 32.2002 28 32.2002C27.282 32.2002 26.7 32.7822 26.7 33.5002C26.7 34.2182 27.282 34.8002 28 34.8002Z" fill="#1E1712"/>
+</svg>

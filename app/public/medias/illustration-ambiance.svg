@@ -1,0 +1,6 @@
+<!-- Pictogramme « ambiance » de la brique illustration — A1 — refonte graphique (lot 1) — commun : exporté de la page Figma « Design system » (247:470), décoratif (alt=""). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+<rect x="0.75" y="0.75" width="54.5" height="54.5" rx="13.25" fill="#FFFFFF" stroke="#1E1712" stroke-width="1.5"/>
+<path d="M24 36C24 36 17 31.5 17 26.5C17 24 18.8 22.5 20.8 22.5C22.3 22.5 23.4 23.4 24 24.5C24.6 23.4 25.7 22.5 27.2 22.5C29.2 22.5 31 24 31 26.5C31 31.5 24 36 24 36Z" fill="#F29C23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
+<path d="M33 28.9998C33 28.9998 28 25.7998 28 22.1998C28 20.3998 29.3 19.2998 30.7 19.2998C31.8 19.2998 32.6 19.8998 33 20.6998C33.4 19.8998 34.2 19.2998 35.3 19.2998C36.7 19.2998 38 20.3998 38 22.1998C38 25.7998 33 28.9998 33 28.9998Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
+</svg>

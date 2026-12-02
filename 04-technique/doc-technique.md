@@ -77,7 +77,7 @@ Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/quest-love/`
   - `styles/` — `base.css`, `composants.css`, `ecrans.css`
   - `polices/` — les quatre polices du design system en WOFF2 et leur licence (`LICENCE.md`), servies par l'application (cadrage § 10)
   - `scripts/` — `eventail.js`, `echeance.js`
-  - `medias/` — pictogrammes et avatars générés
+  - `medias/` — pictogrammes de la brique `illustration` (`illustration-<variante>.svg`, exportés de Figma, `alt=""`, première ligne en commentaire XML) ; avatars générés au lot 3
 - **`app/noyau/`** — mécanique commune, sans règle du jeu
   - `amorce.php` — autoloader, fuseau, session, jeton CSRF, connexion PDO
   - `Routeur.php` — table de routage, préconditions d'accès, aiguillage vers le contrôleur, lecture du joueur connecté (`joueurConnecte`)
@@ -92,7 +92,7 @@ Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/quest-love/`
   - `services/` — les règles du jeu et les transactions : `CompteService`, `AppairageService`, `JourneeService`, `TirageService`, `MissionService`, `PointsDeVieService`, `RattrapageService` ; textes des règles `Regles` (source unique de B2 et B3)
 - **`app/vues/`** — le V du MVC
   - `gabarits/` — `entete.php`, `pied.php`, `navigation.php`
-  - `composants/` — `socle-c1.php`, `carte-defi.php`, `panneau-confirmation.php`, `bloc-evenement.php`
+  - `composants/` — `socle-c1.php`, `carte-defi.php`, `panneau-confirmation.php`, `bloc-evenement.php`, `jauge-pv.php`, `initiales.php`, `carte-duo.php`
   - `ecrans/` — une vue par écran, préfixée de son code : `c1-accueil.php`, `c2-tirage.php`…
 - **`app/config/`** — `config.exemple.php` versionné ; `config.php` non versionné (identifiants de base)
 
@@ -281,6 +281,7 @@ Les quatre composants isolés au zonage Figma, et les briques portées par plusi
 - **`panneau-confirmation.php`** — panneau bas générique : question, confirmation, annulation. Porte « pas aujourd'hui », « défi réalisé », et au lot 2 la contestation. Exceptions F2 et F3, écrans dédiés exigés par le cadrage § 10.
 - **`bloc-evenement.php`** — gabarit de D1, D3, D5 : illustration, titre, texte, action unique.
 - **`jauge-pv.php`** et **`initiales.php`** — briques de C1, reprises par D1, D5, B2 et F1 : un cœur SVG `aria-hidden` par `Joueur::PV_DEPART`, le perdu en creux, chiffre en texte ; initiale du pseudo en bulle `aria-hidden` à côté du pseudo écrit. Classes de variante et de section reçues en paramètre (`$classesJauge`, `$classesInitiales`).
+- **`carte-duo.php`** — B1 (déjà en duo), B2 (attente), F1 : deux `initiales` face à face et « Tu es en duo avec {pseudo} » en `texte-coupe`. Reçoit `$pseudoDuo` et `$partenaireDuo` (null : sans initiale du partenaire).
 
 ### 4.3 JavaScript du lot 1
 

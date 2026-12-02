@@ -57,12 +57,12 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : présente le jeu au visiteur et l'envoie vers l'inscription ou la connexion.
 - **Écrans** : A1.
 - **États et variantes** : par défaut ; \`--invitation\` (visiteur arrivé par un lien d'invitation : étiquette, accroche adaptée, code transmis aux deux actions).
-- **Code actuel** : bloc d'écran \`bienvenue\`.
+- **Code actuel** : bloc d'écran \`bienvenue\`, en mélange avec \`presentation\` (\`presentation--invitation\`).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
-| \`etiquette\` | « invitation reçue », variante \`--invitation\` seulement | F | 20 | zoné, absent des vues |
-| \`illustration\` | Brique \`illustration\` (« Illustration d'ambiance ») | F | — | zoné, absent des vues |
+| \`etiquette\` | « invitation reçue », variante \`--invitation\` seulement | F | 20 | invitation reçue |
+| \`illustration\` | Brique \`illustration\` (« Illustration d'ambiance ») | F | — | \`medias/illustration-ambiance.svg\` |
 | \`accroche\` | Titre de l'écran (« Accroche : ton drôle, sans jargon ») ; code : \`bienvenue__titre\` | O | 30 | Quest & Love · Quelqu'un t'invite à jouer |
 | \`promesse\` | Le jeu en une phrase (« Promesse en une phrase ») ; code : \`bienvenue__accroche\` | O | 200 | Chaque jour, tu choisis un défi pour ton partenaire, et lui un pour toi. Relève le tien avant minuit, sinon tu perds un point de vie. |
 | \`actions\` | Bouton principal et bouton secondaire ; code : \`bienvenue__actions\` | O | 25 | Créer un compte · J'ai déjà un compte |
@@ -93,7 +93,7 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : montre au joueur sans duo le code qu'il donne à son partenaire.
 - **Écrans** : B1.
 - **États et variantes** : valable ; régénéré (même zonage, nouveau code et nouvelle échéance).
-- **Code actuel** : \`section\` sans classe dans le bloc d'écran \`salle-attente\` ; code dans \`salle-attente__code\`.
+- **Code actuel** : \`section\` \`code-invitation\` dans le bloc d'écran \`salle-attente\` ; code dans \`salle-attente__code code-invitation__code\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -109,12 +109,12 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : fait parcourir les règles au duo qui vient de se former, une règle par écran.
 - **Écrans** : B2 ; variante d'attente (B2 · en attente de {pseudo}).
 - **États et variantes** : étape 1 à n ; \`--derniere\` (le bouton principal termine l'onboarding) ; \`--attente\` (titre « En attente de {pseudo} », \`carte-duo\`, règles complètes et « Quitter mon duo », sans « Passer »).
-- **Code actuel** : bloc d'écran \`onboarding\`.
+- **Code actuel** : bloc d'écran \`onboarding\`, en mélange avec \`etape-onboarding\` ; fil en \`ol\` \`etape-onboarding__fil\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
 | \`progression\` | Brique \`progression\` (« Progression de l'onboarding (1 / n) ») ; code : \`onboarding__progression\` | O | 5 | 1 / 3 |
-| \`annonce-duo\` | « Annonce du duo · initiales face à face, duo formé, message du maître du jeu » : deux briques \`initiales\` et une phrase ; la combinaison validée la dessine en titre seul (B2, étape 2 : « Votre journée à deux. », à reprendre en S6) | F | 80 | zoné, absent des vues |
+| \`annonce-duo\` | « Annonce du duo · initiales face à face, duo formé, message du maître du jeu » : deux briques \`initiales\` et une phrase ; la combinaison validée la dessine en titre seul (B2, étape 2 : « Votre journée à deux. », à reprendre en S6), seul \`h1\` de chaque étape | F | 80 | Votre journée à deux. |
 | \`regle\` | Section \`regle\`, variante \`--fil\` ; code : \`onboarding__titre\`, \`onboarding__texte\` | O | — | voir \`regle\` |
 | \`regle-passee\`, \`regle-a-venir\` | Titres des autres règles, en retrait, sur le fil avant et après la règle courante | F | 30 | Un défi pour ton partenaire · Le cœur et minuit |
 | \`action\` | Brique \`bouton\` principal (« Suivant, puis Commencer → C1 ») | O | 20 | Suivant · C'est parti |
@@ -127,7 +127,7 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : expose une règle du jeu en deux ou trois phrases.
 - **Écrans** : B2 (une par écran), B3 (toutes, en liste).
 - **États et variantes** : \`--fil\` (B2 : la règle courante en grand sur un fil qui relie les trois règles, pictogramme en \`illustration\`, texte en encadré ; remplace la carte « Carte : règle présentée · illustration, titre, explication courte » du zonage) ; défaut en liste (B3 : « Section de règle · pictogramme, intertitre, règle en deux ou trois phrases »).
-- **Code actuel** : \`section\` sans classe dans le bloc d'écran \`regles\` (B3) ; éléments du bloc d'écran \`onboarding\` (B2). Une seule source des textes : \`Regles.php\`.
+- **Code actuel** : \`section\` \`regle\` dans le bloc d'écran \`regles\` (B3) ; \`li\` \`regle regle--fil\` du fil de B2. Une seule source des textes : \`Regles.php\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -143,7 +143,7 @@ Hors section, en tête de B3 : l'introduction en une phrase (« Introduction en 
 - **Rôle** : affiche une page légale (mentions, confidentialité, conditions) dans un gabarit unique.
 - **Écrans** : A4.
 - **États et variantes** : une page par paramètre \`page\` (mentions, confidentialité, conditions), même zonage. Tournures impersonnelles : cadrage § 8.1.
-- **Code actuel** : bloc d'écran \`legal\`, sélecteur \`legal__pages\`.
+- **Code actuel** : bloc d'écran \`legal\` en mélange avec \`texte-legal\`, sélecteur \`legal__pages texte-legal__pages\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -250,11 +250,11 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : fait patienter le joueur sans duo, ou lui dit qu'il en a déjà un.
 - **Écrans** : B1 (« Attente · illustration et message ») ; B1 · cas déjà en duo.
 - **États et variantes** : défaut (en attente du partenaire) ; \`--deja-en-duo\` (message, \`carte-duo\`, retour à l'accueil, « Quitter mon duo »).
-- **Code actuel** : paragraphes sans classe dans le bloc d'écran \`salle-attente\`.
+- **Code actuel** : bloc \`message-attente\` dans le bloc d'écran \`salle-attente\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
-| \`illustration\` | Brique \`illustration\` | F | — | zoné, absent des vues |
+| \`illustration\` | Brique \`illustration\` | F | — | \`medias/illustration-attente.svg\` |
 | \`message\` | « Message · tu es déjà en duo ; pour en rejoindre un autre, il faut d'abord quitter celui-ci » | O | 120 | Tu joues déjà avec Owen. Pour rejoindre un autre duo, quitte d'abord ton duo actuel. |
 | \`actions\` | \`--deja-en-duo\` : bouton principal et lien vers F2 | F | 25 | Retour à l'accueil · Quitter mon duo |
 
@@ -263,11 +263,11 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : rappelle avec qui le joueur forme son duo.
 - **Écrans** : B1 · cas déjà en duo, B2 · attente, F1 (avec duo, duo sans accès au jeu).
 - **États et variantes** : défaut avec initiales (B1, B2, F1 : « Carte : duo actuel · initiales du duo et pseudo du partenaire »). F1 passe aux avatars (initiales) sur décision du binôme du 02/12 ; la variante \`--texte\` est retirée.
-- **Code actuel** : paragraphe \`texte-coupe\` (F1).
+- **Code actuel** : composant \`carte-duo.php\` (B1, B2) ; paragraphe \`texte-coupe\` (F1, en attendant le ticket #144).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
-| \`initiales\` | Deux briques \`initiales\` face à face | F | 1 | zoné, absent des vues |
+| \`initiales\` | Deux briques \`initiales\` face à face | F | 1 | J · O |
 | \`texte\` | Phrase qui porte le pseudo du partenaire, coupé par « … » s'il déborde | O | 30 (base) + 20 | Tu es en duo avec Owen |
 
 ### \`identite\`

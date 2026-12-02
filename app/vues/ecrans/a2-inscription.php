@@ -52,11 +52,11 @@ $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot d
 <main class="inscription">
     <?php if ($codeRecu !== null): ?>
         <!-- Le code d'un lien d'invitation : affiché tel que reçu, il n'est validé que si tu le valides en salle d'attente. -->
-        <p class="invitation">Tu as reçu un code d'invitation : <strong><?= e($codeRecu) ?></strong>. Il sera prérempli dans la salle d'attente dès que tu seras connecté.</p>
+        <p class="invitation formulaire__invitation">Tu as reçu un code d'invitation : <strong><?= e($codeRecu) ?></strong>. Il sera prérempli dans la salle d'attente dès que tu seras connecté.</p>
     <?php endif ?>
     <?php if ($attente !== null): ?>
         <!-- Heure au format français, sans les secondes, comme en A3. -->
-        <p class="inscription__erreur" id="erreur-general">Trop d'inscriptions depuis ta connexion. Par sécurité, tu pourras réessayer à <?= e($attente->format('G \h i')) ?>.</p>
+        <p class="inscription__erreur formulaire__erreur-generale zone-erreur zone-erreur--generale" id="erreur-general">Trop d'inscriptions depuis ta connexion. Par sécurité, tu pourras réessayer à <?= e($attente->format('G \h i')) ?>.</p>
     <?php endif ?>
     <form class="formulaire" method="post" action="index.php?ecran=inscription">
         <p class="formulaire__consigne">Tous les champs sont obligatoires.</p>
@@ -64,7 +64,7 @@ $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot d
 
         <?php foreach ($champs as $champ => $libelle): ?>
             <?php $codes = $erreurs[$champ] ?? [] ?>
-            <div class="formulaire__champ">
+            <div class="formulaire__champ champ">
                 <label for="<?= $champ ?>"><?= $libelle ?></label>
                 <?php // La règle est décrite avant l'erreur : elle reste vraie quand l'erreur disparaît. ?>
                 <p class="formulaire__regle" id="regle-<?= $champ ?>"><?= e($regles[$champ]) ?></p>
@@ -85,7 +85,7 @@ $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot d
                     <?php if ($codes): ?>aria-invalid="true"<?php endif ?>
                 >
                 <?php if ($codes): ?>
-                    <ul class="formulaire__erreurs" id="erreur-<?= $champ ?>">
+                    <ul class="formulaire__erreurs zone-erreur" id="erreur-<?= $champ ?>">
                         <?php foreach ($codes as $code): ?>
                             <?php // Lecture défensive : la session peut encore porter une chaîne au lieu d'un cas ; repli explicite quand le champ n'a pas de texte pour ce cas. ?>
                             <li class="formulaire__erreur"><?= e($messages[$champ][$code instanceof UnitEnum ? $code->name : (string) $code] ?? 'Ce champ est incorrect.') ?></li>
@@ -96,12 +96,12 @@ $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot d
         <?php endforeach ?>
 
         <!-- Visible avant le bouton : sans adresse e-mail, rien ne permet de retrouver un compte (cadrage § 10). -->
-        <p class="inscription__avertissement">Sans adresse e-mail, un mot de passe oublié ne peut pas être récupéré : ton compte serait perdu.</p>
+        <p class="inscription__avertissement formulaire__avertissement">Sans adresse e-mail, un mot de passe oublié ne peut pas être récupéré : ton compte serait perdu.</p>
 
-        <button class="bouton" type="submit">Créer mon compte</button>
+        <button class="bouton formulaire__action" type="submit">Créer mon compte</button>
         <!-- Mention sans case à cocher : créer le compte vaut acceptation (cadrage § 10). -->
-        <p class="inscription__conditions"><a href="index.php?ecran=legal&amp;page=conditions">[TEXTE À RÉDIGER : créer son compte vaut acceptation des conditions d'utilisation]</a></p>
+        <p class="inscription__conditions formulaire__mention-conditions"><a href="index.php?ecran=legal&amp;page=conditions">[TEXTE À RÉDIGER : créer son compte vaut acceptation des conditions d'utilisation]</a></p>
     </form>
 
-    <p class="inscription__connexion"><a href="index.php?ecran=connexion">Déjà un compte ? Se connecter</a></p>
+    <p class="inscription__connexion formulaire__lien-alternatif"><a href="index.php?ecran=connexion">Déjà un compte ? Se connecter</a></p>
 </main>
