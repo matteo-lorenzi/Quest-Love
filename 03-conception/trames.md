@@ -1,6 +1,6 @@
 # Quest & Love — Trames des sections et des briques
 
-> 1er décembre 2026 (v1.0), spec #132, ticket #134 ; v1.1 du 2 décembre 2026 (#136) : navigation, jauge de PV, échéance, règle et avatars d'après la combinaison validée (page Figma « Pistes »). Fait foi pour le contenu des sections ; l'inventaire des écrans (\`inventaire-ecrans.md\`) y renvoie au lieu de le décrire.
+> 1er décembre 2026 (v1.0), spec #132, ticket #134 ; v1.1 du 2 décembre 2026 (#136) : navigation, jauge de PV, échéance, règle et avatars d'après la combinaison validée (page Figma « Pistes ») ; v1.2 du 2 décembre 2026 (#137) : initiales tranchées, onglet indisponible en pointillés, règle de B2 en \`--fil\` dans la couverture (page Figma « Design system »). Fait foi pour le contenu des sections ; l'inventaire des écrans (\`inventaire-ecrans.md\`) y renvoie au lieu de le décrire.
 > Vocabulaire : écran, section, trame, brique (\`GLOSSARY.md\`). Nommage des classes, des composants Figma et des jetons : doc technique § 2.4.
 > Noms d'emplacements : repris des annotations du zonage Figma (citées entre guillemets dans la colonne « Rôle »), ou de l'élément BEM quand il existe déjà dans les vues.
 > Ton de tous les textes : cadrage § 8.1 et § 8.2. Les textes d'interface définitifs sont rédigés en S6 (cadrage § 8.3) ; un exemple « [TEXTE À RÉDIGER] » est le texte d'attente actuel.
@@ -43,7 +43,7 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 
 - **Rôle** : barre basse qui mène aux onglets principaux (cadrage § 8.5).
 - **Écrans** : C1 (tous états), F1 avec duo. Jamais sur B2, les écrans d'événement ni les sous-écrans focalisés.
-- **États et variantes** : onglet \`--actif\` (\`aria-current="page"\`) : fond plein et \`repere\` (un point) ; onglet \`--indisponible\` (Gages, Historique avant le lot 2), grisé dans la combinaison validée : à marquer aussi autrement que par la couleur (cadrage § 9).
+- **États et variantes** : onglet \`--actif\` (\`aria-current="page"\`) : fond plein et \`repere\` (un point) ; onglet \`--indisponible\` (Gages, Historique avant le lot 2), grisé (\`couleur/indisponible\`) et tracé en pointillés, pour ne pas reposer sur la couleur seule (cadrage § 9) ; pas un lien tant que l'onglet n'existe pas.
 - **Code actuel** : bloc \`navigation\` (\`gabarits/navigation.php\`).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
@@ -165,9 +165,9 @@ Le titre de la page est le \`titre\` de \`entete-ecran\`.
 |---|---|---|---|---|
 | \`centre\` | Élément commun au duo (« Jour de jeu · élément commun au duo, centré ») | O | 30 | À toi de piocher |
 | \`colonne\` | Une par joueur, symétriques (« Colonne joueur »), joueur à gauche | O | — | — |
-| \`colonne\` › \`initiales\` | Brique \`initiales\` (« initiale et pseudo ») ; la combinaison validée dessine un avatar illustré (calque \`avatar\`), à trancher en #137 (cadrage § 8.5 : version graphique au lot 3) | O | 1 | zoné, absent des vues |
+| \`colonne\` › \`initiales\` | Brique \`initiales\` (« initiale et pseudo ») ; tranché le 02/12 (#137) : l'initiale dans une bulle ronde colorée ; les avatars dessinés de la combinaison validée restent au lot 3 (cadrage § 8.5) | O | 1 | zoné, absent des vues |
 | \`pseudo\` | Pseudo, coupé par « … » s'il déborde | O | 30 (base) | Jade |
-| \`colonne\` › \`pv\` | Brique \`jauge-pv\` (« points de vie : forme + chiffre ») ; calque Figma encore nommé \`jauge-pv\` | O | — | zoné, absent des vues |
+| \`colonne\` › \`pv\` | Brique \`jauge-pv\` (« points de vie : forme + chiffre ») ; calque Figma \`pv\` | O | — | zoné, absent des vues |
 | \`statut\` | État du jour du joueur (« état du jour ») | F | 20 | Défi envoyé |
 | \`colonne\` › \`gages\` | Gages en attente (« gages en attente (lot 2) ») | F | 15 | lot 2, pas encore implémenté |
 | \`action\` | Section \`zone-action\`, pleine largeur | O | — | voir \`zone-action\` |
@@ -352,7 +352,7 @@ Chaque cadre des bandes 01 à 04 (28 cadres) et les sections qui le composent :
 | A4 · Pages légales | \`entete-ecran\`, \`texte-legal\` |
 | B1 · Salle d'attente — code et saisie | \`entete-ecran\`, \`message-attente\`, \`code-invitation\`, \`formulaire\` |
 | B1 · cas : déjà en duo | \`entete-ecran\`, \`message-attente\` (\`--deja-en-duo\`), \`carte-duo\` |
-| B2 · onboarding des règles | \`etape-onboarding\`, \`regle\` (\`--carte\`) |
+| B2 · onboarding des règles | \`etape-onboarding\`, \`regle\` (\`--fil\`) |
 | B2 · variante : en attente de {pseudo} | \`etape-onboarding\` (\`--attente\`), \`carte-duo\` |
 | B3 · Règles du jeu | \`entete-ecran\`, \`regle\` |
 | C1 · état 1 à état 6 (6 cadres) | \`entete-ecran\`, \`socle-c1\`, \`zone-action\`, \`carte-defi\` (états 4 à 6), \`panneau-confirmation\` (état 1, note de variante), \`navigation\` |
