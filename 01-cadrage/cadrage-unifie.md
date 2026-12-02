@@ -3,7 +3,9 @@
 > Source unique de vérité du projet. Tient lieu de cahier des charges : il est daté, versionné et figurera en annexe du dossier.
 > Toute modification de règle est reportée ici **avant** d'être codée. Toute évolution après la validation du schéma (S8) part en lot 4.
 >
-> **Version 2.18 — 18 novembre 2026.** Retire le défi aléatoire : si les deux joueurs ont dit oui mais que l'un n'a pas choisi avant 12 h, la journée est blanche pour les deux, sans mission ni perte de PV (§ 4.2) ; la révélation n'a lieu qu'aux deux choix (§ 4.2) ; la mission non révélée à 12 h passe au statut `annule`, son défi pouvant être reproposé dès le lendemain (§ 4.6), et la colonne `origine` disparaît de `mission` (§ 7) ; l'écran D2 est retiré (§ 6.5, § 8.3, § 8.5) ; le risque du joueur qui évite la pénalité doublée couvre le choix non fait (§ 4.2, § 13) ; consigne les décisions du 18/11 (§ 16).
+> **Version 2.19 — 1er décembre 2026.** Intercale la refonte graphique entre le lot 1 et le lot 2, en deux phases, Figma puis CSS ; elle reprend la finition graphique du lot 3, où restent les avatars graphiques (§ 11) ; la phase CSS se termine avant le gel du code du dimanche 13 décembre, le lot 2 ne passe qu'ensuite (§ 12) ; consigne la décision du 01/12 (§ 16, [`remarques-jury.md`](remarques-jury.md)).
+>
+> La V2.18 (18 novembre 2026) : retire le défi aléatoire : si les deux joueurs ont dit oui mais que l'un n'a pas choisi avant 12 h, la journée est blanche pour les deux, sans mission ni perte de PV (§ 4.2) ; la révélation n'a lieu qu'aux deux choix (§ 4.2) ; la mission non révélée à 12 h passe au statut `annule`, son défi pouvant être reproposé dès le lendemain (§ 4.6), et la colonne `origine` disparaît de `mission` (§ 7) ; l'écran D2 est retiré (§ 6.5, § 8.3, § 8.5) ; le risque du joueur qui évite la pénalité doublée couvre le choix non fait (§ 4.2, § 13) ; consigne les décisions du 18/11 (§ 16).
 >
 > La V2.17 (14 novembre 2026) : précise le § 7 : le défi d'une `mission` est l'une des trois propositions de son tirage, d'où une clé étrangère composite `mission(tirage_id, defi_id)` vers `tirage_proposition(tirage_id, defi_id)` (modèle de données v1.7).
 >
@@ -501,15 +503,18 @@ Les gages sont rédigés librement, sans modération ni signalement. Acceptable 
 | Lot | Contenu | Statut |
 |---|---|---|
 | **1 — Duo et défi du jour** | Inscription, connexion, appairage par code, participation quotidienne, tirage en éventail, choix et attribution, révélation, validation, expiration automatique, **compteur de PV et perte d'1 PV à l'expiration**, accueil face-à-face, dissolution et suppression de compte, pages légales | Obligatoire, complet |
+| **Refonte graphique** | Style définitif de l'application, en deux phases : la phase Figma (trames des sections et des briques, direction graphique, pistes, design system validé), puis la phase CSS (report dans l'application). Reprend la finition graphique du lot 3 ; les initiales du lot 1 sont gardées | Intercalée entre le lot 1 et le lot 2, terminée avant le gel du code |
 | **2 — Gamification** | Contestation, gages (déclenchement, rédaction, liste, contestation), pénalité doublée, historique | Fortement souhaité |
-| **3 — Confort** | Catégories et filtres, statistiques du couple, changement de mot de passe et de pseudo, avatars graphiques, finition graphique | Optionnel |
+| **3 — Confort** | Catégories et filtres, statistiques du couple, changement de mot de passe et de pseudo, avatars graphiques | Optionnel |
 | **4 — Perspectives** | Défis personnalisés (humain ou IA), preuve photo/vidéo, notification par courriel (suppose une adresse électronique, exclue par le § 10), web push, récupération de compte, punition du joueur passif (aucune au lot 1 : son choix manquant rend la journée blanche pour les deux) | Non développé, documenté en recul réflexif |
 
 **Élargissement du lot 1 (15/09).** Le compteur de PV et la perte à l'expiration passent au lot 1 : implémentation isolée (une colonne, quelques lignes dans le calcul d'expiration déjà prévu), sans les conséquences associées. Le lot 1 gagne un enjeu démontrable. Décision révisant Q1 de l'inventaire, à consigner au journal de bord.
 
+**Refonte graphique (01/12).** Le lot 1 est fonctionnel de bout en bout mais garde l'allure d'un fil de fer. La refonte graphique (glossaire) lui donne son style définitif avant le lot 2 : un lot 1 fini et soigné vaut mieux qu'un lot 2 entamé (§ 14, critère 4). Décision consignée dans [`remarques-jury.md`](remarques-jury.md) ; spec #132.
+
 La question « qui écrit les défis personnalisés, un humain ou une IA ? » reste ouverte et nourrit la section perspectives.
 
-Le **lot 2 est une variable d'ajustement** : si le lot 1 n'est pas terminé en S11, il est abandonné sans état d'âme et documenté comme tel.
+Le **lot 2 est une variable d'ajustement** : si le lot 1 n'est pas terminé en S11, il est abandonné sans état d'âme et documenté comme tel. Il ne passe qu'après la phase CSS de la refonte graphique (§ 12).
 
 ## 12. Rétroplanning
 
@@ -537,8 +542,8 @@ Le **lot 2 est une variable d'ajustement** : si le lot 1 n'est pas terminé en S
 | S8 | 9–15 nov | 5 + 6 | Fin du JS, doc technique, modèle de données | **Livraison JS + schéma BDD validé** (oral) |
 | S9 | 16–22 nov | 6 | Implémentation MariaDB, jeu de données de démo reproductible. Recrutement du couple témoin | **Livraison BDD** |
 | S10 | 23–29 nov | 7 | PHP : sessions, auth, appairage, tirage | — |
-| S11 | 30 nov–6 déc | 7 | PHP : validation, révélation, expiration paresseuse, PV. Test couple témoin (ou S12) | **Lot 1 fonctionnel de bout en bout** |
-| S12 | 7–13 déc | 7 | Lot 2 si le lot 1 tient, sinon consolidation. Audit accessibilité, captures sur appareil réel, sauvegarde BDD et vidéo du parcours | **Gel du code (dimanche 13)** |
+| S11 | 30 nov–6 déc | 7 | PHP : validation, révélation, expiration paresseuse, PV. Test couple témoin (ou S12). Refonte graphique, phase Figma (trames, pistes, design system validé) | **Lot 1 fonctionnel de bout en bout** |
+| S12 | 7–13 déc | 7 | Refonte graphique, phase CSS, terminée avant le gel du code. Ensuite seulement, lot 2 si le temps le permet (variable d'ajustement, § 11), sinon consolidation. Audit accessibilité, captures sur appareil réel, sauvegarde BDD et vidéo du parcours | **Gel du code (dimanche 13)** |
 | S13 | 14–16 déc | 8 | Rédaction du dossier, tests, recul réflexif, étude de cas portfolio | **Rendu mercredi 16** |
 | S13 | 17–18 déc | 8 | Répétition de la démo sur deux téléphones, support de soutenance. Devenir de l'hébergement | **Soutenance vendredi 18** |
 
@@ -637,6 +642,8 @@ L'application entrera au portfolio, indépendamment de sa survie fonctionnelle. 
 **Tranchées le 06/11** (préparation de B2, #15) : onboarding obligatoire pour les deux joueurs avant l'accueil, recommencé à chaque appairage ; trois règles (défi attribué au partenaire, bascule à 12 h et journée blanche, points de vie et expiration à minuit), « Passer » équivalent au dernier bouton ; colonnes `joueur.onboarding_vu` et `duo.date_activation` (§ 7), la ligne `duo` naissant toujours à la saisie du code (ADR-0002 inchangé) ; verrou d'accès à C1, C2 et C3 tant que les deux n'ont pas fini, variante d'attente vérifiée au chargement avec « Règles complètes » et « Quitter mon duo », barre basse masquée (§ 8.5) ; après un code valide, vers B2 (complète « inscription avec code valide vers B2 » du 16/09, déjà remplacée par la saisie manuelle du code) ; « duo formé après 12 h » calculé sur `date_activation` (§ 4.2) ; retour de B3 vers l'écran d'origine. Écarté : reprise de l'onboarding à l'étape, relance du partenaire (lot 4), gages dans l'onboarding (lot 2).
 
 **Tranchées le 18/11** (préparation de la journée de jeu, #55) : les deux joueurs ont dit oui mais pas les deux choisi avant 12 h, journée blanche pour les deux, sans mission ni perte de PV, même si l'un a choisi (§ 4.2) ; révélation aux deux choix seulement, sans repli à 12 h (§ 4.2) ; statut `annule` de `mission`, terminal, posé à 12 h sur une mission non révélée, sans effet sur les PV ni sur l'exclusion des tirages (§ 4.6, § 7) ; colonne `origine` retirée de `mission` (§ 7) ; écran D2 retiré, variante « un des deux n'a pas choisi » ajoutée à C1 « aucun jeu » (§ 6.5, § 8.3) ; le risque d'esquive de la pénalité doublée couvre le choix non fait (§ 4.2, § 13) ; le défi d'une mission annulée peut revenir dès le lendemain, hors règle des 3 jours (§ 4.6). Remplace le défi aléatoire, la privation de son choix et l'origine de mission du 15/09.
+
+**Tranchées le 01/12** (séance de conception, spec #132) : refonte graphique intercalée entre le lot 1 et le lot 2, en deux phases, Figma puis CSS ; elle reprend la finition graphique du lot 3, les avatars graphiques restent au lot 3 et les initiales du lot 1 sont gardées (§ 11) ; phase CSS terminée avant le gel du code, lot 2 ensuite seulement (§ 12). Écarté : « lot A » et « lot B », « A » et « B » nommant déjà le périmètre A et les colonnes de l'accueil (glossaire).
 
 ## 17. Note de fusion
 

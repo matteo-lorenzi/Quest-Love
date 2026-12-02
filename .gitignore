@@ -44,3 +44,10 @@ graphify-out/
 # Serveur php -S du worktree : numéro de processus et port, horloge décalée (scripts/servir.sh)
 .servir
 .servir-horloge.php
+
+# Captures de références de sites tiers : droits non vérifiés, dépôt public. Seul notes.md est versionné.
+03-conception/references/**/*.png
+03-conception/references/**/*.jpg
+03-conception/references/**/*.jpeg
+03-conception/references/**/*.webp
+03-conception/references/**/*.gif
