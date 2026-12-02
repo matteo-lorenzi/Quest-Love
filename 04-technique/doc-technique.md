@@ -75,6 +75,7 @@ Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/quest-love/`
 - **`app/public/`** — racine web
   - `index.php` — contrôleur frontal : amorce, routage, rendu
   - `styles/` — `base.css`, `composants.css`, `ecrans.css`
+  - `polices/` — les quatre polices du design system en WOFF2 et leur licence (`LICENCE.md`), servies par l'application (cadrage § 10)
   - `scripts/` — `eventail.js`, `echeance.js`
   - `medias/` — pictogrammes et avatars générés
 - **`app/noyau/`** — mécanique commune, sans règle du jeu
@@ -147,7 +148,7 @@ Une ligne par écran du lot 1. Le code renvoie à l'inventaire des écrans et au
 - **Vocabulaire du glossaire** — les noms du code suivent `GLOSSARY.md` : `Joueur`, `Duo`, `Tirage`, `Mission`, jamais « utilisateur », « couple » ou « pioche ».
 - **HTML sémantique** — `header`, `main`, `nav`, `section`, `article`, `form`, `button` avant tout `div` ; classes CSS en BEM français : `carte-defi`, `carte-defi__titre`, `carte-defi--realise`.
 - **Sections, briques et BEM** — un type de section ou une brique (`03-conception/trames.md`, qui fait foi pour leurs noms) est un bloc BEM et un composant Figma du même nom ; un emplacement de sa trame est un élément BEM et un calque Figma du même nom ; une variante ou un état est un modificateur BEM et une propriété de variante Figma (`etat=realise` ↔ `carte-defi--realise`). Un élément qui porte ses propres modificateurs (`navigation__onglet--actif`, `jauge-pv__coeur--perdu`) devient un composant d'emplacement nommé `bloc/element` (`navigation/onglet`), dont les instances gardent le nom de l'emplacement. Un bloc déjà présent dans les vues garde son nom ; une section écrite aujourd'hui dans un bloc d'écran reçoit sa classe en mélange BEM (`socle-c1__action zone-action`), sans retirer l'ancienne. Un nom de calque ne porte ni modificateur (`onglet --actif`) ni donnée (`avatar-jade`) : sur un dessin à plat, l'état se lit au dessin et devient une propriété de variante dans le composant.
-- **Jetons de style sur deux niveaux** — les primitifs sont nommés d'après leur valeur et aucun composant ne les emploie ; les sémantiques sont nommés d'après leur rôle et pointent vers un primitif. Pas de jeton par composant. Tant qu'un sémantique n'a pas de primitif, il porte la valeur brute (cas des variables actuelles de `base.css`).
+- **Jetons de style sur deux niveaux** — les primitifs sont nommés d'après leur valeur et aucun composant ne les emploie ; les sémantiques sont nommés d'après leur rôle et pointent vers un primitif. Pas de jeton par composant. Tant qu'un sémantique n'a pas de primitif, il porte la valeur brute (typographie et forme de `base.css`, sans primitif).
 - **Nom d'un jeton** — `--categorie-role-variante`, français sans accent, minuscules et tirets, du général au précis ; rôle et variante seulement s'ils servent : `--police`, `--couleur-texte`, `--couleur-fond-carte`, `--couleur-texte-discret`. Échelles numérotées pour `--espace-*`, `--rayon-*`, `--bordure-*`, `--ombre-*`, `--taille-*` (`--espace-1` à `--espace-5`). Les variables actuelles de `base.css` suivent cette forme.
 - **Jetons dans Figma** — le chemin de la variable remplace les tirets par des `/` (`couleur/texte/discret`) ; son code syntax Web porte le nom CSS exact (`var(--couleur-texte-discret)`), que le Dev Mode affiche tel quel.
 - **Simplicité vérifiable** — pas de classe mère, pas de conteneur d'injection, pas d'abstraction « au cas où » : chaque fichier doit pouvoir être expliqué ligne par ligne par l'un ou l'autre membre du binôme. Ce qui ne passe pas ce test est simplifié (ADR-0001).
@@ -304,10 +305,11 @@ Exigences et niveau visé : cadrage § 9. Traductions techniques qui n'en décou
 
 ### 4.5 Feuilles de style
 
-- **`base.css`** — réinitialisation, variables de couleur et de typographie, échelle d'espacement.
+- **`base.css`** — réinitialisation, jetons du design system (variables sous le code syntax Web de leur variable Figma, § 2.4), `@font-face` des polices de `polices/`, contour de focus. Seule feuille où une couleur s'écrit en valeur brute.
 - **`composants.css`** — les quatre composants partagés, navigation, boutons, champs.
 - **`ecrans.css`** — ce qui ne sert qu'à un écran. Doit rester le plus petit des trois ; s'il grossit, c'est qu'un composant manque.
 - Mobile d'abord : les requêtes de média n'ajoutent que l'adaptation grand écran.
+- Contrôlé par `scripts/verifier.sh` : couleur brute hors de `base.css`, `var(--x)` jamais défini dans `base.css`, URL `http` dans une feuille, `ecrans.css` plus gros qu'une des deux autres.
 
 ---
 

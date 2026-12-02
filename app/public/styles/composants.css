@@ -11,7 +11,7 @@
     border: 2px solid var(--couleur-accent);
     border-radius: 0.5rem;
     background: var(--couleur-accent);
-    color: var(--couleur-fond);
+    color: var(--couleur-texte-inverse);
     font: inherit;
     text-decoration: none;
     cursor: pointer;
@@ -52,8 +52,7 @@
     gap: var(--espace-2);
     padding: var(--espace-4) var(--espace-3);
     background: var(--couleur-fond);
-    border-top: 1px solid var(--couleur-trait);
-    box-shadow: 0 -0.5rem 1.5rem rgb(0 0 0 / 0.15);
+    border-top: var(--bordure-1) solid var(--couleur-trait);
     /* Au-dessus de la barre basse : le panneau focalise le choix. */
     z-index: 2;
 }
@@ -65,10 +64,12 @@
     inset: auto 0 0 0;
     display: flex;
     justify-content: space-around;
-    border-top: 1px solid var(--couleur-trait);
-    background: var(--couleur-fond);
+    background: var(--couleur-accent);
     z-index: 1;
 }
+
+/* Sur fond accent, encre sur brique ne donne que 2,25:1 : le contour de focus passe en crème (note de la spec #132, correction 8). */
+.navigation :focus-visible { outline-color: var(--couleur-focus-inverse); }
 
 .navigation__onglet {
     display: flex;
@@ -77,12 +78,11 @@
     min-height: 44px;
     flex: 1;
     text-decoration: none;
-    color: var(--couleur-discret);
+    color: var(--couleur-texte-inverse);
 }
 
 /* L'onglet actif se lit aussi par la forme (souligné), jamais par la couleur seule (cadrage § 9). */
 .navigation__onglet--actif {
-    color: var(--couleur-accent);
     font-weight: 700;
     text-decoration: underline;
 }
@@ -196,4 +196,22 @@
     min-width: 44px;
     min-height: 44px;
     text-decoration: none;
+}
+
+/* Écran d'événement (D1, D3, D5) : fond accent, bouton principal inversé pour rester distinct du fond. */
+.bloc-evenement {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    padding: var(--espace-4);
+    background: var(--couleur-accent);
+    color: var(--couleur-texte-inverse);
+}
+
+.bloc-evenement :focus-visible { outline-color: var(--couleur-focus-inverse); }
+
+.bloc-evenement .bouton {
+    border-color: var(--couleur-texte-inverse);
+    background: var(--couleur-texte-inverse);
+    color: var(--couleur-accent);
 }

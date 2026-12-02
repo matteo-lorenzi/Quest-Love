@@ -1,15 +1,82 @@
-/* Styles de base — tous écrans — lot 1 — commun : réinitialisation, couleurs, typographie, espacements (doc technique § 4.5). */
+/* Styles de base — tous écrans — refonte graphique (lot 1) — commun : réinitialisation, jetons du design system, polices, focus (doc technique § 2.4, § 4.5). */
 
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, p { margin: 0; }
 
+/* Polices servies par l'application, jamais par un service tiers qui recevrait l'adresse IP du joueur (cadrage § 10). Licences : polices/LICENCE.md. */
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-display: swap; src: url("../polices/instrument-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 500; font-display: swap; src: url("../polices/instrument-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 600; font-display: swap; src: url("../polices/instrument-sans-600.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 700; font-display: swap; src: url("../polices/instrument-sans-700.woff2") format("woff2"); }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 900; font-display: swap; src: url("../polices/big-shoulders-display-900.woff2") format("woff2"); }
+@font-face { font-family: "Anton"; font-weight: 400; font-display: swap; src: url("../polices/anton-400.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-weight: 700; font-display: swap; src: url("../polices/caveat-700.woff2") format("woff2"); }
+
+/* Jetons sur deux niveaux (doc technique § 2.4) : les primitifs, nommés d'après leur valeur, ne servent qu'aux sémantiques.
+   Noms = code syntax Web des variables de la page Figma « Design system » (247:142). Depuis la phase CSS, cette feuille fait foi ; Figma la suit. */
 :root {
-    --couleur-texte: #1d1d1f;
-    --couleur-fond: #ffffff;
-    --couleur-accent: #b3264a;
-    --couleur-discret: #5c5c66;
-    --couleur-trait: #d8d8de;
-    --police: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Primitifs : le suffixe aNN dit l'opacité. */
+    --couleur-peche: #f7ece4;
+    --couleur-creme: #fff3e3;
+    --couleur-blanc: #ffffff;
+    --couleur-brique: #893832;
+    --couleur-orange: #f29c23;
+    --couleur-rose: #c0789f;
+    --couleur-encre: #1e1712;
+    --couleur-encre-a70: rgb(30 23 18 / 0.7);
+    --couleur-encre-a55: rgb(30 23 18 / 0.55);
+    --couleur-encre-a50: rgb(30 23 18 / 0.5);
+    --couleur-creme-a80: rgb(255 243 227 / 0.8);
+    --couleur-creme-a55: rgb(255 243 227 / 0.55);
+
+    /* Couleur. */
+    --couleur-fond: var(--couleur-peche);
+    --couleur-fond-carte: var(--couleur-blanc);
+    --couleur-fond-sombre: var(--couleur-encre);
+    --couleur-texte: var(--couleur-encre);
+    --couleur-texte-inverse: var(--couleur-creme);
+    --couleur-discret: var(--couleur-encre-a70);
+    --couleur-discret-inverse: var(--couleur-creme-a80);
+    /* Grand texte seulement (3,77:1, exception grand texte de WCAG 2.1 AA). */
+    --couleur-retrait: var(--couleur-encre-a55);
+    --couleur-accent: var(--couleur-brique);
+    --couleur-accent-vif: var(--couleur-orange);
+    --couleur-trait: var(--couleur-encre);
+    --couleur-joueur: var(--couleur-rose);
+    --couleur-partenaire: var(--couleur-orange);
+    --couleur-indisponible: var(--couleur-creme-a55);
+    --couleur-voile: var(--couleur-encre-a50);
+    --couleur-erreur: var(--couleur-brique);
+    --couleur-focus: var(--couleur-encre);
+    --couleur-focus-inverse: var(--couleur-creme);
+
+    /* Typographie : pile de repli derrière chaque police, la page reste lisible avant leur chargement. */
+    --police: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --police-titre: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+    --police-titre-evenement: Anton, Impact, "Arial Narrow", sans-serif;
+    --police-manuscrite: Caveat, "Segoe Print", "Comic Sans MS", cursive;
+    --graisse-normale: 400;
+    --graisse-moyenne: 500;
+    --graisse-demi: 600;
+    --graisse-grasse: 700;
+    --graisse-noire: 900;
+    /* Tailles en rem (valeur Figma / 16) : elles suivent la taille de texte choisie par le joueur. */
+    --taille-1: 0.6875rem;
+    --taille-2: 0.8125rem;
+    --taille-3: 0.9375rem;
+    --taille-4: 1rem;
+    --taille-5: 1.875rem;
+    --taille-6: 2.875rem;
+    --taille-7: 3.5rem;
+    --taille-8: 6.25rem;
+    --taille-9: 9.375rem;
+
+    /* Forme. */
+    --rayon-1: 0.875rem;
+    --rayon-2: 1.5rem;
+    --rayon-3: 999px;
+    --bordure-1: 1.5px;
+    --bordure-2: 3px;
     --espace-1: 0.25rem;
     --espace-2: 0.5rem;
     --espace-3: 1rem;
@@ -19,7 +86,7 @@ body, h1, h2, p { margin: 0; }
 
 body {
     font-family: var(--police);
-    font-size: 1rem;
+    font-size: var(--taille-4);
     line-height: 1.5;
     color: var(--couleur-texte);
     background: var(--couleur-fond);
@@ -29,3 +96,9 @@ body {
 }
 
 a { color: var(--couleur-accent); }
+
+/* Focus visible sur tout élément interactif, au clavier seulement (cadrage § 9). */
+:focus-visible {
+    outline: var(--bordure-2) solid var(--couleur-focus);
+    outline-offset: 2px;
+}

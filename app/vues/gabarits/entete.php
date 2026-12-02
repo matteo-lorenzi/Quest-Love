@@ -7,5 +7,6 @@
     <title><?= e($titre) ?> · Quest &amp; Love</title>
     <link rel="stylesheet" href="styles/base.css">
     <link rel="stylesheet" href="styles/composants.css">
+    <link rel="stylesheet" href="styles/ecrans.css">
 </head>
 <body>
