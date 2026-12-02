@@ -32,6 +32,8 @@ class SalleAttenteControleur
         if ($aiguillage->dejaEnDuo) {
             Vue::rendre('b1-salle-attente', 'Salle d\'attente', [
                 'dejaEnDuo' => true,
+                // Initiales de la carte du duo (refonte graphique, spec #139).
+                'pseudo' => $joueur->pseudo,
                 'partenaire' => $aiguillage->partenaire,
             ]);
             return;

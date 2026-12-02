@@ -28,8 +28,8 @@ $rubriques = [
     <a class="entete-ecran__retour" href="index.php?ecran=bienvenue" aria-label="Retour">←</a>
     <h1 class="entete-ecran__titre"><?= e($titre) ?></h1>
 </header>
-<main class="legal">
-    <nav class="legal__pages" aria-label="Pages légales">
+<main class="legal texte-legal">
+    <nav class="legal__pages texte-legal__pages" aria-label="Pages légales">
         <ul>
             <?php foreach ($pages as $cle => $intitule): ?>
                 <li><a href="index.php?ecran=legal&amp;page=<?= e($cle) ?>"<?= $cle === $page ? ' aria-current="page"' : '' ?>><?= e($intitule) ?></a></li>
@@ -38,8 +38,8 @@ $rubriques = [
     </nav>
     <?php foreach ($rubriques[$page] as $intitule => $texte): ?>
         <section>
-            <h2><?= e($intitule) ?></h2>
-            <p><?= e($texte) ?></p>
+            <h2 class="texte-legal__intertitre"><?= e($intitule) ?></h2>
+            <p class="texte-legal__paragraphe"><?= e($texte) ?></p>
         </section>
     <?php endforeach ?>
 </main>

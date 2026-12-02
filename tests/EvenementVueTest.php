@@ -34,6 +34,7 @@ class EvenementVueTest extends TestCase
         $this->assertStringContainsString('<span class="jauge-pv__chiffre">4 PV</span>', $html);
         $this->assertStringContainsString('<a class="bouton bloc-evenement__action" href="index.php?ecran=accueil">Revenir</a>', $html);
         $this->assertStringContainsString('Ton défi &lt;b&gt;', $html);
+        $this->assertStringNotContainsString('illustration', $html);
     }
 
     // D1 suivi de D5 : la jauge montre la chute à zéro, tous les cœurs en creux.
@@ -54,6 +55,7 @@ class EvenementVueTest extends TestCase
         $this->assertStringNotContainsString('bloc-evenement__etiquette', $html);
         $this->assertStringNotContainsString('jauge-pv', $html);
         $this->assertStringNotContainsString('−1', $html);
+        $this->assertStringContainsString('<img class="illustration bloc-evenement__illustration" src="medias/illustration-evenement.svg" alt="">', $html);
     }
 
     // D5 : variante --zero, jauge pleine sans cœur perdu.
@@ -76,6 +78,7 @@ class EvenementVueTest extends TestCase
 
         $this->assertStringContainsString('<main class="erreur bloc-evenement bloc-evenement--erreur">', $html);
         $this->assertStringContainsString('class="erreur__titre bloc-evenement__titre"', $html);
+        $this->assertStringContainsString('<img class="illustration bloc-evenement__illustration" src="medias/illustration-erreur.svg" alt="">', $html);
         $this->assertStringContainsString('class="erreur__lien bouton bloc-evenement__action" href="index.php"', $html);
     }
 }

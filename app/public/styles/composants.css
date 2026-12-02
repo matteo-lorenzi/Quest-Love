@@ -1,4 +1,4 @@
-/* Styles des composants partagés — C1 et écrans du lot 1 — lot 1 — commun : boutons, liens discrets, socle C1, jauge de PV, initiales, carte de défi, panneau de confirmation, barre basse. */
+/* Styles des composants partagés — C1 et écrans du lot 1 — lot 1 — commun : boutons, liens discrets, socle C1, jauge de PV, initiales, carte de défi, éventail et échéance de C2, illustration, panneau de confirmation, barre basse, sections de l'entrée et du duo (A1 à B3). */
 
 /* 44 × 44 px minimum pour toute zone interactive (cadrage § 9). */
 .bouton {
@@ -306,14 +306,28 @@
     background-size: 100% 2.5rem;
 }
 
+/* Dos de carte (C2) : orange, cerné, un « ? » de décor ; le nom « Carte 1 » reste au lecteur d'écran en texte masqué. */
 .carte-defi--cachee {
     align-items: center;
     justify-content: center;
-    min-height: 6rem;
-    color: var(--couleur-accent);
-    font-weight: 700;
+    min-height: 9rem;
+    padding: 0;
+    border: var(--bordure-1) solid var(--couleur-trait);
+    background: var(--couleur-accent-vif);
+    color: var(--couleur-texte);
     text-decoration: none;
 }
+
+.carte-defi--cachee::after {
+    content: "?";
+    content: "?" / "";
+    font-family: var(--police-titre-evenement);
+    font-size: var(--taille-7);
+    line-height: 1;
+}
+
+/* Illustration du défi (C2 carte piochée, C3) : décor de la brique illustration, alt vide. */
+.carte-defi__illustration { align-self: flex-end; }
 
 /* Ajoutée par eventail.js au toucher : la carte sort du lot avant de se retourner. */
 .carte-defi--sortie {
@@ -321,32 +335,368 @@
     transition: transform 0.2s ease-out;
 }
 
-/* Écran d'entrée (A1) : titre, accroche, deux actions pleine largeur, pied légal. */
-.bienvenue {
+/* Présentation (A1) : titre Big Shoulders, promesse, deux actions pleine largeur, liens légaux. */
+.presentation {
     display: flex;
     flex-direction: column;
     gap: var(--espace-4);
-    margin-block: var(--espace-5);
+    margin-block: var(--espace-4);
 }
 
-.bienvenue__actions {
+.presentation__etiquette {
+    align-self: flex-start;
+    padding: var(--espace-1) var(--espace-3);
+    border-radius: var(--rayon-3);
+    background: var(--couleur-accent-vif);
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-demi);
+    transform: rotate(-4deg);
+}
+
+.presentation__accroche {
+    order: -1;
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-8);
+    line-height: 0.85;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    color: var(--couleur-accent);
+}
+
+/* Le titre long de la variante invitation tient sur l'écran de 390 px. */
+.presentation--invitation .presentation__accroche { font-size: var(--taille-7); }
+.presentation--invitation .presentation__etiquette { order: -2; }
+
+.presentation__actions {
     display: flex;
     flex-direction: column;
     gap: var(--espace-3);
 }
 
-.bienvenue__pied {
+.presentation__actions .bouton { width: 100%; }
+
+.presentation__liens-legaux {
     text-align: center;
-    font-size: 0.875rem;
+    font-size: var(--taille-2);
 }
 
-.eventail {
+/* Lien légal, lien alternatif d'un formulaire, pages légales : cible de 44 px de haut (cadrage § 9). */
+.presentation__liens-legaux a,
+.formulaire__lien-alternatif a,
+.texte-legal__pages a,
+.etape-onboarding__regles-completes,
+.etape-onboarding__quitter a,
+.message-attente__actions p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--couleur-texte);
+}
+
+/* Formulaire (A2, A3, B1) : champ cerné en pilule, règle et erreur en texte sous le champ. */
+.formulaire {
     display: flex;
     flex-direction: column;
+    gap: var(--espace-4);
+}
+
+.formulaire__consigne,
+.formulaire__regle,
+.formulaire__avertissement,
+.formulaire__mention-conditions { font-size: var(--taille-2); color: var(--couleur-discret); }
+
+.formulaire__action { width: 100%; }
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-1);
+}
+
+.champ label { font-weight: var(--graisse-demi); }
+
+.champ input {
+    min-height: 3.25rem;
+    padding: var(--espace-2) var(--espace-4);
+    border: var(--bordure-1) solid var(--couleur-trait);
+    border-radius: var(--rayon-3);
+    background: var(--couleur-fond-carte);
+    color: var(--couleur-texte);
+    font: inherit;
+}
+
+/* Champ en focus : le trait s'épaissit, en plus du contour de base.css. */
+.champ input:focus { border-width: var(--bordure-2); }
+
+/* Champ en erreur : trait brique, et l'erreur écrite en texte à côté, jamais la couleur seule (cadrage § 9). */
+.champ input[aria-invalid="true"] { border-color: var(--couleur-erreur); }
+
+/* Erreur en texte : sous le champ, ou générale en tête de formulaire ou d'écran. */
+.zone-erreur {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-moyenne);
+    color: var(--couleur-erreur);
+}
+
+.zone-erreur--generale {
+    padding: var(--espace-3);
+    border: var(--bordure-1) solid var(--couleur-erreur);
+    border-radius: var(--rayon-1);
+    background: var(--couleur-fond-carte);
+    font-size: var(--taille-3);
+}
+
+/* Code d'invitation (B1) : une carte, le code en gros caractères, à lire et dicter sans erreur. */
+.code-invitation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+    margin-block: var(--espace-4);
+    padding: var(--espace-4);
+    border-radius: var(--rayon-2);
+    background: var(--couleur-fond-carte);
+}
+
+.code-invitation__titre {
+    align-self: flex-start;
+    padding: var(--espace-1) var(--espace-3);
+    border-radius: var(--rayon-3);
+    background: var(--couleur-fond-sombre);
+    color: var(--couleur-texte-inverse);
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-moyenne);
+}
+
+.code-invitation__code {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-7);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+    color: var(--couleur-accent);
+}
+
+.code-invitation__echeance { font-size: var(--taille-2); color: var(--couleur-discret); }
+.code-invitation__nouveau-code { align-self: flex-end; }
+
+/* Message d'attente (B1) : illustration et message ; variante déjà en duo, avec la carte du duo et ses deux actions. */
+.message-attente {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: var(--espace-3);
+    margin-block: var(--espace-4);
+    text-align: center;
+}
+
+.message-attente__message { font-size: var(--taille-2); color: var(--couleur-discret); }
+
+.message-attente__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espace-2);
+    align-self: stretch;
+}
+
+.message-attente__actions .bouton { width: 100%; }
+
+/* Carte du duo (B1, B2) : deux initiales face à face, puis la phrase qui nomme le partenaire. */
+.carte-duo {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+    max-width: 100%;
+    padding: var(--espace-3);
+    border-radius: var(--rayon-2);
+    background: var(--couleur-fond-carte);
+}
+
+.carte-duo__initiales + .carte-duo__initiales { margin-left: calc(-1 * var(--espace-3)); }
+.carte-duo__texte { min-width: 0; font-weight: var(--graisse-demi); }
+
+/* Onboarding (B2) : progression, annonce en brique, fil des règles, action pleine largeur. */
+.etape-onboarding {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+}
+
+.etape-onboarding__passer { order: -1; align-self: flex-end; }
+
+.etape-onboarding__annonce-duo,
+.etape-onboarding--attente .onboarding__titre {
+    font-family: var(--police-titre-evenement);
+    font-weight: var(--graisse-normale);
+    font-size: var(--taille-6);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+/* Fil qui relie les règles : trait brique à gauche, décor sans contenu. */
+.etape-onboarding__fil {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    margin: 0;
+    padding: 0 0 0 var(--espace-4);
+    border-left: var(--bordure-2) solid var(--couleur-accent);
+    list-style: none;
+}
+
+/* Règles passées et à venir : en retrait, en grand texte seulement (--couleur-retrait, 3,77:1). */
+.etape-onboarding__regle-passee,
+.etape-onboarding__regle-a-venir {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--couleur-retrait);
+}
+
+.etape-onboarding .bouton,
+.etape-onboarding__action { width: 100%; }
+
+.etape-onboarding__regles-completes,
+.etape-onboarding__quitter { align-self: center; }
+
+/* Règle : intertitre et texte ; en --fil (B2), la règle courante en grand, son texte encadré. */
+.regle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+    margin-block: var(--espace-4);
+}
+
+.regle__titre {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+.regle--fil { margin-block: 0; }
+.regle--fil .regle__titre { font-size: var(--taille-6); }
+
+.regle--fil .regle__texte {
+    padding: var(--espace-3);
+    border: var(--bordure-1) solid var(--couleur-accent);
+    border-radius: var(--rayon-2);
+    color: var(--couleur-accent);
+    transform: rotate(-2deg);
+}
+
+/* Progression « 1 / n » : chiffres en titre. */
+.progression {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    color: var(--couleur-accent);
+}
+
+/* Page légale (A4) : sélecteur des trois pages, intertitres et paragraphes. */
+.texte-legal__pages ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--espace-3);
+    margin: 0;
     padding: 0;
     list-style: none;
 }
+
+.texte-legal__pages [aria-current="page"] { font-weight: var(--graisse-grasse); }
+
+.texte-legal__intertitre {
+    margin-top: var(--espace-4);
+    font-size: var(--taille-4);
+    font-weight: var(--graisse-grasse);
+}
+
+.texte-legal__paragraphe { color: var(--couleur-discret); }
+
+/* Éventail de C2 : l'échéance, l'emplacement de la carte piochée, puis la roue des trois places. */
+.eventail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    margin-block: var(--espace-4);
+}
+
+.eventail__emplacement {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+}
+
+.eventail__emplacement .carte-defi { transform: rotate(-2deg); }
+.eventail__action { width: 100%; }
+.eventail__rappel { text-align: center; font-size: var(--taille-2); color: var(--couleur-discret); }
+
+/* Roue : les places posées en arc sur un cercle pointillé, décor hors trames sans contenu ; le cercle déborde, coupé par la liste. */
+.eventail__places {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    gap: var(--espace-2);
+    margin: 0;
+    padding: var(--espace-5) var(--espace-2) var(--espace-3);
+    overflow: hidden;
+    list-style: none;
+}
+
+.eventail__places::before {
+    content: "";
+    position: absolute;
+    top: var(--espace-4);
+    left: 50%;
+    z-index: -1;
+    width: 150%;
+    aspect-ratio: 1;
+    border: var(--bordure-1) dashed var(--couleur-accent);
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+.eventail__place { flex: 0 1 6.5rem; }
+.eventail__place:first-child { transform: translateY(0.75rem) rotate(-10deg); }
+.eventail__place:last-child { transform: translateY(0.75rem) rotate(10deg); }
+
+/* La carte piochée laisse sa place vide : un contour en pointillés à sa taille. */
+.eventail__place--vide {
+    min-height: 9rem;
+    border: var(--bordure-1) dashed var(--couleur-trait);
+    border-radius: var(--rayon-2);
+}
+
+/* Échéance : heure limite en texte statique du serveur (C2, C3). */
+.echeance { font-size: var(--taille-3); color: var(--couleur-discret); }
+
+/* Cadran de C2 : dessin caché au lecteur d'écran, la légende en texte porte l'information (note de la spec #132, correction 7). */
+.echeance--cadran {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+}
+
+.echeance__cadran { flex: none; width: 3rem; height: 3rem; }
+.echeance__disque { fill: var(--couleur-fond-carte); stroke: var(--couleur-trait); stroke-width: var(--bordure-1); }
+
+/* Part restante : un cercle de rayon 8 tracé d'un trait de 16 remplit son secteur, coupé à la valeur pointillée écrite par le serveur. */
+.echeance--cadran .echeance__reste { fill: none; stroke: var(--couleur-accent-vif); stroke-width: 16; }
+
+/* Brique illustration : pictogramme de décor, texte de remplacement vide (cadrage § 9). */
+.illustration { width: 3.5rem; height: 3.5rem; }
 
 /* Libellé lu par le lecteur d'écran, invisible à l'écran (onglets en pictogrammes seuls). */
 .texte-masque {
@@ -377,16 +727,6 @@
 }
 
 .identite__identifiant { font-weight: var(--graisse-grasse); }
-
-/* Carte du duo (F1) : les deux initiales face à face, la phrase à côté ; min-width laisse la coupe « … » jouer. */
-.carte-duo {
-    display: flex;
-    align-items: center;
-    gap: var(--espace-2);
-    margin-block: var(--espace-4);
-}
-
-.carte-duo__texte { flex: 1; min-width: 0; font-weight: var(--graisse-demi); }
 
 /* Liste de liens et d'actions en ligne (F1) : chaque ligne est une cible de 44 px au moins (cadrage § 9), séparée par un filet, numérotée par un compteur (décor). */
 .liste-liens {

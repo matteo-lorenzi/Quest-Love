@@ -1,0 +1,7 @@
+<!-- Pictogramme « attente » de la brique illustration — B1 — refonte graphique (lot 1) — commun : exporté de la page Figma « Design system » (247:474), décoratif (alt=""). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+<rect x="0.75" y="0.75" width="54.5" height="54.5" rx="13.25" fill="#FFFFFF" stroke="#1E1712" stroke-width="1.5"/>
+<path d="M25 35.5C25 33.5 28 32 28 32C28 32 31 33.5 31 35.5H25Z" fill="#F29C23"/>
+<path d="M22 18H34M22 38H34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
+<path d="M23 18C23 24 33 25 33 28C33 31 23 32 23 38M33 18C33 24 23 25 23 28C23 31 33 32 33 38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
+</svg>

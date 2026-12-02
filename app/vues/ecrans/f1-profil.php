@@ -19,6 +19,8 @@
         </p>
     </div>
     <?php if ($carteDuo) {
+        $pseudoDuo = $pseudo;
+        $partenaireDuo = $partenaire;
         require __DIR__ . '/../composants/carte-duo.php';
     } ?>
 

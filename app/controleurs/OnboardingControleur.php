@@ -18,13 +18,16 @@ class OnboardingControleur
         // Le choix de la page (accueil, variante d'attente, règle demandée) est une règle : le service la porte, le contrôleur l'exécute.
         // Écart assumé avec la spec, qui nomme la variante d'attente &etape=attente : elle ne dépend que de l'étape d'accès (relue en base),
         // jamais du paramètre (voir AppairageService::pageOnboarding).
-        $page = $this->service->pageOnboarding(Routeur::joueurConnecte($this->pdo), is_string($_GET['etape'] ?? null) ? $_GET['etape'] : null);
+        $joueur = Routeur::joueurConnecte($this->pdo);
+        $page = $this->service->pageOnboarding($joueur, is_string($_GET['etape'] ?? null) ? $_GET['etape'] : null);
         if ($page->redirection !== null) {
             Routeur::rediriger(Routeur::ecranDeLEtape($page->redirection));
         }
         if ($page->attente) {
             Vue::rendre('b2-onboarding', 'En attente de ton partenaire', [
                 'attente' => true,
+                // Initiales de la carte du duo (refonte graphique, spec #139).
+                'pseudo' => $joueur->pseudo,
                 'partenaire' => $page->partenaire,
             ]);
             return;
@@ -33,6 +36,8 @@ class OnboardingControleur
         Vue::rendre('b2-onboarding', 'Les règles du jeu', [
             'attente' => false,
             'regle' => $page->regle,
+            // Titres des autres règles, sur le fil avant et après la courante (trames, etape-onboarding).
+            'titres' => array_column(Regles::toutes(), 'titre'),
             'etape' => $page->etape,
             'total' => $page->total,
         ]);

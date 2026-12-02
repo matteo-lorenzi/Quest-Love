@@ -2,23 +2,25 @@
 // Vue de l'écran d'entrée — A1 — parcours 1 (appairage) — lot 1 — A.
 // Reçoit de BienvenueControleur : $codeRecu (code d'invitation gardé en session, ou null). Il ne sert qu'à choisir la variante : il n'est jamais affiché.
 
-// Variante « entrée par invitation » : seuls le titre et l'accroche changent, et rien ne nomme l'invitant (cadrage § 6.3).
+// Variante « entrée par invitation » : l'étiquette, le titre et l'accroche changent, et rien ne nomme l'invitant (cadrage § 6.3).
 $invite = $codeRecu !== null;
 ?>
-<main class="bienvenue">
+<main class="bienvenue presentation<?= $invite ? ' presentation--invitation' : '' ?>">
+    <img class="illustration presentation__illustration" src="medias/illustration-ambiance.svg" alt="">
     <?php if ($invite): ?>
-        <h1 class="bienvenue__titre">Quelqu'un t'invite à jouer</h1>
-        <p class="bienvenue__accroche">Quest &amp; Love est un jeu à deux : chaque jour, tu choisis un défi pour ton partenaire, et lui un pour toi. Crée ton compte ou connecte-toi, ton code d'invitation t'attend en salle d'attente.</p>
+        <p class="presentation__etiquette">invitation reçue</p>
+        <h1 class="bienvenue__titre presentation__accroche">Quelqu'un t'invite à jouer</h1>
+        <p class="bienvenue__accroche presentation__promesse">Quest &amp; Love est un jeu à deux : chaque jour, tu choisis un défi pour ton partenaire, et lui un pour toi. Crée ton compte ou connecte-toi, ton code d'invitation t'attend en salle d'attente.</p>
     <?php else: ?>
-        <h1 class="bienvenue__titre">Quest &amp; Love</h1>
-        <p class="bienvenue__accroche">Chaque jour, tu choisis un défi pour ton partenaire, et lui un pour toi. Relève le tien avant minuit, sinon tu perds un point de vie.</p>
+        <h1 class="bienvenue__titre presentation__accroche">Quest &amp; Love</h1>
+        <p class="bienvenue__accroche presentation__promesse">Chaque jour, tu choisis un défi pour ton partenaire, et lui un pour toi. Relève le tien avant minuit, sinon tu perds un point de vie.</p>
     <?php endif ?>
 
-    <nav class="bienvenue__actions" aria-label="Commencer">
+    <nav class="bienvenue__actions presentation__actions" aria-label="Commencer">
         <a class="bouton" href="index.php?ecran=inscription">Créer un compte</a>
         <a class="bouton bouton--secondaire" href="index.php?ecran=connexion">J'ai déjà un compte</a>
     </nav>
 </main>
-<footer class="bienvenue__pied">
+<footer class="bienvenue__pied presentation__liens-legaux">
     <a href="index.php?ecran=legal">Mentions légales et confidentialité</a>
 </footer>

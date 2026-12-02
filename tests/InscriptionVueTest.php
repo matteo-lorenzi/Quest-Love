@@ -33,6 +33,17 @@ class InscriptionVueTest extends TestCase
         }
     }
 
+    // Briques champ et zone-erreur des trames : chaque champ est cerné, son erreur en texte à côté de lui, liée par aria-describedby.
+    public function testChampsEtZonesDErreur(): void
+    {
+        $html = $this->rendre(['pseudo' => [ErreurInscription::Vide]]);
+
+        $this->assertSame(3, substr_count($html, 'class="formulaire__champ champ"'));
+        $this->assertStringContainsString('<ul class="formulaire__erreurs zone-erreur" id="erreur-pseudo">', $html);
+        $this->assertStringContainsString('aria-describedby="regle-pseudo erreur-pseudo"', $html);
+        $this->assertStringContainsString('formulaire__lien-alternatif', $html);
+    }
+
     // Une chaîne restée en session au lieu d'un cas ne plante pas la vue : message du même nom, ou repli.
     public function testUneChaineEnSessionNePlantePas(): void
     {

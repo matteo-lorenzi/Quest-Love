@@ -6,3 +6,6 @@
     align-items: center;
     min-height: 44px;
 }
+
+/* F1 : la carte du duo se détache de l'identité au-dessus et de la liste de liens en dessous. */
+.profil .carte-duo { margin-block: var(--espace-4); }

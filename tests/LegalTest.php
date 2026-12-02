@@ -47,6 +47,10 @@ class LegalTest extends TestCase
                 $this->assertStringContainsString($mot, $html, "$page : $mot");
             }
             $this->assertDoesNotMatchRegularExpression('/\b(vous|votre|vos)\b/u', mb_strtolower($html), $page);
+            // Section texte-legal des trames, en mélange BEM avec le bloc d'écran.
+            $this->assertStringContainsString('class="legal texte-legal"', $html, $page);
+            $this->assertStringContainsString('class="legal__pages texte-legal__pages"', $html, $page);
+            $this->assertSame(substr_count($html, '<h2'), substr_count($html, '<h2 class="texte-legal__intertitre">'), $page);
         }
     }
 

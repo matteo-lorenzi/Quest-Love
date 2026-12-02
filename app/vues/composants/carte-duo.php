@@ -1,15 +1,18 @@
 <?php
-// Composant carte du duo — F1 (B1 et B2 à venir) — refonte graphique (lot 1) — commun : les initiales du duo face à face, puis la phrase qui nomme le partenaire.
-// Reçoit : $pseudo (joueur connecté) et $partenaire (pseudo du partenaire). Le pseudo, coupé par « … » à l'affichage seulement, reste entier pour le lecteur d'écran.
+// Composant carte du duo — B1 (déjà en duo), B2 (attente), F1 — refonte graphique (lot 1) — commun : rappelle avec qui le joueur forme son duo.
+// Reçoit : $pseudoDuo (pseudo du joueur) et $partenaireDuo (pseudo du partenaire, ou null s'il n'a pas pu être lu).
+// Le pseudo reste écrit en entier dans la page : texte-coupe ajoute « … » à l'affichage s'il déborde (cadrage § 9).
 ?>
 <div class="carte-duo">
     <?php
-    $pseudoInitiales = $pseudo;
+    $pseudoInitiales = $pseudoDuo;
     $classesInitiales = 'initiales--joueur carte-duo__initiales';
     require __DIR__ . '/initiales.php';
-    $pseudoInitiales = $partenaire;
-    $classesInitiales = 'initiales--partenaire carte-duo__initiales';
-    require __DIR__ . '/initiales.php';
+    if ($partenaireDuo !== null) {
+        $pseudoInitiales = $partenaireDuo;
+        $classesInitiales = 'initiales--partenaire carte-duo__initiales';
+        require __DIR__ . '/initiales.php';
+    }
     ?>
-    <p class="carte-duo__texte texte-coupe">Tu es en duo avec <?= e($partenaire) ?></p>
+    <p class="carte-duo__texte texte-coupe"><?= $partenaireDuo !== null ? 'Tu es en duo avec ' . e($partenaireDuo) : 'Tu joues déjà en duo.' ?></p>
 </div>

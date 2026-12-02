@@ -77,7 +77,7 @@ Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/quest-love/`
   - `styles/` — `base.css`, `composants.css`, `ecrans.css`
   - `polices/` — les quatre polices du design system en WOFF2 et leur licence (`LICENCE.md`), servies par l'application (cadrage § 10)
   - `scripts/` — `eventail.js`, `echeance.js`
-  - `medias/` — pictogrammes et avatars générés
+  - `medias/` — pictogrammes (brique `illustration`, SVG exportés de Figma, première ligne en commentaire XML) et avatars générés
 - **`app/noyau/`** — mécanique commune, sans règle du jeu
   - `amorce.php` — autoloader, fuseau, session, jeton CSRF, connexion PDO
   - `Routeur.php` — table de routage, préconditions d'accès, aiguillage vers le contrôleur, lecture du joueur connecté (`joueurConnecte`)
@@ -279,9 +279,9 @@ Les quatre composants isolés au zonage Figma, et les briques portées par plusi
 - **`socle-c1.php`** — deux colonnes symétriques (initiales, pseudo, jauge de PV, statut), élément commun sous elles, zone d'action pleine largeur. Reçoit l'état en paramètre : les six états de l'accueil et le cas « aucun jeu » sont des variantes du même socle.
 - **`carte-defi.php`** — titre, description, catégorie, statut. Utilisé par C1, C2 et C3.
 - **`panneau-confirmation.php`** — panneau bas générique : question, confirmation, annulation. Porte « pas aujourd'hui », « défi réalisé », et au lot 2 la contestation. Exceptions F2 et F3, écrans dédiés exigés par le cadrage § 10.
-- **`bloc-evenement.php`** — gabarit de D1, D3, D5 : étiquette datée (D1), titre, texte, jauge en rappel (D1, D5), action unique ; modificateur `--expire`, `--zero` ou `--dissous`. F2, F3 et G1 portent la même section en mélange BEM (`--irreversible`, `--erreur`), sans le composant.
-- **`carte-duo.php`** — initiales du joueur et du partenaire face à face, phrase « Tu es en duo avec … » coupée à l'affichage. F1 ; B1 et B2 à venir.
+- **`bloc-evenement.php`** — gabarit de D1, D3, D5 : étiquette datée (D1), illustration (D3, D5), titre, texte, jauge en rappel (D1, D5), action unique ; modificateur `--expire`, `--zero` ou `--dissous`. F2, F3 et G1 portent la même section en mélange BEM (`--irreversible`, `--erreur`), sans le composant.
 - **`jauge-pv.php`** et **`initiales.php`** — briques de C1, reprises par D1, D5, B2 et F1 : un cœur SVG `aria-hidden` par `Joueur::PV_DEPART`, le perdu en creux, chiffre en texte ; initiale du pseudo en bulle `aria-hidden` à côté du pseudo écrit. Classes de variante et de section reçues en paramètre (`$classesJauge`, `$classesInitiales`).
+- **`carte-duo.php`** — B1 (déjà en duo), B2 (attente), F1 : deux `initiales` face à face et « Tu es en duo avec {pseudo} » en `texte-coupe`. Reçoit `$pseudoDuo` et `$partenaireDuo` (null : sans initiale du partenaire).
 
 ### 4.3 JavaScript du lot 1
 
