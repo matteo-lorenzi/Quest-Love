@@ -8,7 +8,10 @@
     <h1 class="entete-ecran__titre">Ton défi du jour</h1>
 </header>
 <main class="defi-recu">
-    <?php require __DIR__ . '/../composants/carte-defi.php' ?>
+    <?php
+    $illustrationCarte = true;
+    require __DIR__ . '/../composants/carte-defi.php';
+    ?>
     <?php if ($enCours): ?>
         <?php
         $texteFin = '[TEXTE À RÉDIGER : minuit est passé, recharge la page]';
@@ -26,7 +29,7 @@
     <?php else: ?>
         <p>Défi réalisé. Bravo !</p>
     <?php endif ?>
-    <p><a href="index.php?ecran=accueil">Retour à l'accueil</a></p>
+    <p><a class="lien" href="index.php?ecran=accueil">Retour à l'accueil</a></p>
     <?php if ($confirmerRealise) {
         $question = 'Tu as réalisé ce défi ? Ta déclaration est définitive.';
         $ecranAction = 'defi-recu';

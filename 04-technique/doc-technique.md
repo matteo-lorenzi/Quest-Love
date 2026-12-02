@@ -77,7 +77,7 @@ Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/quest-love/`
   - `styles/` — `base.css`, `composants.css`, `ecrans.css`
   - `polices/` — les quatre polices du design system en WOFF2 et leur licence (`LICENCE.md`), servies par l'application (cadrage § 10)
   - `scripts/` — `eventail.js`, `echeance.js`
-  - `medias/` — pictogrammes et avatars générés
+  - `medias/` — pictogrammes (brique `illustration`, SVG exportés de Figma, première ligne en commentaire XML) et avatars générés
 - **`app/noyau/`** — mécanique commune, sans règle du jeu
   - `amorce.php` — autoloader, fuseau, session, jeton CSRF, connexion PDO
   - `Routeur.php` — table de routage, préconditions d'accès, aiguillage vers le contrôleur, lecture du joueur connecté (`joueurConnecte`)

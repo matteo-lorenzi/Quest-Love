@@ -206,7 +206,7 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 | \`categorie\` | Étiquette de catégorie | O | 40 (base) | Complicité |
 | \`titre\` | Titre du défi | O | 120 (base), 40 visé | Trois compliments |
 | \`description\` | Ce que le destinataire doit faire, de son point de vue (cadrage § 8.4) | O | 140 | Fais trois compliments sincères à ton partenaire avant ce soir, sur trois sujets différents. |
-| \`illustration\` | Brique \`illustration\` (C2 carte piochée, C3 : « Illustration du défi ») | F | — | zoné, absent des vues |
+| \`illustration\` | Brique \`illustration\` (C2 carte piochée, C3 : « Illustration du défi ») | F | — | \`medias/illustration-defi.svg\`, \`alt=""\` |
 | \`statut\` | « Statut du défi » (C3, défi envoyé en C1) | F | 15 | Défi réalisé |
 | \`echeance\` | Brique \`echeance\`, variante minuit (« Échéance : minuit ») | F | 50 | À relever avant 00 h 00. |
 | \`origine\` | « Origine : choisi / hasard » : retiré avec le défi aléatoire (cadrage V2.18), à ne pas dessiner | — | — | — |
@@ -216,16 +216,16 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : fait piocher au joueur, parmi trois cartes face cachée, le défi de son partenaire.
 - **Écrans** : C2.
 - **États et variantes** : trois cartes cachées ; \`--pioche\` (une carte sortie et révélée, les deux autres restent à toucher). Sans JavaScript : trois liens empilés (doc technique § 4.3).
-- **Code actuel** : bloc \`eventail\` dans le bloc d'écran \`tirage\`.
+- **Code actuel** : bloc \`eventail\` dans le bloc d'écran \`tirage\` ; \`eventail--pioche\`, \`eventail__emplacement\`, \`eventail__action\`, \`eventail__rappel\`, \`eventail__places\`, \`eventail__place\` (\`--vide\` : place laissée par la carte piochée).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
 | \`consigne\` | « Consigne du tirage » | O | 80 | zoné, absent des vues |
-| \`echeance\` | Brique \`echeance\`, variante 12 h (« Échéance du choix, 12 h ») | O | 50 | zoné, absent des vues |
+| \`echeance\` | Brique \`echeance\`, variante 12 h (« Échéance du choix, 12 h ») en \`--cadran\` | O | 50 | Choix avant 12 h 00, encore 2 h 40. |
 | \`emplacement\` | « Emplacement de la carte piochée (vide) », puis la carte piochée (\`carte-defi\`) | O | — | — |
 | \`geste\` | « Indication du geste : toucher une carte » | F | 40 | zoné, absent des vues |
 | \`place\` | Une place par carte, cible d'au moins 44 px (cadrage § 9) | O | — | Carte 1 |
-| \`rappel\` | Carte piochée : « Rappel : choix définitif, sans confirmation » | F | 80 | zoné, absent des vues |
+| \`rappel\` | Carte piochée : « Rappel : choix définitif, sans confirmation » | F | 80 | Choix définitif, sans confirmation. |
 | \`restantes\` | Carte piochée : « Cartes restantes : toucher pour changer » | F | 40 | zoné, absent des vues |
 | \`action\` | Brique \`bouton\` principal, carte piochée seulement | O | 15 | Attribuer |
 
@@ -334,11 +334,11 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 | \`bouton\` | Déclenche une action ou mène à un écran ; une action principale par écran | principal (défaut), \`--secondaire\`, \`--discret\` | repos, survol, focus visible, appuyé ; cible d'au moins 44 px (cadrage § 9) | \`bouton\`, \`bouton--secondaire\` ; le discret est aujourd'hui le bloc \`lien\` (« Nouveau code », « Passer »), qui garde son nom |
 | \`champ\` | Recueille une donnée : libellé, règle, saisie, erreur | texte, mot de passe, code | vide, rempli, focus, en erreur (\`aria-invalid\`, \`aria-describedby\`) | élément \`formulaire__champ\` |
 | \`zone-erreur\` | Dit en texte ce qui a échoué, à côté de ce qui l'a causé | sous un champ, générale (en tête d'écran ou de panneau) | absente, présente | \`formulaire__erreur\`, \`connexion__erreur\`, \`inscription__erreur\`, \`salle-attente__erreur\`, \`accueil__message\`, \`tirage__message\` |
-| \`echeance\` | Donne l'heure limite en texte statique et, pour le défi, le temps restant (doc technique § 3.8, § 4.3) | 12 h (participation, choix), minuit (défi), code d'invitation (60 min) ; \`--cadran\` (C2 : part de la matinée écoulée en cadran circulaire, \`cadran\`, \`reste\`, \`legende\` ; dessin statique calculé par le serveur à l'affichage, sans décompte, à côté du texte statique : \`echeance.js\` reste réservé à C3, doc technique § 4.3) | en cours, passée | bloc \`echeance\`, \`echeance__reste\` (C3) |
+| \`echeance\` | Donne l'heure limite en texte statique et, pour le défi, le temps restant (doc technique § 3.8, § 4.3) | 12 h (participation, choix), minuit (défi), code d'invitation (60 min) ; \`--cadran\` (C2 : part de la matinée écoulée en cadran circulaire, \`cadran\`, \`reste\`, \`legende\` ; dessin statique calculé par le serveur à l'affichage, sans décompte, à côté du texte statique : \`echeance.js\` reste réservé à C3, doc technique § 4.3) | en cours, passée | bloc \`echeance\`, \`echeance__reste\` (C3) ; \`echeance--cadran eventail__echeance\` (C2 : \`echeance__cadran\`, \`echeance__disque\`, \`echeance__reste\`, \`echeance__legende\`) |
 | \`jauge-pv\` | Montre les points de vie par une forme et un chiffre, jamais par la couleur seule (cadrage § 8.5) : cinq \`coeur\`, un par point, le cœur perdu reste dessiné en creux (\`--perdu\`), puis le \`chiffre\` (« 4 PV ») | colonne du socle, événement (perte en D1, remise à 5 en D5) | 5 à 1 PV, perte en cours | composant \`jauge-pv.php\` (\`--colonne\` en C1) |
 | \`initiales\` | Représente un joueur par l'initiale de son pseudo (avatars graphiques : lot 3) | joueur, partenaire | aucun | composant \`initiales.php\` (\`--joueur\`, \`--partenaire\`) |
 | \`progression\` | Situe l'écran dans une suite : « 1 / n » | onboarding, événements enchaînés | étape courante | élément \`onboarding__progression\` |
-| \`illustration\` | Porte la chaleur ponctuelle aux quatre moments du cadrage § 8.5 ; décorative, texte de remplacement vide | ambiance (A1), attente (B1, C1 état 2), règle, révélation, défi, journée blanche, événement, erreur | aucun | absente des vues (\`TODO(simplif)\` de G1) |
+| \`illustration\` | Porte la chaleur ponctuelle aux quatre moments du cadrage § 8.5 ; décorative, texte de remplacement vide | ambiance (A1), attente (B1, C1 état 2), règle, révélation, défi, journée blanche, événement, erreur | aucun | \`img.illustration\` servie par \`medias/illustration-<variante>.svg\` ; seule \`defi\` exportée (C2, C3), les autres absentes des vues (\`TODO(simplif)\` de G1) |
 
 ## Couverture du zonage
 

@@ -1,4 +1,4 @@
-/* Styles des composants partagés — C1 et écrans du lot 1 — lot 1 — commun : boutons, liens discrets, socle C1, jauge de PV, initiales, carte de défi, panneau de confirmation, barre basse. */
+/* Styles des composants partagés — C1 et écrans du lot 1 — lot 1 — commun : boutons, liens discrets, socle C1, jauge de PV, initiales, carte de défi, éventail et échéance de C2, illustration, panneau de confirmation, barre basse. */
 
 /* 44 × 44 px minimum pour toute zone interactive (cadrage § 9). */
 .bouton {
@@ -306,14 +306,28 @@
     background-size: 100% 2.5rem;
 }
 
+/* Dos de carte (C2) : orange, cerné, un « ? » de décor ; le nom « Carte 1 » reste au lecteur d'écran en texte masqué. */
 .carte-defi--cachee {
     align-items: center;
     justify-content: center;
-    min-height: 6rem;
-    color: var(--couleur-accent);
-    font-weight: 700;
+    min-height: 9rem;
+    padding: 0;
+    border: var(--bordure-1) solid var(--couleur-trait);
+    background: var(--couleur-accent-vif);
+    color: var(--couleur-texte);
     text-decoration: none;
 }
+
+.carte-defi--cachee::after {
+    content: "?";
+    content: "?" / "";
+    font-family: var(--police-titre-evenement);
+    font-size: var(--taille-7);
+    line-height: 1;
+}
+
+/* Illustration du défi (C2 carte piochée, C3) : décor de la brique illustration, alt vide. */
+.carte-defi__illustration { align-self: flex-end; }
 
 /* Ajoutée par eventail.js au toucher : la carte sort du lot avant de se retourner. */
 .carte-defi--sortie {
@@ -340,13 +354,79 @@
     font-size: 0.875rem;
 }
 
+/* Éventail de C2 : l'échéance, l'emplacement de la carte piochée, puis la roue des trois places. */
 .eventail {
     display: flex;
     flex-direction: column;
+    gap: var(--espace-4);
+    margin-block: var(--espace-4);
+}
+
+.eventail__emplacement {
+    display: flex;
+    flex-direction: column;
     gap: var(--espace-3);
-    padding: 0;
+}
+
+.eventail__emplacement .carte-defi { transform: rotate(-2deg); }
+.eventail__action { width: 100%; }
+.eventail__rappel { text-align: center; font-size: var(--taille-2); color: var(--couleur-discret); }
+
+/* Roue : les places posées en arc sur un cercle pointillé, décor hors trames sans contenu ; le cercle déborde, coupé par la liste. */
+.eventail__places {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    gap: var(--espace-2);
+    margin: 0;
+    padding: var(--espace-5) var(--espace-2) var(--espace-3);
+    overflow: hidden;
     list-style: none;
 }
+
+.eventail__places::before {
+    content: "";
+    position: absolute;
+    top: var(--espace-4);
+    left: 50%;
+    z-index: -1;
+    width: 150%;
+    aspect-ratio: 1;
+    border: var(--bordure-1) dashed var(--couleur-accent);
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+.eventail__place { flex: 0 1 6.5rem; }
+.eventail__place:first-child { transform: translateY(0.75rem) rotate(-10deg); }
+.eventail__place:last-child { transform: translateY(0.75rem) rotate(10deg); }
+
+/* La carte piochée laisse sa place vide : un contour en pointillés à sa taille. */
+.eventail__place--vide {
+    min-height: 9rem;
+    border: var(--bordure-1) dashed var(--couleur-trait);
+    border-radius: var(--rayon-2);
+}
+
+/* Échéance : heure limite en texte statique du serveur (C2, C3). */
+.echeance { font-size: var(--taille-3); color: var(--couleur-discret); }
+
+/* Cadran de C2 : dessin caché au lecteur d'écran, la légende en texte porte l'information (note de la spec #132, correction 7). */
+.echeance--cadran {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+}
+
+.echeance__cadran { flex: none; width: 3rem; height: 3rem; }
+.echeance__disque { fill: var(--couleur-fond-carte); stroke: var(--couleur-trait); stroke-width: var(--bordure-1); }
+
+/* Part restante : un cercle de rayon 8 tracé d'un trait de 16 remplit son secteur, coupé à la valeur pointillée écrite par le serveur. */
+.echeance--cadran .echeance__reste { fill: none; stroke: var(--couleur-accent-vif); stroke-width: 16; }
+
+/* Brique illustration : pictogramme de décor, texte de remplacement vide (cadrage § 9). */
+.illustration { width: 3.5rem; height: 3.5rem; }
 
 /* Libellé lu par le lecteur d'écran, invisible à l'écran (onglets en pictogrammes seuls). */
 .texte-masque {
