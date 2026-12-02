@@ -1,6 +1,6 @@
 # Quest & Love — Trames des sections et des briques
 
-> 1er décembre 2026 (v1.0), spec #132, ticket #134. Fait foi pour le contenu des sections ; l'inventaire des écrans (\`inventaire-ecrans.md\`) y renvoie au lieu de le décrire.
+> 1er décembre 2026 (v1.0), spec #132, ticket #134 ; v1.1 du 2 décembre 2026 (#136) : navigation, jauge de PV, échéance, règle et avatars d'après la combinaison validée (page Figma « Pistes »). Fait foi pour le contenu des sections ; l'inventaire des écrans (\`inventaire-ecrans.md\`) y renvoie au lieu de le décrire.
 > Vocabulaire : écran, section, trame, brique (\`GLOSSARY.md\`). Nommage des classes, des composants Figma et des jetons : doc technique § 2.4.
 > Noms d'emplacements : repris des annotations du zonage Figma (citées entre guillemets dans la colonne « Rôle »), ou de l'élément BEM quand il existe déjà dans les vues.
 > Ton de tous les textes : cadrage § 8.1 et § 8.2. Les textes d'interface définitifs sont rédigés en S6 (cadrage § 8.3) ; un exemple « [TEXTE À RÉDIGER] » est le texte d'attente actuel.
@@ -43,12 +43,13 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 
 - **Rôle** : barre basse qui mène aux onglets principaux (cadrage § 8.5).
 - **Écrans** : C1 (tous états), F1 avec duo. Jamais sur B2, les écrans d'événement ni les sous-écrans focalisés.
-- **États et variantes** : onglet \`--actif\` (\`aria-current="page"\`).
+- **États et variantes** : onglet \`--actif\` (\`aria-current="page"\`) : fond plein et \`repere\` (un point) ; onglet \`--indisponible\` (Gages, Historique avant le lot 2), grisé dans la combinaison validée : à marquer aussi autrement que par la couleur (cadrage § 9).
 - **Code actuel** : bloc \`navigation\` (\`gabarits/navigation.php\`).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
-| \`onglet\` | Un lien par onglet, pictogramme et libellé (« Navigation · Accueil, Gages, Historique, Profil ») | O | 10 | Accueil · Profil |
+| \`onglet\` | Un lien par onglet, pictogramme seul (\`picto\`) ; le libellé reste le nom accessible du lien, en texte masqué, jamais affiché (« Navigation · Accueil, Gages, Historique, Profil ») | O | 10 | Accueil · Profil |
+| \`repere\` | Point qui marque l'onglet actif, en plus du fond plein | O | — | — |
 | \`onglet\` Gages, Historique | Deux onglets du socle C1 | F | 10 | lot 2, pas encore implémenté |
 
 ### \`presentation\`
@@ -113,8 +114,9 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
 | \`progression\` | Brique \`progression\` (« Progression de l'onboarding (1 / n) ») ; code : \`onboarding__progression\` | O | 5 | 1 / 3 |
-| \`annonce-duo\` | « Annonce du duo · initiales face à face, duo formé, message du maître du jeu » : deux briques \`initiales\` et une phrase | F | 80 | zoné, absent des vues |
-| \`regle\` | Section \`regle\`, variante \`--carte\` ; code : \`onboarding__titre\`, \`onboarding__texte\` | O | — | voir \`regle\` |
+| \`annonce-duo\` | « Annonce du duo · initiales face à face, duo formé, message du maître du jeu » : deux briques \`initiales\` et une phrase ; la combinaison validée la dessine en titre seul (B2, étape 2 : « Votre journée à deux. », à reprendre en S6) | F | 80 | zoné, absent des vues |
+| \`regle\` | Section \`regle\`, variante \`--fil\` ; code : \`onboarding__titre\`, \`onboarding__texte\` | O | — | voir \`regle\` |
+| \`regle-passee\`, \`regle-a-venir\` | Titres des autres règles, en retrait, sur le fil avant et après la règle courante | F | 30 | Un défi pour ton partenaire · Le cœur et minuit |
 | \`action\` | Brique \`bouton\` principal (« Suivant, puis Commencer → C1 ») | O | 20 | Suivant · C'est parti |
 | \`regles-completes\` | Lien vers B3 (« Règles complètes → B3 ») | O | 20 | Règles complètes |
 | \`passer\` | Brique \`bouton\` discret (« Passer (sur chaque écran) → C1 ») | O | 10 | Passer |
@@ -124,7 +126,7 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 
 - **Rôle** : expose une règle du jeu en deux ou trois phrases.
 - **Écrans** : B2 (une par écran), B3 (toutes, en liste).
-- **États et variantes** : \`--carte\` (B2 : « Carte : règle présentée · illustration, titre, explication courte ») ; défaut en liste (B3 : « Section de règle · pictogramme, intertitre, règle en deux ou trois phrases »).
+- **États et variantes** : \`--fil\` (B2 : la règle courante en grand sur un fil qui relie les trois règles, pictogramme en \`illustration\`, texte en encadré ; remplace la carte « Carte : règle présentée · illustration, titre, explication courte » du zonage) ; défaut en liste (B3 : « Section de règle · pictogramme, intertitre, règle en deux ou trois phrases »).
 - **Code actuel** : \`section\` sans classe dans le bloc d'écran \`regles\` (B3) ; éléments du bloc d'écran \`onboarding\` (B2). Une seule source des textes : \`Regles.php\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
@@ -163,9 +165,9 @@ Le titre de la page est le \`titre\` de \`entete-ecran\`.
 |---|---|---|---|---|
 | \`centre\` | Élément commun au duo (« Jour de jeu · élément commun au duo, centré ») | O | 30 | À toi de piocher |
 | \`colonne\` | Une par joueur, symétriques (« Colonne joueur »), joueur à gauche | O | — | — |
-| \`colonne\` › \`initiales\` | Brique \`initiales\` (« initiale et pseudo ») | O | 1 | zoné, absent des vues |
+| \`colonne\` › \`initiales\` | Brique \`initiales\` (« initiale et pseudo ») ; la combinaison validée dessine un avatar illustré (calque \`avatar\`), à trancher en #137 (cadrage § 8.5 : version graphique au lot 3) | O | 1 | zoné, absent des vues |
 | \`pseudo\` | Pseudo, coupé par « … » s'il déborde | O | 30 (base) | Jade |
-| \`colonne\` › \`pv\` | Brique \`jauge-pv\` (« points de vie : forme + chiffre ») | O | — | zoné, absent des vues |
+| \`colonne\` › \`pv\` | Brique \`jauge-pv\` (« points de vie : forme + chiffre ») ; calque Figma encore nommé \`jauge-pv\` | O | — | zoné, absent des vues |
 | \`statut\` | État du jour du joueur (« état du jour ») | F | 20 | Défi envoyé |
 | \`colonne\` › \`gages\` | Gages en attente (« gages en attente (lot 2) ») | F | 15 | lot 2, pas encore implémenté |
 | \`action\` | Section \`zone-action\`, pleine largeur | O | — | voir \`zone-action\` |
@@ -332,8 +334,8 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 | \`bouton\` | Déclenche une action ou mène à un écran ; une action principale par écran | principal (défaut), \`--secondaire\`, \`--discret\` | repos, survol, focus visible, appuyé ; cible d'au moins 44 px (cadrage § 9) | \`bouton\`, \`bouton--secondaire\` ; le discret est aujourd'hui le bloc \`lien\` (« Nouveau code », « Passer »), qui garde son nom |
 | \`champ\` | Recueille une donnée : libellé, règle, saisie, erreur | texte, mot de passe, code | vide, rempli, focus, en erreur (\`aria-invalid\`, \`aria-describedby\`) | élément \`formulaire__champ\` |
 | \`zone-erreur\` | Dit en texte ce qui a échoué, à côté de ce qui l'a causé | sous un champ, générale (en tête d'écran ou de panneau) | absente, présente | \`formulaire__erreur\`, \`connexion__erreur\`, \`inscription__erreur\`, \`salle-attente__erreur\`, \`accueil__message\`, \`tirage__message\` |
-| \`echeance\` | Donne l'heure limite en texte statique et, pour le défi, le temps restant (doc technique § 3.8, § 4.3) | 12 h (participation, choix), minuit (défi), code d'invitation (60 min) | en cours, passée | bloc \`echeance\`, \`echeance__reste\` (C3) |
-| \`jauge-pv\` | Montre les points de vie par une forme et un chiffre, jamais par la couleur seule (cadrage § 8.5) | colonne du socle, événement (perte en D1, remise à 5 en D5) | 5 à 1 PV, perte en cours | absente des vues |
+| \`echeance\` | Donne l'heure limite en texte statique et, pour le défi, le temps restant (doc technique § 3.8, § 4.3) | 12 h (participation, choix), minuit (défi), code d'invitation (60 min) ; \`--cadran\` (C2 : part de la matinée écoulée en cadran circulaire, \`cadran\`, \`reste\`, \`legende\` ; dessin statique calculé par le serveur à l'affichage, sans décompte, à côté du texte statique : \`echeance.js\` reste réservé à C3, doc technique § 4.3) | en cours, passée | bloc \`echeance\`, \`echeance__reste\` (C3) |
+| \`jauge-pv\` | Montre les points de vie par une forme et un chiffre, jamais par la couleur seule (cadrage § 8.5) : cinq \`coeur\`, un par point, le cœur perdu reste dessiné en creux (\`--perdu\`), puis le \`chiffre\` (« 4 PV ») | colonne du socle, événement (perte en D1, remise à 5 en D5) | 5 à 1 PV, perte en cours | absente des vues |
 | \`initiales\` | Représente un joueur par l'initiale de son pseudo (avatars graphiques : lot 3) | joueur, partenaire | aucun | absente des vues |
 | \`progression\` | Situe l'écran dans une suite : « 1 / n » | onboarding, événements enchaînés | étape courante | élément \`onboarding__progression\` |
 | \`illustration\` | Porte la chaleur ponctuelle aux quatre moments du cadrage § 8.5 ; décorative, texte de remplacement vide | ambiance (A1), attente (B1, C1 état 2), règle, révélation, défi, journée blanche, événement, erreur | aucun | absente des vues (\`TODO(simplif)\` de G1) |
