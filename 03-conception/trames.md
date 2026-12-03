@@ -44,7 +44,7 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : barre basse qui mène aux onglets principaux (cadrage § 8.5).
 - **Écrans** : C1 (tous états), F1 avec duo. Jamais sur B2, les écrans d'événement ni les sous-écrans focalisés.
 - **États et variantes** : onglet \`--actif\` (\`aria-current="page"\`) : fond plein et \`repere\` (un point) ; onglet \`--indisponible\` (Gages, Historique avant le lot 2), grisé (\`couleur/indisponible\`) et tracé en pointillés, pour ne pas reposer sur la couleur seule (cadrage § 9) ; pas un lien tant que l'onglet n'existe pas.
-- **Code actuel** : bloc \`navigation\` (\`gabarits/navigation.php\`).
+- **Code actuel** : bloc \`navigation\` (\`gabarits/navigation.php\`) ; picto \`navigation__picto\`, libellé en \`texte-masque\`, onglet indisponible en \`span\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -57,12 +57,12 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : présente le jeu au visiteur et l'envoie vers l'inscription ou la connexion.
 - **Écrans** : A1.
 - **États et variantes** : par défaut ; \`--invitation\` (visiteur arrivé par un lien d'invitation : étiquette, accroche adaptée, code transmis aux deux actions).
-- **Code actuel** : bloc d'écran \`bienvenue\`.
+- **Code actuel** : bloc d'écran \`bienvenue\`, en mélange avec \`presentation\` (\`presentation--invitation\`).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
-| \`etiquette\` | « invitation reçue », variante \`--invitation\` seulement | F | 20 | zoné, absent des vues |
-| \`illustration\` | Brique \`illustration\` (« Illustration d'ambiance ») | F | — | zoné, absent des vues |
+| \`etiquette\` | « invitation reçue », variante \`--invitation\` seulement | F | 20 | invitation reçue |
+| \`illustration\` | Brique \`illustration\` (« Illustration d'ambiance ») | F | — | \`medias/illustration-ambiance.svg\` |
 | \`accroche\` | Titre de l'écran (« Accroche : ton drôle, sans jargon ») ; code : \`bienvenue__titre\` | O | 30 | Quest & Love · Quelqu'un t'invite à jouer |
 | \`promesse\` | Le jeu en une phrase (« Promesse en une phrase ») ; code : \`bienvenue__accroche\` | O | 200 | Chaque jour, tu choisis un défi pour ton partenaire, et lui un pour toi. Relève le tien avant minuit, sinon tu perds un point de vie. |
 | \`actions\` | Bouton principal et bouton secondaire ; code : \`bienvenue__actions\` | O | 25 | Créer un compte · J'ai déjà un compte |
@@ -93,7 +93,7 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : montre au joueur sans duo le code qu'il donne à son partenaire.
 - **Écrans** : B1.
 - **États et variantes** : valable ; régénéré (même zonage, nouveau code et nouvelle échéance).
-- **Code actuel** : \`section\` sans classe dans le bloc d'écran \`salle-attente\` ; code dans \`salle-attente__code\`.
+- **Code actuel** : \`section\` \`code-invitation\` dans le bloc d'écran \`salle-attente\` ; code dans \`salle-attente__code code-invitation__code\` : une tuile par caractère (\`code-invitation__tuiles\`, \`__tuile\`, \`__separateur\` pour le tiret), \`aria-hidden\`, et le code entier en \`texte-masque\`, lu une seule fois.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -109,12 +109,12 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : fait parcourir les règles au duo qui vient de se former, une règle par écran.
 - **Écrans** : B2 ; variante d'attente (B2 · en attente de {pseudo}).
 - **États et variantes** : étape 1 à n ; \`--derniere\` (le bouton principal termine l'onboarding) ; \`--attente\` (titre « En attente de {pseudo} », \`carte-duo\`, règles complètes et « Quitter mon duo », sans « Passer »).
-- **Code actuel** : bloc d'écran \`onboarding\`.
+- **Code actuel** : bloc d'écran \`onboarding\`, en mélange avec \`etape-onboarding\` ; fil en \`ol\` \`etape-onboarding__fil\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
 | \`progression\` | Brique \`progression\` (« Progression de l'onboarding (1 / n) ») ; code : \`onboarding__progression\` | O | 5 | 1 / 3 |
-| \`annonce-duo\` | « Annonce du duo · initiales face à face, duo formé, message du maître du jeu » : deux briques \`initiales\` et une phrase ; la combinaison validée la dessine en titre seul (B2, étape 2 : « Votre journée à deux. », à reprendre en S6) | F | 80 | zoné, absent des vues |
+| \`annonce-duo\` | « Annonce du duo · initiales face à face, duo formé, message du maître du jeu » : deux briques \`initiales\` et une phrase ; la combinaison validée la dessine en titre seul (B2, étape 2 : « Votre journée à deux. », à reprendre en S6), seul \`h1\` de chaque étape | F | 80 | Votre journée à deux. |
 | \`regle\` | Section \`regle\`, variante \`--fil\` ; code : \`onboarding__titre\`, \`onboarding__texte\` | O | — | voir \`regle\` |
 | \`regle-passee\`, \`regle-a-venir\` | Titres des autres règles, en retrait, sur le fil avant et après la règle courante | F | 30 | Un défi pour ton partenaire · Le cœur et minuit |
 | \`action\` | Brique \`bouton\` principal (« Suivant, puis Commencer → C1 ») | O | 20 | Suivant · C'est parti |
@@ -127,7 +127,7 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 - **Rôle** : expose une règle du jeu en deux ou trois phrases.
 - **Écrans** : B2 (une par écran), B3 (toutes, en liste).
 - **États et variantes** : \`--fil\` (B2 : la règle courante en grand sur un fil qui relie les trois règles, pictogramme en \`illustration\`, texte en encadré ; remplace la carte « Carte : règle présentée · illustration, titre, explication courte » du zonage) ; défaut en liste (B3 : « Section de règle · pictogramme, intertitre, règle en deux ou trois phrases »).
-- **Code actuel** : \`section\` sans classe dans le bloc d'écran \`regles\` (B3) ; éléments du bloc d'écran \`onboarding\` (B2). Une seule source des textes : \`Regles.php\`.
+- **Code actuel** : \`section\` \`regle\` dans le bloc d'écran \`regles\` (B3) ; \`li\` \`regle regle--fil\` du fil de B2. Une seule source des textes : \`Regles.php\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -143,7 +143,7 @@ Hors section, en tête de B3 : l'introduction en une phrase (« Introduction en 
 - **Rôle** : affiche une page légale (mentions, confidentialité, conditions) dans un gabarit unique.
 - **Écrans** : A4.
 - **États et variantes** : une page par paramètre \`page\` (mentions, confidentialité, conditions), même zonage. Tournures impersonnelles : cadrage § 8.1.
-- **Code actuel** : bloc d'écran \`legal\`, sélecteur \`legal__pages\`.
+- **Code actuel** : bloc d'écran \`legal\` en mélange avec \`texte-legal\`, sélecteur \`legal__pages texte-legal__pages\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -165,9 +165,9 @@ Le titre de la page est le \`titre\` de \`entete-ecran\`.
 |---|---|---|---|---|
 | \`centre\` | Élément commun au duo (« Jour de jeu · élément commun au duo, centré ») | O | 30 | À toi de piocher |
 | \`colonne\` | Une par joueur, symétriques (« Colonne joueur »), joueur à gauche | O | — | — |
-| \`colonne\` › \`initiales\` | Brique \`initiales\` (« initiale et pseudo ») ; tranché le 02/12 (#137) : l'initiale dans une bulle ronde colorée ; les avatars dessinés de la combinaison validée restent au lot 3 (cadrage § 8.5) | O | 1 | zoné, absent des vues |
+| \`colonne\` › \`initiales\` | Brique \`initiales\` (« initiale et pseudo ») ; tranché le 02/12 (#137) : l'initiale dans une bulle ronde colorée ; les avatars dessinés de la combinaison validée restent au lot 3 (cadrage § 8.5) | O | 1 | composant \`initiales.php\`, élément \`socle-c1__initiales\` |
 | \`pseudo\` | Pseudo, coupé par « … » s'il déborde | O | 30 (base) | Jade |
-| \`colonne\` › \`pv\` | Brique \`jauge-pv\` (« points de vie : forme + chiffre ») ; calque Figma \`pv\` | O | — | zoné, absent des vues |
+| \`colonne\` › \`pv\` | Brique \`jauge-pv\` (« points de vie : forme + chiffre ») ; calque Figma \`pv\` | O | — | composant \`jauge-pv.php\`, élément \`socle-c1__pv\` |
 | \`statut\` | État du jour du joueur (« état du jour ») | F | 20 | Défi envoyé |
 | \`colonne\` › \`gages\` | Gages en attente (« gages en attente (lot 2) ») | F | 15 | lot 2, pas encore implémenté |
 | \`action\` | Section \`zone-action\`, pleine largeur | O | — | voir \`zone-action\` |
@@ -179,7 +179,7 @@ Le socle Figma porte aussi l'en-tête et la navigation : ce sont les sections \`
 - **Rôle** : dit au joueur où en est sa journée et lui donne la seule action utile.
 - **Écrans** : C1, colonne B de la bande 02 : états 1 à 6 et cas « aucun jeu ».
 - **États et variantes** : mêmes états que \`socle-c1\`. Variantes de \`--journee-blanche\` sur le seul message (ton refus, celui du partenaire, absence de réponse) ; \`--premier-jour-demain\` ajoute illustration et lien vers B3.
-- **Code actuel** : élément \`socle-c1__action\`.
+- **Code actuel** : élément \`socle-c1__action\`, mélangé \`zone-action zone-action--<état>\` (C1 ; carte du jour en \`carte-defi--resume zone-action__carte\`, messages en \`zone-action__message\`).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -206,7 +206,7 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 | \`categorie\` | Étiquette de catégorie | O | 40 (base) | Complicité |
 | \`titre\` | Titre du défi | O | 120 (base), 40 visé | Trois compliments |
 | \`description\` | Ce que le destinataire doit faire, de son point de vue (cadrage § 8.4) | O | 140 | Fais trois compliments sincères à ton partenaire avant ce soir, sur trois sujets différents. |
-| \`illustration\` | Brique \`illustration\` (C2 carte piochée, C3 : « Illustration du défi ») | F | — | zoné, absent des vues |
+| \`illustration\` | Brique \`illustration\` (C2 carte piochée, C3 : « Illustration du défi ») | F | — | \`medias/illustration-defi.svg\`, \`alt=""\` |
 | \`statut\` | « Statut du défi » (C3, défi envoyé en C1) | F | 15 | Défi réalisé |
 | \`echeance\` | Brique \`echeance\`, variante minuit (« Échéance : minuit ») | F | 50 | À relever avant 00 h 00. |
 | \`origine\` | « Origine : choisi / hasard » : retiré avec le défi aléatoire (cadrage V2.18), à ne pas dessiner | — | — | — |
@@ -216,16 +216,16 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : fait piocher au joueur, parmi trois cartes face cachée, le défi de son partenaire.
 - **Écrans** : C2.
 - **États et variantes** : trois cartes cachées ; \`--pioche\` (une carte sortie et révélée, les deux autres restent à toucher). Sans JavaScript : trois liens empilés (doc technique § 4.3).
-- **Code actuel** : bloc \`eventail\` dans le bloc d'écran \`tirage\`.
+- **Code actuel** : bloc \`eventail\` dans le bloc d'écran \`tirage\` ; \`eventail--pioche\`, \`eventail__emplacement\`, \`eventail__action\`, \`eventail__rappel\`, \`eventail__places\`, \`eventail__place\` (\`--vide\` : place laissée par la carte piochée).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
 | \`consigne\` | « Consigne du tirage » | O | 80 | zoné, absent des vues |
-| \`echeance\` | Brique \`echeance\`, variante 12 h (« Échéance du choix, 12 h ») | O | 50 | zoné, absent des vues |
+| \`echeance\` | Brique \`echeance\`, variante 12 h (« Échéance du choix, 12 h ») en \`--cadran\` | O | 50 | Choix avant 12 h 00, encore 2 h 40. |
 | \`emplacement\` | « Emplacement de la carte piochée (vide) », puis la carte piochée (\`carte-defi\`) | O | — | — |
-| \`geste\` | « Indication du geste : toucher une carte » | F | 40 | zoné, absent des vues |
+| \`geste\` | « Indication du geste : toucher une carte » | F | 40 | flèche manuscrite en \`::after\` de \`eventail__places\` (décor sans contenu, éventail seulement) |
 | \`place\` | Une place par carte, cible d'au moins 44 px (cadrage § 9) | O | — | Carte 1 |
-| \`rappel\` | Carte piochée : « Rappel : choix définitif, sans confirmation » | F | 80 | zoné, absent des vues |
+| \`rappel\` | Carte piochée : « Rappel : choix définitif, sans confirmation » | F | 80 | Choix définitif, sans confirmation. |
 | \`restantes\` | Carte piochée : « Cartes restantes : toucher pour changer » | F | 40 | zoné, absent des vues |
 | \`action\` | Brique \`bouton\` principal, carte piochée seulement | O | 15 | Attribuer |
 
@@ -250,11 +250,11 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : fait patienter le joueur sans duo, ou lui dit qu'il en a déjà un.
 - **Écrans** : B1 (« Attente · illustration et message ») ; B1 · cas déjà en duo.
 - **États et variantes** : défaut (en attente du partenaire) ; \`--deja-en-duo\` (message, \`carte-duo\`, retour à l'accueil, « Quitter mon duo »).
-- **Code actuel** : paragraphes sans classe dans le bloc d'écran \`salle-attente\`.
+- **Code actuel** : bloc \`message-attente\` dans le bloc d'écran \`salle-attente\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
-| \`illustration\` | Brique \`illustration\` | F | — | zoné, absent des vues |
+| \`illustration\` | Brique \`illustration\` | F | — | \`medias/illustration-attente.svg\` |
 | \`message\` | « Message · tu es déjà en duo ; pour en rejoindre un autre, il faut d'abord quitter celui-ci » | O | 120 | Tu joues déjà avec Owen. Pour rejoindre un autre duo, quitte d'abord ton duo actuel. |
 | \`actions\` | \`--deja-en-duo\` : bouton principal et lien vers F2 | F | 25 | Retour à l'accueil · Quitter mon duo |
 
@@ -263,11 +263,11 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : rappelle avec qui le joueur forme son duo.
 - **Écrans** : B1 · cas déjà en duo, B2 · attente, F1 (avec duo, duo sans accès au jeu).
 - **États et variantes** : défaut avec initiales (B1, B2, F1 : « Carte : duo actuel · initiales du duo et pseudo du partenaire »). F1 passe aux avatars (initiales) sur décision du binôme du 02/12 ; la variante \`--texte\` est retirée.
-- **Code actuel** : paragraphe \`texte-coupe\` (F1).
+- **Code actuel** : composant \`carte-duo.php\` (B1, B2, F1).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
-| \`initiales\` | Deux briques \`initiales\` face à face | F | 1 | zoné, absent des vues |
+| \`initiales\` | Deux briques \`initiales\` face à face | F | 1 | J · O |
 | \`texte\` | Phrase qui porte le pseudo du partenaire, coupé par « … » s'il déborde | O | 30 (base) + 20 | Tu es en duo avec Owen |
 
 ### \`identite\`
@@ -275,7 +275,7 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : montre au joueur son pseudo et son identifiant, lus par lui seul.
 - **Écrans** : F1 (tous cas).
 - **États et variantes** : aucun.
-- **Code actuel** : éléments du bloc d'écran \`profil\` (\`profil__libelle\`, \`texte-coupe\`).
+- **Code actuel** : bloc \`identite\` dans le bloc d'écran \`profil\` (\`identite__libelle profil__libelle\`).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -313,7 +313,7 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 - **Rôle** : annonce un événement ou une conséquence, avec une seule issue principale.
 - **Écrans** : D1, D3, D5 (gabarit « écran d'événement ») ; F2, F3 (avertissement et confirmation) ; G1 (erreur).
 - **États et variantes** : \`--expire\` (D1, variante « jamais découvert » sur le seul texte) ; \`--zero\` (D5) ; \`--dissous\` (D3) ; \`--irreversible\` (F2, F3 : avertissement, action principale et annulation) ; \`--erreur\` (G1 ; variante « action impossible » avec « Réessayer »).
-- **Code actuel** : bloc \`bloc-evenement\` (D1, D3, D5) ; blocs d'écran \`quitter-duo\`, \`supprimer-compte\`, \`erreur\` (F2, F3, G1).
+- **Code actuel** : bloc \`bloc-evenement\` (D1, D3, D5, composant \`bloc-evenement.php\`) ; en mélange BEM sur les blocs d'écran \`quitter-duo\`, \`supprimer-compte\`, \`erreur\` (F2, F3, G1).
 
 | Emplacement | Rôle | O/F | Max | Exemple |
 |---|---|---|---|---|
@@ -321,7 +321,7 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 | \`illustration\` | Brique \`illustration\` | F | — | zoné, absent des vues |
 | \`titre\` | « Titre de l'événement » | O | 30 | Défi expiré · Duo dissous · Plus de points de vie |
 | \`texte\` | Message du maître du jeu, sans jugement (« Message ») | O | 160 | [TEXTE À RÉDIGER : ton défi n'a pas été réalisé avant minuit ; tu perds 1 PV] |
-| \`rappel\` | « Encart de rappel · ce qui s'est passé et son effet » : étiquette, ligne, brique \`jauge-pv\` en D1 et D5 | F | 80 | zoné, absent des vues (D1 : rappel du défi, −1 PV) |
+| \`rappel\` | « Encart de rappel · ce qui s'est passé et son effet » : étiquette, ligne, brique \`jauge-pv\` en D1 et D5 | F | 80 | jauge seule, \`jauge-pv--evenement bloc-evenement__rappel\` (rappel du défi : pas encore lu par le contrôleur) |
 | \`avertissement\` | F2, F3 : « Avertissement · action irréversible, conséquence annoncée en une phrase » ; code : \`quitter-duo__avertissement\`, \`supprimer-compte__avertissement\` | F | 160 | Cette action est irréversible. Ton compte et tout ce qui te concerne seront supprimés. |
 | \`action\` | Brique \`bouton\` principal (« Continuer → événement suivant, puis C1 ») | O | 30 | [TEXTE À RÉDIGER : revenir à l'accueil] · Quitter mon duo |
 | \`action-secondaire\` | F2, F3 : « Annuler → écran d'origine » ; G1 · action impossible : « Réessayer » | F | 15 | Annuler |
@@ -334,11 +334,11 @@ Hors section, sous le socle : le lien « Quitter mon duo » (\`accueil__quitter\
 | \`bouton\` | Déclenche une action ou mène à un écran ; une action principale par écran | principal (défaut), \`--secondaire\`, \`--discret\` | repos, survol, focus visible, appuyé ; cible d'au moins 44 px (cadrage § 9) | \`bouton\`, \`bouton--secondaire\` ; le discret est aujourd'hui le bloc \`lien\` (« Nouveau code », « Passer »), qui garde son nom |
 | \`champ\` | Recueille une donnée : libellé, règle, saisie, erreur | texte, mot de passe, code | vide, rempli, focus, en erreur (\`aria-invalid\`, \`aria-describedby\`) | élément \`formulaire__champ\` |
 | \`zone-erreur\` | Dit en texte ce qui a échoué, à côté de ce qui l'a causé | sous un champ, générale (en tête d'écran ou de panneau) | absente, présente | \`formulaire__erreur\`, \`connexion__erreur\`, \`inscription__erreur\`, \`salle-attente__erreur\`, \`accueil__message\`, \`tirage__message\` |
-| \`echeance\` | Donne l'heure limite en texte statique et, pour le défi, le temps restant (doc technique § 3.8, § 4.3) | 12 h (participation, choix), minuit (défi), code d'invitation (60 min) ; \`--cadran\` (C2 : part de la matinée écoulée en cadran circulaire, \`cadran\`, \`reste\`, \`legende\` ; dessin statique calculé par le serveur à l'affichage, sans décompte, à côté du texte statique : \`echeance.js\` reste réservé à C3, doc technique § 4.3) | en cours, passée | bloc \`echeance\`, \`echeance__reste\` (C3) |
-| \`jauge-pv\` | Montre les points de vie par une forme et un chiffre, jamais par la couleur seule (cadrage § 8.5) : cinq \`coeur\`, un par point, le cœur perdu reste dessiné en creux (\`--perdu\`), puis le \`chiffre\` (« 4 PV ») | colonne du socle, événement (perte en D1, remise à 5 en D5) | 5 à 1 PV, perte en cours | absente des vues |
-| \`initiales\` | Représente un joueur par l'initiale de son pseudo (avatars graphiques : lot 3) | joueur, partenaire | aucun | absente des vues |
+| \`echeance\` | Donne l'heure limite en texte statique et, pour le défi, le temps restant (doc technique § 3.8, § 4.3) | 12 h (participation, choix), minuit (défi), code d'invitation (60 min) ; \`--cadran\` (C2 : part de la matinée écoulée en cadran circulaire, \`cadran\`, \`reste\`, \`legende\` ; dessin statique calculé par le serveur à l'affichage, sans décompte, à côté du texte statique : \`echeance.js\` reste réservé à C3, doc technique § 4.3) | en cours, passée | bloc \`echeance\`, \`echeance__reste\` (C3) ; \`echeance--cadran eventail__echeance\` (C2 : \`echeance__cadran\`, \`echeance__disque\`, \`echeance__reste\`, \`echeance__legende\`) |
+| \`jauge-pv\` | Montre les points de vie par une forme et un chiffre, jamais par la couleur seule (cadrage § 8.5) : cinq \`coeur\`, un par point, le cœur perdu reste dessiné en creux (\`--perdu\`), puis le \`chiffre\` (« 4 PV ») | colonne du socle, événement (perte en D1, remise à 5 en D5) | 5 à 1 PV, perte en cours | composant \`jauge-pv.php\` (\`--colonne\` en C1) |
+| \`initiales\` | Représente un joueur par l'initiale de son pseudo (avatars graphiques : lot 3) | joueur, partenaire | aucun | composant \`initiales.php\` (\`--joueur\`, \`--partenaire\`) |
 | \`progression\` | Situe l'écran dans une suite : « 1 / n » | onboarding, événements enchaînés | étape courante | élément \`onboarding__progression\` |
-| \`illustration\` | Porte la chaleur ponctuelle aux quatre moments du cadrage § 8.5 ; décorative, texte de remplacement vide | ambiance (A1), attente (B1, C1 état 2), règle, révélation, défi, journée blanche, événement, erreur | aucun | absente des vues (\`TODO(simplif)\` de G1) |
+| \`illustration\` | Porte la chaleur ponctuelle aux quatre moments du cadrage § 8.5 ; décorative, texte de remplacement vide | ambiance (A1), attente (B1, C1 état 2), règle, révélation, défi, journée blanche, événement, erreur | aucun | \`img.illustration\` servie par \`medias/illustration-<variante>.svg\` ; seule \`defi\` exportée (C2, C3), les autres absentes des vues (\`TODO(simplif)\` de G1) |
 
 ## Couverture du zonage
 

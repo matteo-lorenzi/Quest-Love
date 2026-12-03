@@ -27,11 +27,11 @@ $decrit = fn (string $champ) => isset($erreurs[$champ]) ? "erreur-$champ" : ($me
 <main class="connexion">
     <?php if ($codeRecu !== null): ?>
         <!-- Le code d'un lien d'invitation : affiché tel que reçu, il n'est validé que si tu le valides en salle d'attente. -->
-        <p class="invitation">Tu as reçu un code d'invitation : <strong><?= e($codeRecu) ?></strong>. Il sera prérempli dans la salle d'attente dès que tu seras connecté.</p>
+        <p class="invitation formulaire__invitation">Tu as reçu un code d'invitation : <strong><?= e($codeRecu) ?></strong>. Il sera prérempli dans la salle d'attente dès que tu seras connecté.</p>
     <?php endif ?>
     <?php if ($messageGeneral !== null): ?>
         <!-- En tête du formulaire, pour être lue en premier après l'annonce du titre « Erreur : ». -->
-        <p class="connexion__erreur" id="erreur-general"><?= e($messageGeneral) ?></p>
+        <p class="connexion__erreur formulaire__erreur-generale zone-erreur zone-erreur--generale" id="erreur-general"><?= e($messageGeneral) ?></p>
     <?php endif ?>
 
     <?php // Étape 6.5 — le POST revient sur ce même écran, avec le jeton CSRF que le routeur vérifiera à son étape 6. ?>
@@ -40,7 +40,7 @@ $decrit = fn (string $champ) => isset($erreurs[$champ]) ? "erreur-$champ" : ($me
         <input type="hidden" name="jeton" value="<?= e($jeton) ?>">
 
         <?php foreach (['identifiant' => 'Identifiant', 'mdp' => 'Mot de passe'] as $champ => $libelle): ?>
-            <div class="formulaire__champ">
+            <div class="formulaire__champ champ">
                 <label for="<?= $champ ?>"><?= $libelle ?></label>
                 <!-- autocomplete : les gestionnaires de mots de passe remplissent les deux champs (WCAG 1.3.5 et 3.3.8). -->
                 <input
@@ -55,13 +55,13 @@ $decrit = fn (string $champ) => isset($erreurs[$champ]) ? "erreur-$champ" : ($me
                     <?php endif ?>
                 >
                 <?php if (isset($erreurs[$champ])): ?>
-                    <p class="formulaire__erreur" id="erreur-<?= $champ ?>"><?= e($messages[$champ]) ?></p>
+                    <p class="formulaire__erreur zone-erreur" id="erreur-<?= $champ ?>"><?= e($messages[$champ]) ?></p>
                 <?php endif ?>
             </div>
         <?php endforeach ?>
 
-        <button class="bouton" type="submit">Se connecter</button>
+        <button class="bouton formulaire__action" type="submit">Se connecter</button>
     </form>
 
-    <p class="connexion__inscription"><a href="index.php?ecran=inscription">Pas encore de compte ? Créer un compte</a></p>
+    <p class="connexion__inscription formulaire__lien-alternatif"><a href="index.php?ecran=inscription">Pas encore de compte ? Créer un compte</a></p>
 </main>

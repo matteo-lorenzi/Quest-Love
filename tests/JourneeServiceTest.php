@@ -92,6 +92,18 @@ class JourneeServiceTest extends TestCase
         $this->assertSame($heures * 3600, $this->service->minuitSuivant($maintenant)->getTimestamp() - (new DateTimeImmutable("$journee 00:00:00"))->getTimestamp());
     }
 
+    // C2, cadran de l'échéance : 4 h avant midi valent un tiers d'une matinée de 12 h, mais plus d'une matinée de 11 h (heure d'été) et moins d'une de 13 h (heure d'hiver) ; rien passé midi.
+    public function testLaPartRestanteDeLaMatineeSuitLaDureeDuJour(): void
+    {
+        $this->assertSame(4 * 3600, $this->service->secondesAvantBascule(new DateTimeImmutable('2026-10-15T08:00:00+02:00')));
+        $this->assertSame(33, $this->service->partRestanteMatinee(new DateTimeImmutable('2026-10-15T08:00:00+02:00')));
+        $this->assertSame(36, $this->service->partRestanteMatinee(new DateTimeImmutable('2027-03-28T08:00:00+02:00')));
+        $this->assertSame(31, $this->service->partRestanteMatinee(new DateTimeImmutable('2026-10-25T08:00:00+01:00')));
+        $this->assertSame(100, $this->service->partRestanteMatinee(new DateTimeImmutable('2026-10-15T00:00:00+02:00')));
+        $this->assertSame(0, $this->service->secondesAvantBascule(new DateTimeImmutable('2026-10-15T12:30:00+02:00')));
+        $this->assertSame(0, $this->service->partRestanteMatinee(new DateTimeImmutable('2026-10-15T12:30:00+02:00')));
+    }
+
     // C1 états 1 et 2 : sans réponse, la question ; après son oui, l'attente du partenaire, qui voit toujours la question.
     public function testUnOuiAvantMidiFaitPasserDeLaQuestionALAttenteDuPartenaire(): void
     {

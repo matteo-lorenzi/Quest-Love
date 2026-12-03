@@ -67,6 +67,14 @@ class MissionService
         return $evenements;
     }
 
+    // D1 — échéance (minuit) du dernier défi reçu expiré, ou null : l'étiquette datée de D1. Lecture seule.
+    // Le rattrapage expire au plus un défi reçu par visite (sans revenir dire oui, pas de nouveau défi), donc le dernier expiré est celui de l'événement affiché.
+    public function derniereEcheanceExpiree(Joueur $destinataire): ?DateTimeImmutable
+    {
+        $expirees = $this->missions->trouverParDestinataireEtStatut($destinataire->id, StatutMission::Expire);
+        return $expirees === [] ? null : end($expirees)->dateLimite;
+    }
+
     // Le duo du joueur borne la lecture : seules les missions du jour de son duo, dont il est le destinataire.
     private function recue(Joueur $destinataire, DateTimeImmutable $maintenant): ?Mission
     {

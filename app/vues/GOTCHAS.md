@@ -7,7 +7,7 @@ Rappels courts. La règle fait foi dans `04-technique/doc-technique.md` (§ 2.4,
 - `Vue::rendre($vue, $titre, $donnees)` enchaîne `gabarits/entete.php`, l'écran, `gabarits/pied.php`. Une vue d'écran ne rouvre ni ne ferme le document.
 - Les données arrivent en variables (`extract`, sans écraser `$vue`, `$titre`, `$jeton`). Le haut de chaque vue liste ce qu'elle reçoit de son contrôleur ; le tenir à jour.
 - `$jeton` est déjà là pour les formulaires : une vue n'appelle pas `Securite`.
-- Un composant (`carte-defi`, `socle-c1`, `panneau-confirmation`, `bloc-evenement`) se modifie à sa source, jamais en copie dans un écran (§ 4.2).
+- Un composant (`carte-defi`, `socle-c1`, `panneau-confirmation`, `bloc-evenement`, `jauge-pv`, `initiales`, `carte-duo`) se modifie à sa source, jamais en copie dans un écran (§ 4.2).
 - `navigation.php` : seulement les écrans qui la portent, jamais un sous-écran focalisé ni un événement.
 
 ## Sortie

@@ -16,7 +16,7 @@ class SupprimerCompteControleur
         $refus = isset($_SESSION[self::REFUS]);
         unset($_SESSION[self::REFUS]);
         Vue::rendre('f3-supprimer-compte', 'Supprimer mon compte', [
-            'partenaire' => AppairageService::construire($this->pdo)->pseudoPartenaire($joueur),
+            'partenaire' => AppairageService::construire($this->pdo)->partenaire($joueur)?->pseudo,
             'refus' => $refus,
         ]);
     }

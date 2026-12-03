@@ -692,13 +692,13 @@ class AppairageServiceTest extends TestCase
         $this->assertSame(EtapeAcces::AccesAuJeu, $this->service->pageOnboarding($this->relire($lou), null)->redirection);
     }
 
-    // F2 : le pseudo du partenaire, nul sans duo.
-    public function testLePseudoDuPartenaire(): void
+    // F2 : le partenaire et son pseudo, nul sans duo.
+    public function testLePartenaire(): void
     {
         [$lou] = $this->formerDuo();
 
-        $this->assertSame('Mia', $this->service->pseudoPartenaire($lou));
-        $this->assertNull($this->service->pseudoPartenaire($this->creerJoueur('Zoe')));
+        $this->assertSame('Mia', $this->service->partenaire($lou)?->pseudo);
+        $this->assertNull($this->service->partenaire($this->creerJoueur('Zoe')));
     }
 
     // F3 : joueur en duo. Son compte, les données de jeu du duo et ses tentatives disparaissent ; le partenaire est remis à zéro et prévenu (D3) ;

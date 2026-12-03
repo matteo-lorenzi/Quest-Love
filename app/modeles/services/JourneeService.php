@@ -29,6 +29,21 @@ class JourneeService
         return $maintenant < $this->bascule($maintenant);
     }
 
+    // C2 — temps restant pour choisir, nul passé 12 h. Depuis $maintenant, donc décalage de démonstration compris (doc technique § 3.8).
+    public function secondesAvantBascule(DateTimeImmutable $maintenant): int
+    {
+        return max(0, $this->bascule($maintenant)->getTimestamp() - $maintenant->getTimestamp());
+    }
+
+    // C2 — part restante de la matinée (minuit → 12 h), en pourcentage entier : la valeur que le cadran dessine sans JavaScript.
+    // La matinée dure 11 h ou 13 h un jour de changement d'heure : sa durée est lue au calendrier, jamais écrite.
+    public function partRestanteMatinee(DateTimeImmutable $maintenant): int
+    {
+        $bascule = $this->bascule($maintenant);
+        $matinee = $bascule->getTimestamp() - $bascule->modify('today')->getTimestamp();
+        return min(100, (int) round(100 * $this->secondesAvantBascule($maintenant) / $matinee));
+    }
+
     // Réponse à « On joue aujourd'hui ? », écrite seulement quand la question se pose encore (état 1) : ni après le non du partenaire (spec #57, récit 4), ni sans duo.
     // Une seconde réponse (double clic, second appareil) est ignorée sans erreur ; la clé unique tranche une course entre deux envois, la première reste définitive.
     // Faux seulement quand une réponse jamais donnée arrive à 12 h ou après (horodatage serveur) : rien n'est écrit et le contrôleur l'explique.
@@ -107,6 +122,22 @@ class JourneeService
         }
         [, $envoyee] = $this->missions->trouverParJoueurEtJour($joueur->duoId, $joueur->id, $this->enHeureDeParis($maintenant));
         return $envoyee?->dateRevelation !== null ? $envoyee->statut : null;
+    }
+
+    // Mission de la carte du jour de C1 : celle que le joueur a envoyée à l'état 4, celle qu'il a reçue une fois découverte sur C3 (état 6 et sa variante réalisé).
+    // Null aux autres états : l'état 5 annonce le défi sans le dévoiler (doc technique § 3.4). Lecture seule, la découverte n'est pas posée.
+    public function missionDuJour(Joueur $joueur, EtatAccueil $etat, DateTimeImmutable $maintenant): ?Mission
+    {
+        $role = match ($etat) {
+            EtatAccueil::DefiEnCours, EtatAccueil::DefiRealise => 0,
+            EtatAccueil::DefiEnvoye => 1,
+            default => null,
+        };
+        // Ces trois états supposent un duo ; le test du duo garde la lecture sûre si l'état reçu ne vient pas d'etatAccueil.
+        if ($role === null || $joueur->duoId === null) {
+            return null;
+        }
+        return $this->missions->trouverParJoueurEtJour($joueur->duoId, $joueur->id, $this->enHeureDeParis($maintenant))[$role];
     }
 
     // La journée se lit à Paris quel que soit le fuseau de l'instant reçu : le service ne dépend pas du fuseau par défaut posé par l'amorce.

@@ -15,8 +15,8 @@ class EvenementControleur
         $valeur = array_shift($file);
         $_SESSION['evenements'] = $file;
         $evenement = is_string($valeur) ? Evenement::tryFrom($valeur) : null;
+        $joueur = Routeur::joueurConnecte($this->pdo);
         if ($evenement === null) {
-            $joueur = Routeur::joueurConnecte($this->pdo);
             Routeur::rediriger(Routeur::ecranDeLEtape(AppairageService::construire($this->pdo)->etapeAcces($joueur)));
         }
         // Titre, texte, écran de l'action et son libellé. D3 : le joueur est sans duo, l'action mène à la salle d'attente.
@@ -48,7 +48,20 @@ class EvenementControleur
                 '[TEXTE À RÉDIGER : revenir à l\'accueil]',
             ],
         };
+        $expire = in_array($evenement, [Evenement::DefiExpire, Evenement::DefiExpireJamaisDecouvert], true);
+        // Jauge de D1 et D5 : les PV actuels du joueur. Choix d'affichage, pas une règle du jeu : un D1 suivi de son D5 montre la chute à zéro, le capital étant déjà remonté (D5).
+        $pv = null;
+        if ($evenement !== Evenement::DuoDissous) {
+            $pv = $expire && ($file[0] ?? null) === Evenement::PassageAZero->value ? 0 : $joueur->pv;
+        }
+        // Étiquette datée de D1 : l'échéance du défi expiré, lue sur sa mission (la file de session ne garde que le type d'événement).
+        $echeance = $expire ? MissionService::construire($this->pdo)->derniereEcheanceExpiree($joueur) : null;
         Vue::rendre('d-evenement', $titre, [
+            'variante' => $evenement->modificateur(),
+            // Le « −1 » géant de D1 : la pénalité de sa seule définition, jamais écrite dans la feuille de style.
+            'penalite' => $expire ? PointsDeVieService::PENALITE : null,
+            'pv' => $pv,
+            'etiquette' => $echeance === null ? null : JourneeService::enHeureDeParis($echeance)->format('d/m — H \h i'),
             'texte' => $texte,
             'ecranAction' => $ecranAction,
             'libelleAction' => $libelleAction,

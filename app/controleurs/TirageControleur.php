@@ -7,14 +7,15 @@ class TirageControleur
     private const MIDI_PASSE = 'Il est midi passé : le défi de ton partenaire se choisit avant 12 h, ce n\'est plus possible aujourd\'hui.';
 
     private DefiDepot $defis;
+    private JourneeService $journee;
     private TirageService $tirage;
 
     // Le routeur passe la connexion et l'heure ; le contrôleur construit lui-même ses dépôts et services (ADR-0001).
     public function __construct(private PDO $pdo, private DateTimeImmutable $maintenant)
     {
         $this->defis = new DefiDepot($pdo);
-        $journee = new JourneeService(new ParticipationDepot($pdo), new DuoDepot($pdo), new MissionDepot($pdo));
-        $this->tirage = new TirageService($pdo, $journee, new TirageDepot($pdo), $this->defis, new JoueurDepot($pdo), new MissionDepot($pdo));
+        $this->journee = new JourneeService(new ParticipationDepot($pdo), new DuoDepot($pdo), new MissionDepot($pdo));
+        $this->tirage = new TirageService($pdo, $this->journee, new TirageDepot($pdo), $this->defis, new JoueurDepot($pdo), new MissionDepot($pdo));
     }
 
     // GET : le tirage du jour, créé à la première visite puis relu. Hors état 3 (pas encore les deux oui, choix déjà fait), retour à l'accueil, qui dit où en est la journée.
@@ -67,6 +68,8 @@ class TirageControleur
             'defis' => $tirage === null ? [] : array_map(fn (int $id) => $this->defis->trouverParId($id), $tirage->defiIds),
             'retournee' => $retournee,
             'message' => $message,
+            'secondesAvantMidi' => $this->journee->secondesAvantBascule($this->maintenant),
+            'resteMatinee' => $this->journee->partRestanteMatinee($this->maintenant),
         ]);
     }
 }

@@ -1,0 +1,19 @@
+/* Styles propres à un seul écran — tous écrans — refonte graphique (lot 1) — commun. Doit rester la plus petite des trois feuilles (doc technique § 4.5) : un style répété devient un composant. */
+
+/* C1 : lien « Quitter mon duo » sous le socle, cible de 44 px de haut (cadrage § 9). */
+.accueil__quitter a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+/* F1 : la carte du duo se détache de l'identité au-dessus et de la liste de liens en dessous. */
+.profil .carte-duo { margin-block: var(--espace-4); }
+
+/* C2 : titre en Anton brique, comme B2 et D1 (combinaison validée, note de la spec #132). */
+.tirage__titre {
+    font-family: var(--police-titre-evenement);
+    font-weight: var(--graisse-normale);
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}

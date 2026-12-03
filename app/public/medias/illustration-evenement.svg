@@ -1,0 +1,6 @@
+<!-- Pictogramme « evenement » de la brique illustration — D3, D5 — refonte graphique (lot 1) — commun : exporté de la page Figma « Design system » (247:495), décoratif (alt=""). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+<rect x="0.75" y="0.75" width="54.5" height="54.5" rx="13.25" fill="#FFFFFF" stroke="#1E1712" stroke-width="1.5"/>
+<path d="M28 37C28 37 18 31 18 24.5C18 21.5 20.2 19.5 22.8 19.5C25 19.5 26.9 20.8 28 22.5L26 26L29.5 28.5L27.5 32.5" fill="#F29C23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
+<path d="M30.5 22C31.5 20.5 33 19.5 34.8 19.5C36.6 19.5 38 21.5 38 24.5C38 29 33.5 33 30.5 35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#1E1712"/>
+</svg>

@@ -29,11 +29,13 @@ sql_jour=$(grep -niE 'CURDATE\(|CURRENT_DATE' -- "${fichiers[@]}" /dev/null | gr
 
 # 4. Chaque fichier commence par sa ligne rôle / écran / lot / périmètre (§ 2.4).
 for f in "${fichiers[@]}"; do
+    [[ "$f" == *.woff2 ]] && continue # police binaire : son en-tête est app/public/polices/LICENCE.md
     l1=$(sed -n 1p "$f"); l2=$(sed -n 2p "$f")
     case "$f" in
         *.php) [[ "$l1" =~ ^\<\?php\ //\  || ( "$l1" == '<?php' && "$l2" =~ ^//\  ) ]] ;;
         *.sql) [[ "$l1" =~ ^--\  ]] ;;
         *.css | *.js) [[ "$l1" =~ ^/[*/] ]] ;;
+        *.svg) [[ "$l1" =~ ^\<!--\  ]] ;; # image servie par l'application (brique illustration) : commentaire XML avant <svg>
         *) [[ "$l1" =~ ^#\  ]] ;;
     esac || signaler "ligne d'en-tête absente : $f"
 done
@@ -92,6 +94,30 @@ perimes=$(grep -nE "TODO\(simplif\).*écran \`[a-z-]+\` absent" -- "${fichiers[@
         grep -qxF "$cle" <<< "$cles" && printf '%s\n' "$ligne"
     done)
 [ -n "$perimes" ] && signaler "TODO(simplif) d'un écran qui existe désormais dans Routeur::ECRANS (le lever) :"$'\n'"$perimes"
+
+# 13 à 16. Feuilles de style : le design system de base.css reste la seule source des valeurs (doc technique § 2.4, § 4.5).
+mapfile -t feuilles < <(printf '%s\n' "${fichiers[@]}" | grep '\.css$')
+# 13. Couleur brute (#…, rgb(, hsl(, hwb(, lab(, lch(, oklab(, oklch(, color() hors de base.css : une couleur passe par sa variable. Commentaires d'une ligne retirés (« #137 » n'est pas une couleur).
+brutes=$(for f in "${feuilles[@]}"; do
+    [ "$f" = app/public/styles/base.css ] && continue
+    sed -E 's#/\*.*\*/##g' "$f" | grep -nE '#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(' | sed "s#^#$f:#"
+done)
+[ -n "$brutes" ] && signaler "couleur brute hors de base.css (employer une variable du design system) :"$'\n'"$brutes"
+# 14. var(--x) employé dans une feuille ou une vue mais défini nulle part dans base.css : une faute de frappe ne passerait qu'en silence.
+definies=$(grep -oE -- '--[a-z0-9-]+[[:space:]]*:' app/public/styles/base.css | grep -oE -- '--[a-z0-9-]+' | sort -u)
+inconnues=$(grep -noE 'var\(--[a-z0-9-]+' -- "${feuilles[@]}" $(printf '%s\n' "${fichiers[@]}" | grep '^app/vues/.*\.php$') /dev/null \
+    | while IFS= read -r ligne; do grep -qxF -- "${ligne##*var(}" <<< "$definies" || printf '%s\n' "$ligne"; done)
+[ -n "$inconnues" ] && signaler "variable CSS employée mais jamais définie dans base.css :"$'\n'"$inconnues"
+# 15. Aucune URL absolue (http:, https: ou //) dans une feuille : police ou fond servis par un tiers (cadrage § 10).
+#     L'espace de noms SVG d'un fond en data: n'est pas une requête : seule cette occurrence est retirée, le reste de la ligne reste contrôlé.
+tiers=$(grep -nE -- '(https?:)?//' "${feuilles[@]}" /dev/null | sed -E 's#http://www\.w3\.org/[^"'"'"' )]*##g' | grep -E -- '(https?:)?//')
+[ -n "$tiers" ] && signaler "URL http dans une feuille de style (héberger la ressource avec l'application) :"$'\n'"$tiers"
+# 16. ecrans.css reste le plus petit des trois (§ 4.5) : s'il grossit, un composant manque.
+styles=app/public/styles
+for autre in base composants; do
+    [ "$(wc -c < "$styles/ecrans.css")" -gt "$(wc -c < "$styles/$autre.css")" ] \
+        && signaler "ecrans.css plus gros que $autre.css (§ 4.5) : extraire le style répété en composant"
+done
 
 [ "$echec" -eq 0 ] && echo "Vérifications : tout est conforme."
 exit "$echec"

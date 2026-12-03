@@ -75,15 +75,16 @@ Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/quest-love/`
 - **`app/public/`** — racine web
   - `index.php` — contrôleur frontal : amorce, routage, rendu
   - `styles/` — `base.css`, `composants.css`, `ecrans.css`
+  - `polices/` — les quatre polices du design system en WOFF2 et leur licence (`LICENCE.md`), servies par l'application (cadrage § 10)
   - `scripts/` — `eventail.js`, `echeance.js`
-  - `medias/` — pictogrammes et avatars générés
+  - `medias/` — pictogrammes (brique `illustration`, SVG exportés de Figma, première ligne en commentaire XML) et avatars générés
 - **`app/noyau/`** — mécanique commune, sans règle du jeu
   - `amorce.php` — autoloader, fuseau, session, jeton CSRF, connexion PDO
   - `Routeur.php` — table de routage, préconditions d'accès, aiguillage vers le contrôleur, lecture du joueur connecté (`joueurConnecte`)
   - `CodeRecu.php` — code d'invitation d'un lien, gardé en session par A2 et A3 jusqu'à B1
   - `Bdd.php` — connexion PDO, mode exception, jeu de caractères `utf8mb4`
   - `Securite.php` — jeton CSRF
-  - `Vue.php` — rendu d'une vue dans le gabarit, fonction d'échappement unique
+  - `Vue.php` — rendu d'une vue dans le gabarit, fonction d'échappement unique, format des durées `heuresMinutes()` (C2, C3)
 - **`app/controleurs/`** — un contrôleur par écran de l'inventaire (table § 2.3)
 - **`app/modeles/`** — le M du MVC, en trois rôles
   - `entites/` — les objets du domaine et leurs états : `Joueur`, `Duo`, `Participation`, `Defi`, `Tirage`, `Mission` ; énumérations `StatutMission`, `Reponse`
@@ -91,7 +92,7 @@ Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/quest-love/`
   - `services/` — les règles du jeu et les transactions : `CompteService`, `AppairageService`, `JourneeService`, `TirageService`, `MissionService`, `PointsDeVieService`, `RattrapageService` ; textes des règles `Regles` (source unique de B2 et B3)
 - **`app/vues/`** — le V du MVC
   - `gabarits/` — `entete.php`, `pied.php`, `navigation.php`
-  - `composants/` — `socle-c1.php`, `carte-defi.php`, `panneau-confirmation.php`, `bloc-evenement.php`
+  - `composants/` — `socle-c1.php`, `carte-defi.php`, `panneau-confirmation.php`, `bloc-evenement.php`, `jauge-pv.php`, `initiales.php`, `carte-duo.php`
   - `ecrans/` — une vue par écran, préfixée de son code : `c1-accueil.php`, `c2-tirage.php`…
 - **`app/config/`** — `config.exemple.php` versionné ; `config.php` non versionné (identifiants de base)
 
@@ -147,7 +148,7 @@ Une ligne par écran du lot 1. Le code renvoie à l'inventaire des écrans et au
 - **Vocabulaire du glossaire** — les noms du code suivent `GLOSSARY.md` : `Joueur`, `Duo`, `Tirage`, `Mission`, jamais « utilisateur », « couple » ou « pioche ».
 - **HTML sémantique** — `header`, `main`, `nav`, `section`, `article`, `form`, `button` avant tout `div` ; classes CSS en BEM français : `carte-defi`, `carte-defi__titre`, `carte-defi--realise`.
 - **Sections, briques et BEM** — un type de section ou une brique (`03-conception/trames.md`, qui fait foi pour leurs noms) est un bloc BEM et un composant Figma du même nom ; un emplacement de sa trame est un élément BEM et un calque Figma du même nom ; une variante ou un état est un modificateur BEM et une propriété de variante Figma (`etat=realise` ↔ `carte-defi--realise`). Un élément qui porte ses propres modificateurs (`navigation__onglet--actif`, `jauge-pv__coeur--perdu`) devient un composant d'emplacement nommé `bloc/element` (`navigation/onglet`), dont les instances gardent le nom de l'emplacement. Un bloc déjà présent dans les vues garde son nom ; une section écrite aujourd'hui dans un bloc d'écran reçoit sa classe en mélange BEM (`socle-c1__action zone-action`), sans retirer l'ancienne. Un nom de calque ne porte ni modificateur (`onglet --actif`) ni donnée (`avatar-jade`) : sur un dessin à plat, l'état se lit au dessin et devient une propriété de variante dans le composant.
-- **Jetons de style sur deux niveaux** — les primitifs sont nommés d'après leur valeur et aucun composant ne les emploie ; les sémantiques sont nommés d'après leur rôle et pointent vers un primitif. Pas de jeton par composant. Tant qu'un sémantique n'a pas de primitif, il porte la valeur brute (cas des variables actuelles de `base.css`).
+- **Jetons de style sur deux niveaux** — les primitifs sont nommés d'après leur valeur et aucun composant ne les emploie ; les sémantiques sont nommés d'après leur rôle et pointent vers un primitif. Pas de jeton par composant. Tant qu'un sémantique n'a pas de primitif, il porte la valeur brute (typographie et forme de `base.css`, sans primitif).
 - **Nom d'un jeton** — `--categorie-role-variante`, français sans accent, minuscules et tirets, du général au précis ; rôle et variante seulement s'ils servent : `--police`, `--couleur-texte`, `--couleur-fond-carte`, `--couleur-texte-discret`. Échelles numérotées pour `--espace-*`, `--rayon-*`, `--bordure-*`, `--ombre-*`, `--taille-*` (`--espace-1` à `--espace-5`). Les variables actuelles de `base.css` suivent cette forme.
 - **Jetons dans Figma** — le chemin de la variable remplace les tirets par des `/` (`couleur/texte/discret`) ; son code syntax Web porte le nom CSS exact (`var(--couleur-texte-discret)`), que le Dev Mode affiche tel quel.
 - **Simplicité vérifiable** — pas de classe mère, pas de conteneur d'injection, pas d'abstraction « au cas où » : chaque fichier doit pouvoir être expliqué ligne par ligne par l'un ou l'autre membre du binôme. Ce qui ne passe pas ce test est simplifié (ADR-0001).
@@ -267,18 +268,20 @@ Réponse à la remarque n° 5 de l'enseignant (07/10/2026) : comment effectuer o
 
 - **Une vue d'écran = un gabarit d'en-tête, un contenu, un gabarit de pied.** Aucun HTML dupliqué entre deux écrans.
 - **`entete.php`** — ouverture du document, `lang="fr"`, méta `viewport`, feuilles de style, titre passé en variable.
-- **`navigation.php`** — barre basse, onglets Accueil et Profil (actif sur F1 quand le duo est activé) ; Gages et Historique arrivent avec le lot 2 (liste finale des onglets : cadrage § 8.5) ; incluse seulement par les écrans qui la portent, jamais sur les sous-écrans focalisés ni sur les événements.
+- **`navigation.php`** — barre basse en pictogrammes, libellé de chaque onglet en texte masqué ; onglets Accueil et Profil (actif sur F1 quand le duo est activé) ; Gages et Historique affichés indisponibles, sans lien, jusqu'au lot 2 (liste finale des onglets : cadrage § 8.5) ; incluse seulement par les écrans qui la portent, jamais sur les sous-écrans focalisés ni sur les événements.
 - **`pied.php`** — fermeture du document, scripts en fin de corps, mention d'horloge décalée quand elle est active (§ 3.8).
 - Les textes d'interface sont rédigés en S6 et remplacent les textes d'attente ; ils ne sont pas improvisés dans le code. Cadrage § 8.3.
 
 ### 4.2 Composants partagés
 
-Les quatre composants isolés au zonage Figma ont chacun une vue unique dans `vues/composants/`. Modifier le composant, jamais une copie.
+Les quatre composants isolés au zonage Figma, et les briques portées par plusieurs écrans, ont chacun une vue unique dans `vues/composants/`. Modifier le composant, jamais une copie.
 
-- **`socle-c1.php`** — deux colonnes symétriques, élément commun au centre, zone d'action pleine largeur. Reçoit l'état en paramètre : les six états de l'accueil et le cas « aucun jeu » sont des variantes du même socle.
+- **`socle-c1.php`** — deux colonnes symétriques (initiales, pseudo, jauge de PV, statut), élément commun sous elles, zone d'action pleine largeur. Reçoit l'état en paramètre : les six états de l'accueil et le cas « aucun jeu » sont des variantes du même socle.
 - **`carte-defi.php`** — titre, description, catégorie, statut. Utilisé par C1, C2 et C3.
 - **`panneau-confirmation.php`** — panneau bas générique : question, confirmation, annulation. Porte « pas aujourd'hui », « défi réalisé », et au lot 2 la contestation. Exceptions F2 et F3, écrans dédiés exigés par le cadrage § 10.
-- **`bloc-evenement.php`** — gabarit de D1, D3, D5 : illustration, titre, texte, action unique.
+- **`bloc-evenement.php`** — gabarit de D1, D3, D5 : étiquette datée (D1), illustration (D3, D5), titre, texte, jauge en rappel (D1, D5), action unique ; modificateur `--expire`, `--zero` ou `--dissous`. F2, F3 et G1 portent la même section en mélange BEM (`--irreversible`, `--erreur`), sans le composant.
+- **`jauge-pv.php`** et **`initiales.php`** — briques de C1 ; la jauge est reprise par D1 et D5 (`bloc-evenement.php`), les initiales par B1, B2 et F1 (`carte-duo.php`) : un cœur SVG `aria-hidden` par `Joueur::PV_DEPART`, le perdu en creux, chiffre en texte ; initiale du pseudo en bulle `aria-hidden` à côté du pseudo écrit. Classes de variante et de section reçues en paramètre (`$classesJauge`, `$classesInitiales`).
+- **`carte-duo.php`** — B1 (déjà en duo), B2 (attente), F1 : deux `initiales` face à face et « Tu es en duo avec {pseudo} » en `texte-coupe`. Reçoit `$pseudoDuo` et `$partenaireDuo` (null : sans initiale du partenaire).
 
 ### 4.3 JavaScript du lot 1
 
@@ -304,10 +307,11 @@ Exigences et niveau visé : cadrage § 9. Traductions techniques qui n'en décou
 
 ### 4.5 Feuilles de style
 
-- **`base.css`** — réinitialisation, variables de couleur et de typographie, échelle d'espacement.
+- **`base.css`** — réinitialisation, jetons du design system (variables sous le code syntax Web de leur variable Figma, § 2.4), `@font-face` des polices de `polices/`, contour de focus. Seule feuille où une couleur s'écrit en valeur brute.
 - **`composants.css`** — les quatre composants partagés, navigation, boutons, champs.
 - **`ecrans.css`** — ce qui ne sert qu'à un écran. Doit rester le plus petit des trois ; s'il grossit, c'est qu'un composant manque.
 - Mobile d'abord : les requêtes de média n'ajoutent que l'adaptation grand écran.
+- Contrôlé par `scripts/verifier.sh` : couleur brute hors de `base.css`, `var(--x)` jamais défini dans `base.css`, URL `http` dans une feuille, `ecrans.css` plus gros qu'une des deux autres.
 
 ---
 
@@ -326,8 +330,8 @@ Manifeste des fichiers à produire. Chemins relatifs à `app/` sauf `sql/` et `t
 - [x] `noyau/Bdd.php`, `config/config.exemple.php` — connexion PDO et configuration
 - [x] `noyau/Securite.php` — jeton CSRF
 - [x] `noyau/Vue.php` — rendu et échappement de sortie
-- [x] `vues/gabarits/entete.php`, `pied.php`, `navigation.php` _(`navigation.php` avec les onglets Accueil et Profil)_
-- [ ] `public/styles/base.css`, `composants.css`, `ecrans.css` _(en cours : `base.css` et `composants.css` de C1 ; `ecrans.css` pas encore créé, le CSS est hors du périmètre de la spec #122)_
+- [x] `vues/gabarits/entete.php`, `pied.php`, `navigation.php` _(`navigation.php` en pictos : Accueil et Profil actifs, Gages et Historique indisponibles au lot 1)_
+- [x] `public/styles/base.css`, `composants.css`, `ecrans.css` _(design system reporté avec la spec #139, polices dans `public/polices/`, illustrations dans `public/medias/` ; recette des 28 cadres avec #145)_
 - [x] `sql/reinitialiser.php` — reconstruction d'une base locale en une commande (§ 6.3)
 - [x] `tests/` — tests PHPUnit de la couche modèle (§ 6.4)
 
@@ -363,7 +367,7 @@ Manifeste des fichiers à produire. Chemins relatifs à `app/` sauf `sql/` et `t
 
 **Événements et erreurs** _(B, sauf D3)_
 
-- [x] `vues/composants/bloc-evenement.php` _(sans illustration, `TODO(simplif)`)_
+- [x] `vues/composants/bloc-evenement.php` _(illustrations de D3, D5 et G1 avec la spec #139)_
 - [x] D1, D3, D5 `EvenementControleur` _(D5 livré avec #79)_
 - [x] G1 `ErreurControleur` — page introuvable et erreur serveur _(403, 404, 405 et 500, page seule avec son code HTTP, livrés avec la spec #122)_
 

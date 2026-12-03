@@ -1,114 +1,333 @@
-/* Styles des composants partagés — C1 et écrans du lot 1 — lot 1 — commun : boutons, socle C1, carte de défi, panneau de confirmation, barre basse. */
+/* Styles des composants partagés — C1 et écrans du lot 1 — lot 1 — commun : boutons, liens discrets, socle C1, jauge de PV, initiales, carte de défi, éventail et échéance de C2, illustration, panneau de confirmation, barre basse, sections de l'entrée et du duo (A1 à B3). */
 
 /* 44 × 44 px minimum pour toute zone interactive (cadrage § 9). */
 .bouton {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: var(--espace-3);
     min-height: 44px;
     min-width: 44px;
-    padding: var(--espace-2) var(--espace-4);
-    border: 2px solid var(--couleur-accent);
-    border-radius: 0.5rem;
+    padding: var(--espace-2) var(--espace-2) var(--espace-2) var(--espace-4);
+    border: var(--bordure-1) solid var(--couleur-accent);
+    border-radius: var(--rayon-3);
     background: var(--couleur-accent);
-    color: var(--couleur-fond);
+    color: var(--couleur-texte-inverse);
     font: inherit;
+    font-weight: var(--graisse-demi);
+    text-align: left;
     text-decoration: none;
     cursor: pointer;
 }
 
-.bouton--secondaire {
-    background: transparent;
-    color: var(--couleur-accent);
+/* Pastille fléchée du bouton principal : décor, sans texte de remplacement pour le lecteur d'écran. */
+.bouton::after {
+    content: "→";
+    content: "→" / "";
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var(--rayon-3);
+    background: var(--couleur-accent-vif);
+    color: var(--couleur-texte);
 }
 
+.bouton:hover { text-decoration: underline; }
+.bouton:active { transform: translateY(1px); }
+
+.bouton--secondaire {
+    justify-content: center;
+    padding-right: var(--espace-4);
+    border-color: var(--couleur-trait);
+    background: transparent;
+    color: var(--couleur-texte);
+    text-align: center;
+}
+
+.bouton--secondaire::after { content: none; }
+
+/* Bouton discret (« Nouveau code », « Passer ») : le bloc lien des trames, 44 px de haut (note de la spec #132, correction 4). */
+.lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--couleur-accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Socle C1 : une colonne par joueur, empilées à 200 % de zoom, côte à côte dès 22 rem ; l'élément commun passe sous les deux colonnes. */
 .socle-c1 {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    gap: var(--espace-3);
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espace-4) var(--espace-3);
     margin-block: var(--espace-4);
 }
 
-.socle-c1__colonne { text-align: center; }
-.socle-c1__pseudo { font-weight: 700; }
-.socle-c1__statut { color: var(--couleur-discret); min-height: 1.5em; }
-.socle-c1__centre { text-align: center; font-size: 1.25rem; font-weight: 700; }
+.socle-c1__colonne {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--espace-1) var(--espace-2);
+}
 
-.socle-c1__action {
+.socle-c1__pseudo {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+.socle-c1__pv,
+.socle-c1__statut { grid-column: 1 / -1; }
+.socle-c1__statut { min-height: 1.5em; font-size: var(--taille-2); color: var(--couleur-discret); }
+
+.socle-c1__centre {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: center;
+    padding: var(--espace-1) var(--espace-3);
+    border-radius: var(--rayon-3);
+    background: var(--couleur-fond-sombre);
+    color: var(--couleur-texte-inverse);
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-demi);
+    text-align: center;
+}
+
+@media (min-width: 22rem) {
+    .socle-c1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .socle-c1__pseudo { font-size: var(--taille-6); }
+}
+
+/* Zone d'action : la seule action utile de la journée, pleine largeur sous le socle. */
+.zone-action {
     grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
-    gap: var(--espace-2);
+    gap: var(--espace-3);
 }
 
-.socle-c1__action .bouton { width: 100%; }
+.zone-action .bouton { width: 100%; }
+
+/* Jauge de PV : la forme et le chiffre, jamais la couleur seule ; le cœur perdu reste dessiné en creux (cadrage § 8.5). */
+.jauge-pv {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-1);
+}
+
+.jauge-pv__coeur {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: var(--couleur-accent-vif);
+    stroke: var(--couleur-accent);
+    stroke-width: 1.5;
+}
+
+.jauge-pv__coeur--perdu {
+    fill: none;
+    stroke: var(--couleur-trait);
+}
+
+.jauge-pv__chiffre {
+    margin-left: var(--espace-1);
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-grasse);
+}
+
+/* Initiale dans une bulle ronde : rose pour le joueur, orange pour le partenaire (avatars dessinés : lot 3). */
+.initiales {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--rayon-3);
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    color: var(--couleur-texte);
+}
+
+.initiales--joueur { background: var(--couleur-joueur); }
+.initiales--partenaire { background: var(--couleur-partenaire); }
 
 .panneau-confirmation {
     position: fixed;
     inset: auto 0 0 0;
     display: flex;
     flex-direction: column;
-    gap: var(--espace-2);
+    gap: var(--espace-3);
     padding: var(--espace-4) var(--espace-3);
     background: var(--couleur-fond);
-    border-top: 1px solid var(--couleur-trait);
-    box-shadow: 0 -0.5rem 1.5rem rgb(0 0 0 / 0.15);
-    /* Au-dessus de la barre basse : le panneau focalise le choix. */
+    /* Voile sur l'écran d'origine, qui reste visible dessous ; au-dessus de la barre basse : le panneau focalise le choix. */
+    box-shadow: 0 0 0 100vmax var(--couleur-voile);
     z-index: 2;
+}
+
+.panneau-confirmation__question {
+    font-weight: var(--graisse-demi);
+    text-align: center;
+}
+
+/* Vague du bord haut : décor hors trames, sans contenu. */
+.panneau-confirmation::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 100% 0;
+    height: 1rem;
+    background: radial-gradient(circle at 50% 100%, var(--couleur-fond) 0.9rem, transparent calc(0.9rem + 1px)) 0 0 / 3rem 1rem repeat-x;
 }
 
 .panneau-confirmation .bouton { width: 100%; }
 
 .navigation {
     position: fixed;
-    inset: auto 0 0 0;
+    inset: auto var(--espace-3) var(--espace-3);
     display: flex;
     justify-content: space-around;
-    border-top: 1px solid var(--couleur-trait);
-    background: var(--couleur-fond);
+    padding: var(--espace-1);
+    border-radius: var(--rayon-2);
+    background: var(--couleur-accent);
     z-index: 1;
 }
 
+/* Sur fond accent, encre sur brique ne donne que 2,25:1 : le contour de focus passe en crème (note de la spec #132, correction 8). */
+.navigation :focus-visible { outline-color: var(--couleur-focus-inverse); }
+
+/* Pictogramme seul, cible de 44 × 44 px (note de la spec #132, correction 4). */
 .navigation__onglet {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+    min-width: 44px;
     min-height: 44px;
     flex: 1;
-    text-decoration: none;
-    color: var(--couleur-discret);
+    color: var(--couleur-texte-inverse);
 }
 
-/* L'onglet actif se lit aussi par la forme (souligné), jamais par la couleur seule (cadrage § 9). */
-.navigation__onglet--actif {
-    color: var(--couleur-accent);
-    font-weight: 700;
-    text-decoration: underline;
+.navigation__picto {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+/* L'onglet actif se lit par la forme, jamais par la couleur seule (cadrage § 9) : picto plein et un point dessous. */
+.navigation__onglet--actif .navigation__picto { fill: currentColor; }
+
+.navigation__onglet--actif::after {
+    content: "";
+    position: absolute;
+    bottom: 0.25rem;
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: var(--rayon-3);
+    background: currentColor;
+}
+
+/* Onglet du lot 2 : grisé et cerné de pointillés, pas un lien (note de la spec #132, correction 3). */
+.navigation__onglet--indisponible {
+    color: var(--couleur-indisponible);
+    border: var(--bordure-1) dashed var(--couleur-indisponible);
+    border-radius: var(--rayon-1);
 }
 
 /* Carte de défi (C1, C2, C3). Cachée dans l'éventail de C2 : un lien de 44 px de haut au moins (cadrage § 9). */
 .carte-defi {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--espace-2);
     min-height: 44px;
-    padding: var(--espace-3);
-    border: 2px solid var(--couleur-accent);
-    border-radius: 0.75rem;
+    padding: var(--espace-4);
+    border-radius: var(--rayon-2);
+    background: var(--couleur-fond-carte);
 }
 
-.carte-defi__categorie { color: var(--couleur-discret); }
-.carte-defi__titre { font-size: 1.25rem; }
+.carte-defi__categorie {
+    align-self: flex-start;
+    padding: var(--espace-1) var(--espace-3);
+    border-radius: var(--rayon-3);
+    background: var(--couleur-accent-vif);
+    color: var(--couleur-texte);
+    font-size: var(--taille-2);
+    transform: rotate(-4deg);
+}
 
+.carte-defi__titre {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-6);
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    color: var(--couleur-accent);
+}
+
+/* Résumé de C1 : description coupée à deux lignes à l'affichage, le texte entier reste dans la page (cadrage § 9). */
+.carte-defi--resume { padding-left: var(--espace-5); }
+
+.carte-defi--resume .carte-defi__description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+/* Album relié : un trou et un anneau tous les 2,5 rem sur le bord gauche, décor hors trames sans contenu. */
+.carte-defi--resume::before {
+    content: "";
+    position: absolute;
+    inset: var(--espace-4) auto var(--espace-4) -0.75rem;
+    width: 2rem;
+    background:
+        radial-gradient(circle at 1.5rem 1.25rem, var(--couleur-fond) 0 0.2rem, var(--couleur-trait) 0.2rem 0.32rem, transparent 0.32rem),
+        radial-gradient(ellipse 0.9rem 0.45rem at 0.9rem 1rem, transparent 0 75%, var(--couleur-trait) 75% 100%, transparent 100%);
+    background-size: 100% 2.5rem;
+}
+
+/* Dos de carte (C2) : orange, cerné, un « ? » de décor ; le nom « Carte 1 » reste au lecteur d'écran en texte masqué. */
 .carte-defi--cachee {
     align-items: center;
     justify-content: center;
-    min-height: 6rem;
-    color: var(--couleur-accent);
-    font-weight: 700;
+    min-height: 9rem;
+    padding: 0;
+    border: var(--bordure-1) solid var(--couleur-trait);
+    background: var(--couleur-accent-vif);
+    color: var(--couleur-texte);
     text-decoration: none;
 }
+
+.carte-defi--cachee::after {
+    content: "?";
+    content: "?" / "";
+    font-family: var(--police-titre-evenement);
+    font-size: var(--taille-7);
+    line-height: 1;
+}
+
+/* Illustration du défi (C2 carte piochée, C3) : décor de la brique illustration, alt vide. */
+.carte-defi__illustration { align-self: flex-end; }
 
 /* Ajoutée par eventail.js au toucher : la carte sort du lot avant de se retourner. */
 .carte-defi--sortie {
@@ -116,31 +335,411 @@
     transition: transform 0.2s ease-out;
 }
 
-/* Écran d'entrée (A1) : titre, accroche, deux actions pleine largeur, pied légal. */
-.bienvenue {
+/* Présentation (A1) : titre Big Shoulders, promesse, deux actions pleine largeur, liens légaux. */
+.presentation {
     display: flex;
     flex-direction: column;
     gap: var(--espace-4);
-    margin-block: var(--espace-5);
+    margin-block: var(--espace-4);
 }
 
-.bienvenue__actions {
+.presentation__etiquette {
+    align-self: flex-start;
+    padding: var(--espace-1) var(--espace-3);
+    border-radius: var(--rayon-3);
+    background: var(--couleur-accent-vif);
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-demi);
+    transform: rotate(-4deg);
+}
+
+.presentation__accroche {
+    order: -1;
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-8);
+    line-height: 0.85;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    color: var(--couleur-accent);
+}
+
+/* Le titre long de la variante invitation tient sur l'écran de 390 px. */
+.presentation--invitation .presentation__accroche { font-size: var(--taille-7); }
+.presentation--invitation .presentation__etiquette { order: -2; }
+
+.presentation__actions {
     display: flex;
     flex-direction: column;
     gap: var(--espace-3);
 }
 
-.bienvenue__pied {
+.presentation__actions .bouton { width: 100%; }
+
+.presentation__liens-legaux {
     text-align: center;
-    font-size: 0.875rem;
+    font-size: var(--taille-2);
 }
 
+/* Lien légal, lien alternatif d'un formulaire, mention des conditions, pages légales : cible de 44 px de haut (cadrage § 9). */
+.presentation__liens-legaux a,
+.formulaire__lien-alternatif a,
+.formulaire__mention-conditions a,
+.texte-legal__pages a,
+.etape-onboarding__regles-completes,
+.etape-onboarding__quitter a,
+.message-attente__actions p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--couleur-texte);
+}
+
+/* Formulaire (A2, A3, B1) : champ cerné en pilule, règle et erreur en texte sous le champ. */
+.formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+}
+
+.formulaire__consigne,
+.formulaire__regle,
+.formulaire__avertissement,
+.formulaire__mention-conditions { font-size: var(--taille-2); color: var(--couleur-discret); }
+
+.formulaire__action { width: 100%; }
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-1);
+}
+
+.champ label { font-weight: var(--graisse-demi); }
+
+.champ input {
+    min-height: 3.25rem;
+    padding: var(--espace-2) var(--espace-4);
+    border: var(--bordure-1) solid var(--couleur-trait);
+    border-radius: var(--rayon-3);
+    background: var(--couleur-fond-carte);
+    color: var(--couleur-texte);
+    font: inherit;
+}
+
+/* Champ en focus : le trait s'épaissit, en plus du contour de base.css. */
+.champ input:focus { border-width: var(--bordure-2); }
+
+/* Champ en erreur : trait brique, et l'erreur écrite en texte à côté, jamais la couleur seule (cadrage § 9). */
+.champ input[aria-invalid="true"] { border-color: var(--couleur-erreur); }
+
+/* Erreur en texte : sous le champ, ou générale en tête de formulaire ou d'écran. */
+.zone-erreur {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-moyenne);
+    color: var(--couleur-erreur);
+}
+
+.zone-erreur--generale {
+    padding: var(--espace-3);
+    border: var(--bordure-1) solid var(--couleur-erreur);
+    border-radius: var(--rayon-1);
+    background: var(--couleur-fond-carte);
+    font-size: var(--taille-3);
+}
+
+/* Code d'invitation (B1) : une carte, le code en gros caractères, à lire et dicter sans erreur. */
+.code-invitation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+    margin-block: var(--espace-4);
+    padding: var(--espace-4);
+    border-radius: var(--rayon-2);
+    background: var(--couleur-fond-carte);
+}
+
+.code-invitation__titre {
+    align-self: flex-start;
+    padding: var(--espace-1) var(--espace-3);
+    border-radius: var(--rayon-3);
+    background: var(--couleur-fond-sombre);
+    color: var(--couleur-texte-inverse);
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-moyenne);
+}
+
+.code-invitation__code {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-7);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+    color: var(--couleur-accent);
+}
+
+/* Code en tuiles (récit 22) : un caractère par tuile, le tiret en simple séparateur ; les tuiles passent à la ligne à 200 %. */
+.code-invitation__tuiles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-1);
+}
+
+.code-invitation__tuile {
+    min-width: 1.1em;
+    padding: var(--espace-1);
+    border: var(--bordure-1) solid var(--couleur-trait);
+    border-radius: var(--rayon-1);
+    background: var(--couleur-fond);
+    text-align: center;
+}
+
+.code-invitation__separateur { color: var(--couleur-trait); }
+
+.code-invitation__echeance { font-size: var(--taille-2); color: var(--couleur-discret); }
+.code-invitation__nouveau-code { align-self: flex-end; }
+
+/* Message d'attente (B1) : illustration et message ; variante déjà en duo, avec la carte du duo et ses deux actions. */
+.message-attente {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espace-3);
+    margin-block: var(--espace-4);
+    text-align: center;
+}
+
+.message-attente__message { font-size: var(--taille-2); color: var(--couleur-discret); }
+
+.message-attente__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espace-2);
+    align-self: stretch;
+}
+
+.message-attente__actions .bouton { width: 100%; }
+
+/* Carte du duo (B1, B2) : deux initiales face à face, puis la phrase qui nomme le partenaire. */
+.carte-duo {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+    max-width: 100%;
+    padding: var(--espace-3);
+    border-radius: var(--rayon-2);
+    background: var(--couleur-fond-carte);
+}
+
+.carte-duo__initiales + .carte-duo__initiales { margin-left: calc(-1 * var(--espace-3)); }
+.carte-duo__texte { min-width: 0; font-weight: var(--graisse-demi); }
+
+/* Onboarding (B2) : progression, annonce en brique, fil des règles, action pleine largeur. */
+.etape-onboarding {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+}
+
+.etape-onboarding__passer { order: -1; align-self: flex-end; }
+
+.etape-onboarding__annonce-duo,
+.etape-onboarding--attente .onboarding__titre {
+    font-family: var(--police-titre-evenement);
+    font-weight: var(--graisse-normale);
+    font-size: var(--taille-6);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+/* Fil qui relie les règles : trait brique à gauche, décor sans contenu. */
+.etape-onboarding__fil {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    margin: 0;
+    padding: 0 0 0 var(--espace-4);
+    border-left: var(--bordure-2) solid var(--couleur-accent);
+    list-style: none;
+}
+
+/* Règles passées et à venir : en retrait, en grand texte seulement (--couleur-retrait, 3,77:1). */
+.etape-onboarding__regle-passee,
+.etape-onboarding__regle-a-venir {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--couleur-retrait);
+}
+
+.etape-onboarding .bouton,
+.etape-onboarding__action { width: 100%; }
+
+.etape-onboarding__regles-completes,
+.etape-onboarding__quitter { align-self: center; }
+
+/* Règle : intertitre et texte ; en --fil (B2), la règle courante en grand, son texte encadré. */
+.regle {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+    margin-block: var(--espace-4);
+}
+
+.regle__titre {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+.regle--fil { margin-block: 0; }
+/* Plafonné en vw : à 200 %, « partenaire » en --taille-6 dépasse la largeur de l'écran. */
+.regle--fil .regle__titre { font-size: min(var(--taille-6), 13vw); }
+
+.regle--fil .regle__texte {
+    padding: var(--espace-3);
+    border: var(--bordure-1) solid var(--couleur-accent);
+    border-radius: var(--rayon-2);
+    color: var(--couleur-accent);
+    transform: rotate(-2deg);
+}
+
+/* Progression « 1 / n » : chiffres en titre. */
+.progression {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    color: var(--couleur-accent);
+}
+
+/* Page légale (A4) : sélecteur des trois pages, intertitres et paragraphes. */
+.texte-legal__pages ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--espace-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.texte-legal__pages [aria-current="page"] { font-weight: var(--graisse-grasse); }
+
+.texte-legal__intertitre {
+    margin-top: var(--espace-4);
+    font-size: var(--taille-4);
+    font-weight: var(--graisse-grasse);
+}
+
+.texte-legal__paragraphe { color: var(--couleur-discret); }
+
+/* Éventail de C2 : l'échéance, l'emplacement de la carte piochée, puis la roue des trois places. */
 .eventail {
     display: flex;
     flex-direction: column;
+    gap: var(--espace-4);
+    margin-block: var(--espace-4);
+}
+
+.eventail__emplacement {
+    display: flex;
+    flex-direction: column;
     gap: var(--espace-3);
-    padding: 0;
+}
+
+.eventail__emplacement .carte-defi { transform: rotate(-2deg); }
+.eventail__action { width: 100%; }
+.eventail__rappel { text-align: center; font-size: var(--taille-2); color: var(--couleur-discret); }
+
+/* Roue : les places posées en arc sur un cercle pointillé, décor hors trames sans contenu ; le cercle déborde, coupé par la liste. */
+.eventail__places {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    gap: var(--espace-2);
+    margin: 0;
+    padding: var(--espace-5) var(--espace-2) var(--espace-3);
+    overflow: hidden;
     list-style: none;
+}
+
+.eventail__places::before {
+    content: "";
+    position: absolute;
+    top: var(--espace-4);
+    left: 50%;
+    z-index: -1;
+    width: 150%;
+    aspect-ratio: 1;
+    border: var(--bordure-1) dashed var(--couleur-accent);
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+/* Geste (« toucher une carte ») : flèche manuscrite vers les cartes, décor hors trames sans contenu ; inutile une fois la carte piochée. */
+.eventail:not(.eventail--pioche) .eventail__places::after {
+    content: "⤵";
+    content: "⤵" / "";
+    position: absolute;
+    top: 0;
+    left: var(--espace-3);
+    font-family: var(--police-manuscrite);
+    font-size: var(--taille-5);
+    line-height: 1;
+    color: var(--couleur-accent);
+}
+
+.eventail__place { flex: 0 1 6.5rem; }
+.eventail__place:first-child { transform: translateY(0.75rem) rotate(-10deg); }
+.eventail__place:last-child { transform: translateY(0.75rem) rotate(10deg); }
+
+/* La carte piochée laisse sa place vide : un contour en pointillés à sa taille. */
+.eventail__place--vide {
+    min-height: 9rem;
+    border: var(--bordure-1) dashed var(--couleur-trait);
+    border-radius: var(--rayon-2);
+}
+
+/* Échéance : heure limite en texte statique du serveur (C2, C3). */
+.echeance { font-size: var(--taille-3); color: var(--couleur-discret); }
+
+/* Cadran de C2 : dessin caché au lecteur d'écran, la légende en texte porte l'information (note de la spec #132, correction 7). */
+.echeance--cadran {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+}
+
+.echeance__cadran { flex: none; width: 3rem; height: 3rem; }
+.echeance__disque { fill: var(--couleur-fond-carte); stroke: var(--couleur-trait); stroke-width: var(--bordure-1); }
+
+/* Part restante : un cercle de rayon 8 tracé d'un trait de 16 remplit son secteur, coupé à la valeur pointillée écrite par le serveur. */
+.echeance--cadran .echeance__reste { fill: none; stroke: var(--couleur-accent-vif); stroke-width: 16; }
+
+/* Brique illustration : pictogramme de décor, texte de remplacement vide (cadrage § 9). */
+.illustration { width: 3.5rem; height: 3.5rem; }
+
+/* Libellé lu par le lecteur d'écran, invisible à l'écran (onglets en pictogrammes seuls). */
+.texte-masque {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* Texte entier dans la page, « … » ajouté à l'affichage quand il déborde : le lecteur d'écran lit tout (F1, cadrage § 9). */
@@ -151,42 +750,92 @@
     text-overflow: ellipsis;
 }
 
-/* Liste de liens et d'actions en ligne (F1) : chaque ligne est une cible de 44 px au moins (cadrage § 9). */
+/* Identité de F1 : le pseudo en très grand, coupé par « … » s'il déborde, l'identifiant dessous. */
+.identite__pseudo {
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-8);
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+.identite__identifiant { font-weight: var(--graisse-grasse); }
+
+/* Liste de liens et d'actions en ligne (F1) : chaque ligne est une cible de 44 px au moins (cadrage § 9), séparée par un filet, numérotée par un compteur (décor). */
 .liste-liens {
     margin: var(--espace-4) 0;
     padding: 0;
     list-style: none;
+    counter-reset: lien;
 }
 
-.liste-liens__lien,
-.zone-sensible__lien {
+.liste-liens > li { border-top: var(--bordure-1) solid var(--couleur-trait); }
+.liste-liens > li:last-child { border-bottom: var(--bordure-1) solid var(--couleur-trait); }
+
+.liste-liens__lien {
     display: flex;
-    align-items: center;
-    gap: var(--espace-1);
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--espace-1) var(--espace-2);
     min-height: 44px;
     width: 100%;
-    padding: 0;
+    padding: var(--espace-2) 0;
     border: 0;
     background: none;
-    color: var(--couleur-accent);
+    color: var(--couleur-texte);
     font: inherit;
+    font-weight: var(--graisse-grasse);
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
+}
+
+.liste-liens__lien:hover { text-decoration: underline; }
+
+/* Numéro du filet : décor, sans texte de remplacement pour le lecteur d'écran. */
+.liste-liens__lien::before {
+    counter-increment: lien;
+    content: counter(lien, decimal-leading-zero);
+    content: counter(lien, decimal-leading-zero) / "";
+    min-width: 1.5rem;
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-normale);
+    color: var(--couleur-accent);
 }
 
 /* profil__libelle : libellé de l'identifiant en tête de F1, hors de la liste de liens, au même ton que les précisions. */
 .liste-liens__precision,
-.profil__libelle { color: var(--couleur-discret); }
+.profil__libelle { color: var(--couleur-discret); font-weight: var(--graisse-normale); }
 
-/* Zone des actions destructrices, séparée du reste et sobre (F1, cadrage § 10). */
+/* Zone des actions irréversibles, séparée du reste par un filet et un grand écart (F1, cadrage § 10). Liens : bouton secondaire et bloc lien. */
 .zone-sensible {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-3);
     margin-top: var(--espace-5);
-    padding-top: var(--espace-3);
-    border-top: 1px solid var(--couleur-trait);
+    padding-top: var(--espace-4);
+    border-top: var(--bordure-1) solid var(--couleur-trait);
 }
 
-.zone-sensible__titre { font-size: 1rem; color: var(--couleur-discret); }
-.zone-sensible__lien--discret { font-size: 0.875rem; color: var(--couleur-discret); }
+.zone-sensible__titre {
+    flex-basis: 100%;
+    font-family: var(--police-titre);
+    font-weight: var(--graisse-noire);
+    font-size: var(--taille-5);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--couleur-accent);
+}
+
+/* Flèche manuscrite vers les actions : décor, sans texte de remplacement. */
+.zone-sensible__titre::after {
+    content: " ⤵";
+    content: " ⤵" / "";
+    font-family: var(--police-manuscrite);
+    color: var(--couleur-texte);
+}
 
 /* Flèche ← de l'en-tête (A2, A3, B1, B3, F1, F2) : zone de 44 × 44 px au moins (cadrage § 9). */
 .entete-ecran__retour {
@@ -196,4 +845,105 @@
     min-width: 44px;
     min-height: 44px;
     text-decoration: none;
+}
+
+/* Bloc d'événement : un titre en Anton, un texte, une seule action principale ; F2, F3 et G1 sur le fond de la page. */
+.bloc-evenement {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+}
+
+.bloc-evenement__titre {
+    font-family: var(--police-titre-evenement);
+    font-weight: var(--graisse-normale);
+    font-size: var(--taille-6);
+    line-height: 0.95;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    color: var(--couleur-accent);
+}
+
+/* Avertissement de F2 et F3 : l'action irréversible se lit avant le bouton, filet accent à gauche. */
+.bloc-evenement__avertissement {
+    padding-left: var(--espace-3);
+    border-left: var(--bordure-2) solid var(--couleur-accent);
+    font-weight: var(--graisse-demi);
+}
+
+.bloc-evenement__action { width: 100%; }
+.bloc-evenement__action-secondaire { align-self: center; }
+
+/* Gabarit « écran d'événement » (D1, D3, D5) : toute la page en fond accent, sans barre basse à réserver. */
+body:has(> :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous)) {
+    padding-bottom: var(--espace-3);
+    background: var(--couleur-accent);
+}
+
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: calc(100vh - 2 * var(--espace-3));
+    padding-top: var(--espace-5);
+    color: var(--couleur-texte-inverse);
+}
+
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__titre { font-size: var(--taille-7); color: var(--couleur-texte-inverse); }
+
+/* Sur fond accent, encre sur brique ne donne que 2,25:1 : le contour de focus passe en crème (note de la spec #132, correction 8). */
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) :focus-visible { outline-color: var(--couleur-focus-inverse); }
+
+/* Bouton principal inversé, poussé en bas de l'écran. */
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__action {
+    margin-top: auto;
+    border-color: var(--couleur-texte-inverse);
+    background: var(--couleur-texte-inverse);
+    color: var(--couleur-accent);
+}
+
+/* Étiquette datée de D1 : le texte vient du serveur. */
+.bloc-evenement__etiquette {
+    font-size: var(--taille-2);
+    font-weight: var(--graisse-demi);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--couleur-discret-inverse);
+}
+
+/* Rappel de D1 et D5 : la jauge entre deux filets. */
+.bloc-evenement__rappel {
+    padding-block: var(--espace-3);
+    border-block: var(--bordure-1) solid var(--couleur-texte-inverse);
+}
+
+/* Jauge sur fond accent : cœur plein orange (3,57:1, note de la spec #132), perdu en creux crème. */
+.jauge-pv--evenement .jauge-pv__coeur { width: 1.5rem; height: 1.5rem; stroke: none; }
+.jauge-pv--evenement .jauge-pv__coeur--perdu { stroke: var(--couleur-texte-inverse); }
+
+/* D1 : « −1 » géant (data-penalite, posé par le contrôleur depuis la constante) derrière le contenu et fil coupé sous le titre, décor sans contenu.
+   Les blocs de texte prennent le fond accent pour rester lisibles s'ils passent sur le chiffre (200 %). */
+.bloc-evenement--expire::before {
+    content: attr(data-penalite);
+    content: attr(data-penalite) / "";
+    position: absolute;
+    right: -0.1em;
+    bottom: -0.15em;
+    z-index: -1;
+    font-family: var(--police-titre-evenement);
+    font-size: min(30rem, 65vh);
+    line-height: 1;
+    color: var(--couleur-accent-vif);
+}
+
+.bloc-evenement--expire > :not(.bloc-evenement__action) { background: var(--couleur-accent); }
+
+.bloc-evenement--expire .bloc-evenement__titre::after {
+    content: "";
+    display: block;
+    height: 0.5rem;
+    margin: var(--espace-3) calc(-1 * var(--espace-3)) 0;
+    border-radius: var(--rayon-3);
+    background: linear-gradient(to right, var(--couleur-accent-vif) 0 45%, transparent 45% 55%, var(--couleur-accent-vif) 55%);
+    transform: rotate(-2deg);
 }

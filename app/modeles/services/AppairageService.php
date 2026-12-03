@@ -29,10 +29,10 @@ class AppairageService
         return $this->joueurs->trouverParId($id);
     }
 
-    // Pseudo du partenaire du joueur, ou null s'il n'a pas de duo : B1 (variante), B2 (attente) et F2 l'affichent.
-    public function pseudoPartenaire(Joueur $joueur): ?string
+    // Partenaire du joueur, ou null s'il n'a pas de duo : C1 montre son pseudo et ses PV, B1 (variante), B2 (attente), F1 à F3 son pseudo.
+    public function partenaire(Joueur $joueur): ?Joueur
     {
-        return $this->joueurs->trouverPartenaire($joueur)?->pseudo;
+        return $this->joueurs->trouverPartenaire($joueur);
     }
 
     // B1 — aiguillage de l'affichage. B1 vérifie la formation du duo à chaque chargement (cadrage § 8.5). Un duo formé pendant l'attente renvoie à B2,
@@ -45,7 +45,7 @@ class AppairageService
             if ($etape !== EtapeAcces::AccesAuJeu || !$lienRecu) {
                 return new AiguillageSalleAttente($etape, false, false, null, null);
             }
-            return new AiguillageSalleAttente(null, false, true, $this->pseudoPartenaire($joueur), null);
+            return new AiguillageSalleAttente(null, false, true, $this->partenaire($joueur)?->pseudo, null);
         }
         // Le premier affichage crée le code : une initialisation idempotente, pas une action du joueur (doc technique § 3.6).
         $joueur = $this->code($joueur, $maintenant);
@@ -72,7 +72,7 @@ class AppairageService
             return new PageOnboarding(EtapeAcces::AccesAuJeu, false, null, null, null, null);
         }
         if ($etapeAcces === EtapeAcces::Attente) {
-            return new PageOnboarding(null, true, $this->pseudoPartenaire($joueur), null, null, null);
+            return new PageOnboarding(null, true, $this->partenaire($joueur)?->pseudo, null, null, null);
         }
         $regles = Regles::toutes();
         // Étape absente ou invalide : première règle ; au-delà de la dernière : accueil.

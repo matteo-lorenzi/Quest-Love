@@ -7,11 +7,13 @@ class AccueilControleur
     private const RETOUR = 'retour_accueil';
 
     private JourneeService $journee;
+    private TirageService $tirage;
 
     // Le routeur passe la connexion et l'heure ; le contrôleur construit lui-même ses dépôts et services (ADR-0001).
     public function __construct(private PDO $pdo, private DateTimeImmutable $maintenant)
     {
         $this->journee = new JourneeService(new ParticipationDepot($pdo), new DuoDepot($pdo), new MissionDepot($pdo));
+        $this->tirage = new TirageService($pdo, $this->journee, new TirageDepot($pdo), new DefiDepot($pdo), new JoueurDepot($pdo), new MissionDepot($pdo));
     }
 
     // GET : l'état vient du service ; le contrôleur n'ajoute que le panneau de confirmation demandé par l'adresse.
@@ -36,14 +38,18 @@ class AccueilControleur
         Routeur::rediriger('accueil');
     }
 
-    // L'état vient du service ; $message (ou null) explique une réponse refusée.
+    // L'état vient du service ; $message (ou null) explique une réponse refusée. Le partenaire est lu en entier : sa colonne montre son pseudo et ses PV.
     private function rendre(Joueur $joueur, ?string $message): void
     {
         $etat = $this->journee->etatAccueil($joueur, $this->maintenant);
+        $partenaire = AppairageService::construire($this->pdo)->partenaire($joueur);
         Vue::rendre('c1-accueil', 'Accueil', [
             'etat' => $etat,
             'pseudo' => $joueur->pseudo,
-            'partenaire' => AppairageService::construire($this->pdo)->pseudoPartenaire($joueur),
+            'partenaire' => $partenaire?->pseudo,
+            'pv' => $joueur->pv,
+            'pvPartenaire' => $partenaire?->pv,
+            'defi' => $this->tirage->defiDuJour($joueur, $etat, $this->maintenant),
             'defiEnvoye' => $this->journee->statutDefiEnvoye($joueur, $this->maintenant),
             // Le panneau « pas aujourd'hui » s'ouvre par un lien, sans JavaScript (la CSP n'en permet aucun), et seulement tant que la question se pose.
             'confirmerNon' => $etat === EtatAccueil::Question && ($_GET['confirmer'] ?? null) === 'non',

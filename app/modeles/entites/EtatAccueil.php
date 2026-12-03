@@ -23,4 +23,10 @@ enum EtatAccueil
     case JourneeBlancheSansChoix;
     // Duo activé à 12 h ou après : pas de jeu aujourd'hui, le premier jour de jeu est demain (jusqu'à minuit).
     case PremierJourDemain;
+
+    // Modificateur de socle-c1 et de zone-action aux noms des trames : le nom du cas en kebab (ATirer → a-tirer), donc un nouveau cas reçoit sa classe sans retouche.
+    public function modificateur(): string
+    {
+        return strtolower(preg_replace('/(?<!^)[A-Z]/', '-$0', $this->name));
+    }
 }
