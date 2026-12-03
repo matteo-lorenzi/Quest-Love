@@ -51,3 +51,7 @@ graphify-out/
 03-conception/references/**/*.jpeg
 03-conception/references/**/*.webp
 03-conception/references/**/*.gif
+
+# Recette dans le navigateur : dépendances Node et captures (scripts/recette.sh)
+scripts/recette/node_modules/
+recette-sortie/
