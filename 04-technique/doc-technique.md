@@ -330,8 +330,8 @@ Manifeste des fichiers à produire. Chemins relatifs à `app/` sauf `sql/` et `t
 - [x] `noyau/Bdd.php`, `config/config.exemple.php` — connexion PDO et configuration
 - [x] `noyau/Securite.php` — jeton CSRF
 - [x] `noyau/Vue.php` — rendu et échappement de sortie
-- [x] `vues/gabarits/entete.php`, `pied.php`, `navigation.php` _(`navigation.php` avec les onglets Accueil et Profil)_
-- [ ] `public/styles/base.css`, `composants.css`, `ecrans.css` _(en cours : `base.css` et `composants.css` de C1 ; `ecrans.css` pas encore créé, le CSS est hors du périmètre de la spec #122)_
+- [x] `vues/gabarits/entete.php`, `pied.php`, `navigation.php` _(`navigation.php` en pictos : Accueil et Profil actifs, Gages et Historique indisponibles au lot 1)_
+- [x] `public/styles/base.css`, `composants.css`, `ecrans.css` _(design system reporté avec la spec #139, polices dans `public/polices/`, illustrations dans `public/medias/` ; recette des 28 cadres avec #145)_
 - [x] `sql/reinitialiser.php` — reconstruction d'une base locale en une commande (§ 6.3)
 - [x] `tests/` — tests PHPUnit de la couche modèle (§ 6.4)
 
@@ -367,7 +367,7 @@ Manifeste des fichiers à produire. Chemins relatifs à `app/` sauf `sql/` et `t
 
 **Événements et erreurs** _(B, sauf D3)_
 
-- [x] `vues/composants/bloc-evenement.php` _(sans illustration, `TODO(simplif)`)_
+- [x] `vues/composants/bloc-evenement.php` _(illustrations de D3, D5 et G1 avec la spec #139)_
 - [x] D1, D3, D5 `EvenementControleur` _(D5 livré avec #79)_
 - [x] G1 `ErreurControleur` — page introuvable et erreur serveur _(403, 404, 405 et 500, page seule avec son code HTTP, livrés avec la spec #122)_
 
