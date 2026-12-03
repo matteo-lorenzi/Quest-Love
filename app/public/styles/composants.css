@@ -381,9 +381,10 @@
     font-size: var(--taille-2);
 }
 
-/* Lien légal, lien alternatif d'un formulaire, pages légales : cible de 44 px de haut (cadrage § 9). */
+/* Lien légal, lien alternatif d'un formulaire, mention des conditions, pages légales : cible de 44 px de haut (cadrage § 9). */
 .presentation__liens-legaux a,
 .formulaire__lien-alternatif a,
+.formulaire__mention-conditions a,
 .texte-legal__pages a,
 .etape-onboarding__regles-completes,
 .etape-onboarding__quitter a,
@@ -604,7 +605,8 @@
 }
 
 .regle--fil { margin-block: 0; }
-.regle--fil .regle__titre { font-size: var(--taille-6); }
+/* Plafonné en vw : à 200 %, « partenaire » en --taille-6 dépasse la largeur de l'écran. */
+.regle--fil .regle__titre { font-size: min(var(--taille-6), 13vw); }
 
 .regle--fil .regle__texte {
     padding: var(--espace-3);
