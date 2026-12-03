@@ -880,6 +880,9 @@ body:has(> :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--
     background: var(--couleur-accent);
 }
 
+/* Le pied de l'horloge de démonstration passe aussi sur ce fond : encre sur brique n'y donne que 2,25:1. */
+body:has(> :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous)) .pied { color: var(--couleur-texte-inverse); }
+
 :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) {
     position: relative;
     isolation: isolate;

@@ -47,6 +47,20 @@ jobs:
       # Hôte 127.0.0.1 exigé par le garde-fou de sql/reinitialiser.php, qui refuse toute autre base que la base locale.
       - run: sed -e "s/'localhost'/'127.0.0.1'/" -e "s/CLE_SECRETE_TENTATIVES = \/\*secret(\*\/''/CLE_SECRETE_TENTATIVES = \/*secret(*\/'$(openssl rand -hex 32)'/" app/config/config.exemple.php > app/config/config.php
       - run: phpunit
+      # Recette dans le navigateur (cadrage § 9) sur la même base : le Chromium de la version de Playwright fixée dans scripts/recette/package.json, pour une recette reproductible.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: scripts/recette
+      - run: bash scripts/recette.sh
+        env:
+          RECETTE_NAVIGATEUR: chromium
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: recette-captures
+          path: recette-sortie/
 
   attribution:
     runs-on: ubuntu-latest

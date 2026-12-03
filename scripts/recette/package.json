@@ -1,0 +1,8 @@
+{
+  "name": "quest-love-recette",
+  "private": true,
+  "description": "Recette dans le navigateur des cadres du lot 1, lancée par scripts/recette.sh",
+  "dependencies": {
+    "playwright": "1.65.2"
+  }
+}
