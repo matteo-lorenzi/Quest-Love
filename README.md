@@ -194,6 +194,18 @@ Graphe : `graphify extract . --code-only` (résultat dans `graphify-out/`, non v
 
 Vérifications mécaniques du code, aussi lancées par la CI à chaque PR : `bash scripts/verifier.sh`. Après une installation, relancer VS Code pour qu'il voie le nouveau PATH.
 
+### Ouvrir l'application en local
+
+Dans Git Bash, à la racine du dépôt :
+
+1. Démarrer WAMP (icône verte) : il fournit MySQL. Une seule fois par clone : copier `app/config/config.exemple.php` en `app/config/config.php` et le remplir.
+2. `php sql/reinitialiser.php` : recharge la base avec le jeu de démonstration (à refaire pour rejouer un écran, une connexion consomme l'état de démonstration).
+3. `bash scripts/servir.sh` : sert l'application avec `php -S` et affiche l'adresse (premier port libre à partir de 8765, par exemple `http://localhost:8765/`).
+4. Ouvrir cette adresse et se connecter avec un compte de démonstration, par exemple `lea` (duo formé, mène à l'accueil). Mot de passe commun : `Quest-Love-demo-2026!`. Les autres comptes et leur rôle : commentaires de `sql/demonstration.sql`.
+5. `bash scripts/servir.sh arret` pour arrêter le serveur.
+
+Autre moment de la journée : `bash scripts/servir.sh --decalage '+14 hours'`. Si `php` est introuvable, préfixer le PATH : `export PATH="/c/wamp64/bin/php/php8.2.36:$PATH"`. Procédure de vérification d'un écran : [`docs/agents/verifier-un-ecran.md`](docs/agents/verifier-un-ecran.md).
+
 ## Convention de nommage
 
 - Noms de fichiers en minuscules, mots séparés par des tirets, **sans accent ni espace** (les accents cassent l'encodage entre systèmes ; ils restent obligatoires dans le contenu des documents).
