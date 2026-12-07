@@ -23,6 +23,7 @@ L'appelant te donne : le numéro du ticket, le résultat de `bash scripts/verifi
    - **Heure** : `$maintenant` reçu en paramètre, aucune lecture d'horloge ailleurs que dans `index.php`.
    - **Tests** : un seam de la couche modèle touché a son test ; les tests citent l'écran et le parcours.
    - **Ticket** : chaque critère d'acceptation est couvert par le diff, ou son absence est justifiée dans la note de spec.
+   - **Renvois au cadrage** : une règle reprise du cadrage cite sa section du cadrage (« cadrage § 9 »), pas une section de la doc technique qui la reformule (AGENTS.md).
 
 ## Rapport
 
