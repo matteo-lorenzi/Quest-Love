@@ -21,7 +21,7 @@ Rappels courts. La règle fait foi dans `04-technique/doc-technique.md` (§ 2.4,
 ## Formulaires et JavaScript
 
 - Tout formulaire `POST` porte le champ caché `jeton`. Un `GET` ne fait jamais d'écriture : un lien suffit pour lire.
-- L'écran doit fonctionner sans JavaScript : cartes en liens, confirmation en formulaire. Le script n'ajoute que l'animation, et rien sous `prefers-reduced-motion` (§ 4.3).
+- L'écran doit fonctionner sans JavaScript : cartes en liens, confirmation en formulaire. Le script n'ajoute que du confort (animation, bouton œil des mots de passe), et aucune animation sous `prefers-reduced-motion` (§ 4.3).
 
 ## HTML et accessibilité
 

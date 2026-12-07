@@ -76,7 +76,7 @@ Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/M2/app/`). S
   - `index.php` — contrôleur frontal : amorce, routage, rendu
   - `styles/` — `base.css`, `composants.css`, `ecrans.css`
   - `polices/` — les quatre polices du design system en WOFF2 et leur licence (`LICENCE.md`), servies par l'application (cadrage § 10)
-  - `scripts/` — `eventail.js`, `echeance.js`
+  - `scripts/` — `eventail.js`, `echeance.js`, `mot-de-passe.js`
   - `medias/` — pictogrammes (brique `illustration`, SVG exportés de Figma, première ligne en commentaire XML) et avatars générés
 - **`app/noyau/`** — mécanique commune, sans règle du jeu
   - `amorce.php` — autoloader, fuseau, session, jeton CSRF, connexion PDO
@@ -285,7 +285,7 @@ Les quatre composants isolés au zonage Figma, et les briques portées par plusi
 
 ### 4.3 JavaScript du lot 1
 
-Deux fichiers, sans dépendance. L'application reste utilisable sans eux.
+Trois fichiers, sans dépendance. L'application reste utilisable sans eux.
 
 - **`eventail.js`** — anime les trois cartes face cachée. Toucher une carte la sort du lot et la révèle ; toucher une autre carte remplace la première.
   - **Sans JavaScript** : les trois cartes sont trois boutons de formulaire empilés ; le choix passe par un `POST`.
@@ -295,6 +295,10 @@ Deux fichiers, sans dépendance. L'application reste utilisable sans eux.
   - La zone n'est pas une région dynamique : pas d'annonce répétée aux technologies d'assistance.
   - Mise à jour au changement de minute, jamais à la seconde ; à zéro, texte figé sans rechargement (le rattrapage est serveur). Seulement sur C3 en cours.
   - **Mouvement réduit** : le script ne fait rien, le texte du serveur reste.
+- **`mot-de-passe.js`** — bouton œil dans les champs mot de passe de A2 et A3 : un toucher affiche la saisie, un second la masque.
+  - Vrai bouton (`type="button"`) au nom qui change (« Afficher le mot de passe » / « Masquer le mot de passe »), `aria-pressed`, dessin `aria-hidden`, cible de 44 px (§ 4.4).
+  - Le champ repasse en masqué à l'envoi du formulaire : un champ texte resterait en clair dans l'historique de saisie du navigateur. Son `autocomplete` ne change pas.
+  - **Sans JavaScript** : pas de bouton, le champ reste masqué. F5 (lot 3) reprendra le même script.
 
 ### 4.4 Accessibilité
 

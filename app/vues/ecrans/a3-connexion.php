@@ -65,3 +65,5 @@ $decrit = fn (string $champ) => isset($erreurs[$champ]) ? "erreur-$champ" : ($me
 
     <p class="connexion__inscription formulaire__lien-alternatif"><a href="index.php?ecran=inscription">Pas encore de compte ? Créer un compte</a></p>
 </main>
+<?php // Étape 6.6 — script d'amélioration en fin de corps : sans lui, pas de bouton œil, le champ reste masqué et le formulaire marche (doc technique § 4.3). ?>
+<script src="scripts/mot-de-passe.js" defer></script>

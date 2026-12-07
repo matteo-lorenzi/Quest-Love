@@ -105,3 +105,4 @@ $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot d
 
     <p class="inscription__connexion formulaire__lien-alternatif"><a href="index.php?ecran=connexion">Déjà un compte ? Se connecter</a></p>
 </main>
+<script src="scripts/mot-de-passe.js" defer></script>
