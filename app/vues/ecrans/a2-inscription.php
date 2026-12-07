@@ -32,15 +32,21 @@ $messages = [
     ],
 ];
 
-// Règles rappelées en texte sous chaque champ, toujours affichées (cadrage § 6.6). La CNIL demande d'informer du refus des mots de passe courants.
+// Une ligne courte sous chaque champ ; le détail des règles (cadrage § 6.6) n'est nommé que par les erreurs. L'identifiant garde « jamais montré » : c'est ce qui le distingue du pseudo.
 $regles = [
-    'identifiant' => "Il sert à te connecter et ne s'affiche jamais à ton partenaire. De $longueurMin à " . CompteService::IDENTIFIANT_MAX
-        . ' caractères : lettres (accents acceptés), chiffres, tiret, tiret bas et point, sans espace.',
-    'pseudo' => 'Le nom que ton partenaire verra : prénom ou surnom, de 1 à ' . CompteService::PSEUDO_MAX
-        . ' caractères. Plusieurs joueurs peuvent porter le même.',
-    'mdp' => 'De ' . CompteService::MDP_MIN . ' à ' . CompteService::MDP_MAX . ' caractères, avec au moins une majuscule, une minuscule, un chiffre'
-        . " et un caractère spécial (une espace au milieu compte). Pas d'espace au début ni à la fin, ni ton identifiant ni ton pseudo."
-        . ' Les mots de passe les plus courants sont refusés. Le copier-coller est permis.',
+    'identifiant' => "Pour te connecter. Jamais montré à ton partenaire. $longueurMin à " . CompteService::IDENTIFIANT_MAX . ' caractères, sans espace.',
+    'pseudo' => 'Ce que ton partenaire verra : ton prénom ou un surnom.',
+    // Le joueur est informé du refus des mots de passe courants (cadrage § 6.6) : cette ligne ne se replie jamais.
+    'mdp' => 'Les mots de passe trop courants, ou qui contiennent ton identifiant ou ton pseudo, sont refusés.',
+];
+
+// Critères du mot de passe (glossaire), vérifiables en tapant : le reste des règles ne se vérifie qu'à l'envoi.
+$criteres = [
+    CompteService::MDP_MIN . ' à ' . CompteService::MDP_MAX . ' caractères',
+    'une majuscule',
+    'une minuscule',
+    'un chiffre',
+    'un caractère spécial',
 ];
 
 $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot de passe'];
@@ -66,8 +72,14 @@ $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot d
             <?php $codes = $erreurs[$champ] ?? [] ?>
             <div class="formulaire__champ champ">
                 <label for="<?= $champ ?>"><?= $libelle ?></label>
-                <?php // La règle est décrite avant l'erreur : elle reste vraie quand l'erreur disparaît. ?>
-                <p class="formulaire__regle" id="regle-<?= $champ ?>"><?= e($regles[$champ]) ?></p>
+                <?php if ($champ === 'mdp'): ?>
+                    <?php // Seule indication au-dessus d'un champ : sur mobile, le clavier masque ce qui est sous le champ actif, au moment où les critères servent. ?>
+                    <ul class="formulaire__criteres" id="criteres-mdp">
+                        <?php foreach ($criteres as $critere): ?>
+                            <li class="formulaire__critere"><?= e($critere) ?></li>
+                        <?php endforeach ?>
+                    </ul>
+                <?php endif ?>
                 <?php // autocomplete : un gestionnaire de mots de passe propose et enregistre le compte (WCAG 1.3.5 et 3.3.8). ?>
                 <input
                     id="<?= $champ ?>" name="<?= $champ ?>" required
@@ -81,9 +93,11 @@ $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot d
                         <?php // Pas de maxlength : un collage trop long serait coupé en silence et le joueur enregistrerait un autre mot de passe que le sien. Le service signale la longueur. ?>
                         type="password" autocomplete="new-password"
                     <?php endif ?>
-                    aria-describedby="regle-<?= $champ ?><?= $codes ? " erreur-$champ" : '' ?>"
+                    aria-describedby="<?= $champ === 'mdp' ? 'criteres-mdp ' : '' ?>regle-<?= $champ ?><?= $codes ? " erreur-$champ" : '' ?>"
                     <?php if ($codes): ?>aria-invalid="true"<?php endif ?>
                 >
+                <?php // La règle est décrite avant l'erreur : elle reste vraie quand l'erreur disparaît. ?>
+                <p class="formulaire__regle" id="regle-<?= $champ ?>"><?= e($regles[$champ]) ?></p>
                 <?php if ($codes): ?>
                     <ul class="formulaire__erreurs zone-erreur" id="erreur-<?= $champ ?>">
                         <?php foreach ($codes as $code): ?>

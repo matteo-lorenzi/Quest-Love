@@ -13,6 +13,7 @@ Les tests ne couvrent que la couche modèle (doc technique § 6.4) : un écran l
 
 Pièges :
 - Le MCP `playwright` lance Chrome : sur un poste sans Chrome, il échoue (« chrome.exe not found »). Installer Chrome plutôt que de changer de navigateur.
+- « Browser is already in use » : une autre session tient le navigateur du MCP. Écrire un script Node dans le dossier temporaire et le lancer depuis `scripts/recette` avec `NODE_PATH=./node_modules node <script>` (`chromium.launch({ channel: 'chrome' })`, `newContext` avec `javaScriptEnabled` pour la vérification sans JavaScript).
 - `servir.sh --decalage` décale l'horloge du serveur (pied « horloge de démonstration active ») ; `echeance.js` recalcule le compte à rebours de C2 avec l'heure du navigateur, il ne reflète donc pas le décalage. Une heure fixe s'écrit aussi : `--decalage '09:00'` (c'est ce que fait la recette).
 - Après une modification de `config.php`, attendre 2 s (`opcache.revalidate_freq`).
 - Si `tester.sh` ne démarre pas MySQL (le service `wampmysqld64` échoue), lancer `mysqld` à la main depuis `C:\wamp64\bin\mysql\<version>` avec son `my.ini`, et l'arrêter à la fin comme le serveur web.

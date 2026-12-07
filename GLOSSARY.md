@@ -72,6 +72,10 @@ _Éviter_ : variante invitation, page d'invitation
 Unité de longueur des règles des comptes : un point de code Unicode, compté après normalisation NFC. Un « é » vaut un caractère, qu'il soit saisi d'un bloc ou en deux temps (lettre puis accent).
 _Éviter_ : lettre, symbole
 
+**Critère du mot de passe** :
+Exigence que le joueur peut vérifier seul en tapant : longueur, majuscule, minuscule, chiffre, caractère spécial. Les autres règles des comptes (par exemple mot de passe courant, identifiant ou pseudo contenu, espace au début ou à la fin) ne se vérifient qu'à l'envoi.
+_Éviter_ : règle (réservé aux règles du jeu et à l'ensemble des règles des comptes), condition
+
 **Mot de passe courant** :
 Mot de passe qui figure dans la liste des plus fréquents, issue de fuites publiques. Refusé à l'inscription même s'il respecte toutes les autres règles. La comparaison ignore majuscules et accents.
 _Éviter_ : mot de passe faible, liste noire

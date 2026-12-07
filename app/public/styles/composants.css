@@ -395,7 +395,7 @@
     color: var(--couleur-texte);
 }
 
-/* Formulaire (A2, A3, B1) : champ cerné en pilule, règle et erreur en texte sous le champ. */
+/* Formulaire (A2, A3, B1) : champ cerné en pilule, règle et erreur en texte sous le champ ; critères du mot de passe au-dessus (A2). */
 .formulaire {
     display: flex;
     flex-direction: column;
@@ -408,6 +408,24 @@
 .formulaire__mention-conditions { font-size: var(--taille-2); color: var(--couleur-discret); }
 
 .formulaire__action { width: 100%; }
+
+/* Critères du mot de passe (A2) : en ligne, séparés par des barres obliques, au-dessus du champ, au lieu d'une liste de cinq lignes. */
+.formulaire__criteres {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--taille-2);
+    color: var(--couleur-discret);
+}
+
+/* Un critère n'est jamais coupé : le retour à la ligne se fait entre deux critères, la barre restant en fin de ligne. */
+.formulaire__critere {
+    display: inline;
+    white-space: nowrap;
+}
+
+/* Barre décorative : texte de remplacement vide, le lecteur d'écran ne lit que les critères. */
+.formulaire__critere:not(:last-child)::after { content: " /" / ""; }
 
 .champ {
     display: flex;
