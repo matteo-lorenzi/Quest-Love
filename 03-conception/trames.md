@@ -31,7 +31,7 @@ Puis ses **emplacements propres**, en tableau : nom (élément BEM et calque Fig
 
 - **Rôle** : nomme l'écran et, s'il le faut, ramène à l'écran d'origine.
 - **Écrans** : A2, A3, A4, B1, B3, C1, C2, C3, F1, F2, F3.
-- **États et variantes** : avec retour (défaut) ; \`--sans-retour\` (C1, F1 avec duo : « En-tête (onglet, sans retour) »).
+- **États et variantes** : avec retour (défaut) ; \`--sans-retour\` (C1, F1 avec duo : « En-tête (onglet, sans retour) » ; A2 et A3 depuis le 07/12, cadrage § 16 : le lien alternatif remplace la flèche).
 - **Code actuel** : bloc \`entete-ecran\`.
 
 | Emplacement | Rôle | O/F | Max | Exemple |

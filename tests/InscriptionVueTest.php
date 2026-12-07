@@ -44,6 +44,16 @@ class InscriptionVueTest extends TestCase
         $this->assertStringContainsString('formulaire__lien-alternatif', $html);
     }
 
+    // A2, parcours 1 : en-tête sans flèche retour, le lien alternatif mène à A3 (cadrage § 16, décision du 07/12).
+    public function testEnTeteSansRetour(): void
+    {
+        $html = $this->rendre([]);
+
+        $this->assertStringContainsString('<header class="entete-ecran entete-ecran--sans-retour">', $html);
+        $this->assertStringNotContainsString('entete-ecran__retour', $html);
+        $this->assertStringContainsString('href="index.php?ecran=connexion"', $html);
+    }
+
     // Une chaîne restée en session au lieu d'un cas ne plante pas la vue : message du même nom, ou repli.
     public function testUneChaineEnSessionNePlantePas(): void
     {

@@ -15,8 +15,8 @@
 |---|---|---|---|---|
 | A1 | Accueil public | \`presentation\` | 1 | ✅ |
 | A1 | Accueil public · variante : invitation reçue (note sous le cadre A1, pas de cadre dédié) | \`presentation\` | 1 | ✅ |
-| A2 | Inscription (retour vers A1 · invitation si code reçu, code conservé) | \`entete-ecran\`, \`formulaire\` | 1 | ✅ |
-| A3 | Connexion (délai après 5 échecs, code conservé) | \`entete-ecran\`, \`formulaire\` | 1 | ✅ |
+| A2 | Inscription (sans flèche retour depuis le 07/12 : lien vers A3, retour vers A1 par le navigateur ; code conservé) | \`entete-ecran\`, \`formulaire\` | 1 | ✅ |
+| A3 | Connexion (délai après 5 échecs, code conservé ; sans flèche retour depuis le 07/12 : lien vers A2) | \`entete-ecran\`, \`formulaire\` | 1 | ✅ |
 | A4 | Pages légales (gabarit unique) | \`entete-ecran\`, \`texte-legal\` | 1 | ✅ |
 | B1 | Salle d'attente (flèche ← vers F1 ; erreurs : propre code, expiré (60 min) ou régénéré, délai) | \`entete-ecran\`, \`message-attente\`, \`code-invitation\`, \`formulaire\` | 1 | ✅ |
 | B1 | Salle d'attente · cas : déjà en duo (flèche ← vers C1) | \`entete-ecran\`, \`message-attente\`, \`carte-duo\` | 1 | ✅ |

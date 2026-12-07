@@ -3,7 +3,9 @@
 > Source unique de vérité du projet. Tient lieu de cahier des charges : il est daté, versionné et figurera en annexe du dossier.
 > Toute modification de règle est reportée ici **avant** d'être codée. Toute évolution après la validation du schéma (S8) part en lot 4.
 >
-> **Version 2.19 — 1er décembre 2026.** Intercale la refonte graphique entre le lot 1 et le lot 2, en deux phases, Figma puis CSS ; elle reprend la finition graphique du lot 3, où restent les avatars graphiques (§ 11) ; la phase CSS se termine avant le gel du code du dimanche 13 décembre, le lot 2 ne passe qu'ensuite (§ 12) ; consigne la décision du 01/12 (§ 16, [`remarques-jury.md`](remarques-jury.md)).
+> **Version 2.20 — 7 décembre 2026.** Retire la flèche retour d'A2 et A3 : on passe de l'un à l'autre par leur lien alternatif, et le retour vers A1 se fait par le navigateur ; consigne aussi les règles des champs d'A2 raccourcies, le détail n'étant nommé que par les erreurs (§ 6.6 inchangé) ; décisions du 07/12, qui remplacent le retour vers A1 du 16/09 (§ 16).
+>
+> La V2.19 (1er décembre 2026) : intercale la refonte graphique entre le lot 1 et le lot 2, en deux phases, Figma puis CSS ; elle reprend la finition graphique du lot 3, où restent les avatars graphiques (§ 11) ; la phase CSS se termine avant le gel du code du dimanche 13 décembre, le lot 2 ne passe qu'ensuite (§ 12) ; consigne la décision du 01/12 (§ 16, [`remarques-jury.md`](remarques-jury.md)).
 >
 > La V2.18 (18 novembre 2026) : retire le défi aléatoire : si les deux joueurs ont dit oui mais que l'un n'a pas choisi avant 12 h, la journée est blanche pour les deux, sans mission ni perte de PV (§ 4.2) ; la révélation n'a lieu qu'aux deux choix (§ 4.2) ; la mission non révélée à 12 h passe au statut `annule`, son défi pouvant être reproposé dès le lendemain (§ 4.6), et la colonne `origine` disparaît de `mission` (§ 7) ; l'écran D2 est retiré (§ 6.5, § 8.3, § 8.5) ; le risque du joueur qui évite la pénalité doublée couvre le choix non fait (§ 4.2, § 13) ; consigne les décisions du 18/11 (§ 16).
 >
@@ -627,7 +629,7 @@ L'application entrera au portfolio, indépendamment de sa survie fonctionnelle. 
 
 **Tranchées le 15/09** : 4 (A1, A2), 6 (A4 et voix), 8 (adresse électronique), 9 (sort des comptes), 16 (0 PV au lot 1), 17 (frontière A / B).
 
-**Tranchées le 16/09** : action « reposer la carte » supprimée ; aucune mention de contestabilité côté destinataire ; régénération du code en B1 ; sortie de la salle d'attente vers le profil ; retour d'A2 et A3 vers A1 · invitation si un code a été reçu ; inscription avec code valide vers B2, sinon B1 avec message d'erreur (remplacé le 06/11 : voir ci-dessous) ; mode démo supprimé ; joueur déjà en duo : connexion vers C1, variante « déjà en duo » de la salle d'attente.
+**Tranchées le 16/09** : action « reposer la carte » supprimée ; aucune mention de contestabilité côté destinataire ; régénération du code en B1 ; sortie de la salle d'attente vers le profil ; retour d'A2 et A3 vers A1 · invitation si un code a été reçu (remplacé le 07/12 : voir ci-dessous) ; inscription avec code valide vers B2, sinon B1 avec message d'erreur (remplacé le 06/11 : voir ci-dessous) ; mode démo supprimé ; joueur déjà en duo : connexion vers C1, variante « déjà en duo » de la salle d'attente.
 
 **Tranchées le 14/10** : délai de 15 minutes après 5 échecs en 15 minutes, compté par pseudo et par session ; règles du mot de passe (CNIL, niveau le plus exigeant) et du pseudo (§ 6.6) ; vocabulaire du modèle de données aligné sur le glossaire (§ 7) ; architecture MVC à contrôleur frontal, sans framework (ADR-0001) ; simulation du temps par décalage d'horloge réglé côté serveur (description technique § 3.8) ; rétroplanning indicatif, démarrage du code autorisé, checkpoints réguliers avec l'encadrant (§ 12, décision ouverte n° 18 close) ; arbitrage A3 clos, aucune notification au lot 1, courriel en lot 4 (§ 6.5, décisions ouvertes n° 5 et 14 closes).
 
@@ -644,6 +646,8 @@ L'application entrera au portfolio, indépendamment de sa survie fonctionnelle. 
 **Tranchées le 18/11** (préparation de la journée de jeu, #55) : les deux joueurs ont dit oui mais pas les deux choisi avant 12 h, journée blanche pour les deux, sans mission ni perte de PV, même si l'un a choisi (§ 4.2) ; révélation aux deux choix seulement, sans repli à 12 h (§ 4.2) ; statut `annule` de `mission`, terminal, posé à 12 h sur une mission non révélée, sans effet sur les PV ni sur l'exclusion des tirages (§ 4.6, § 7) ; colonne `origine` retirée de `mission` (§ 7) ; écran D2 retiré, variante « un des deux n'a pas choisi » ajoutée à C1 « aucun jeu » (§ 6.5, § 8.3) ; le risque d'esquive de la pénalité doublée couvre le choix non fait (§ 4.2, § 13) ; le défi d'une mission annulée peut revenir dès le lendemain, hors règle des 3 jours (§ 4.6). Remplace le défi aléatoire, la privation de son choix et l'origine de mission du 15/09.
 
 **Tranchées le 01/12** (séance de conception, spec #132) : refonte graphique intercalée entre le lot 1 et le lot 2, en deux phases, Figma puis CSS ; elle reprend la finition graphique du lot 3, les avatars graphiques restent au lot 3 et les initiales du lot 1 sont gardées (§ 11) ; phase CSS terminée avant le gel du code, lot 2 ensuite seulement (§ 12). Écarté : « lot A » et « lot B », « A » et « B » nommant déjà le périmètre A et les colonnes de l'accueil (glossaire).
+
+**Tranchées le 07/12** (#152, #156) : A2 et A3 sans flèche retour ; « Déjà un compte ? » et « Pas encore de compte ? » font passer de l'un à l'autre, le retour vers A1 passe par le navigateur. A1 ne propose que le choix entre A2 et A3, et le code d'invitation reçu est déjà rappelé en tête d'A2 et d'A3 : rien d'utile ne se perd. Remplace le retour d'A2 et A3 vers A1 du 16/09. Sur A2, les règles des champs sont raccourcies en une ligne sous le champ, les critères du mot de passe au-dessus du sien, le détail n'étant nommé que par les erreurs (§ 6.6 inchangé, information sur les mots de passe courants maintenue).
 
 ## 17. Note de fusion
 
@@ -675,7 +679,7 @@ Salle d'attente (§ 8.5) : compte obligatoire, code régénérable par lien disc
 
 ### Version 2.5 — 16 septembre 2026
 
-Mode démo supprimé du lot 1 (§ 6.4, § 11) : temps de démonstration trop court pour justifier son développement. Le jeu de données reproductible est conservé ; la mitigation du risque « démo impossible » s'appuie désormais sur lui et sur la vidéo du parcours (§ 13). Parcours d'arrivée : retours d'A2 et A3 vers A1 · invitation si code reçu ; inscription avec code valide vers B2, sinon B1 avec message d'erreur (remplacé en V2.14 par la saisie manuelle du code, puis en V2.15 par le verrou d'onboarding).
+Mode démo supprimé du lot 1 (§ 6.4, § 11) : temps de démonstration trop court pour justifier son développement. Le jeu de données reproductible est conservé ; la mitigation du risque « démo impossible » s'appuie désormais sur lui et sur la vidéo du parcours (§ 13). Parcours d'arrivée : retours d'A2 et A3 vers A1 · invitation si code reçu (remplacé en V2.20) ; inscription avec code valide vers B2, sinon B1 avec message d'erreur (remplacé en V2.14 par la saisie manuelle du code, puis en V2.15 par le verrou d'onboarding).
 
 ### Version 2.6 — 16 septembre 2026
 
