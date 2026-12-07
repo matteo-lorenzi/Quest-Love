@@ -7,21 +7,21 @@
 
 ## Prochaine action
 
-Mettre l'application en ligne sur le serveur de l'université.
+Écrire les textes définitifs de l'interface.
 
 ## Fait
 
 - Le jeu de base fonctionne de bout en bout : inscription, formation du duo, défi du jour, profil.
+- L'application est en ligne sur le serveur de l'université, connexion vérifiée.
 - Le nouveau design est appliqué à tous les écrans.
 - La bibliothèque de défis est prête.
 
 ## Cette semaine (avant le gel)
 
-1. Mettre en ligne.
-2. Écrire les textes définitifs de l'interface.
-3. Compléter les mentions légales.
-4. Tester l'accessibilité et la démo sur deux téléphones.
-5. Faire les captures, la vidéo et les sauvegardes.
+1. Écrire les textes définitifs de l'interface.
+2. Compléter les mentions légales.
+3. Tester l'accessibilité et la démo sur deux téléphones.
+4. Faire les captures, la vidéo et les sauvegardes.
 
 ## Avant le rendu et la soutenance
 

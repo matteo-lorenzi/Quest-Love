@@ -35,7 +35,7 @@ Pitch :
 >
 > Drôle, quotidien, jamais intime. Un duo fermé, pas de conversation, pas de score : juste ce qu'il faut de hasard pour n'avoir rien à négocier.
 
-Application : `https://azrael.sha.univ-poitiers.fr/~mlorenzi/quest-love/public/`
+Application : `https://azrael.sha.univ-poitiers.fr/~mlorenzi/M2/app/public/`
 
 Code source : `https://azrael.sha.univ-poitiers.fr/~mlorenzi/debug.php`
 
@@ -48,7 +48,7 @@ Code source : `https://azrael.sha.univ-poitiers.fr/~mlorenzi/debug.php`
 | MariaDB 10, moteur InnoDB | Transactions et verrous disponibles ; schéma validé avant implémentation (S8) |
 | Aucune tâche planifiée | Expiration, révélation et annulation à 12 h calculées au chargement de page (§ 3.2) |
 | Pas de gestionnaire de dépendances | Aucune bibliothèque tierce, ni côté serveur ni côté client ; l'outil de test reste hors de `app/` et hors du dépôt (§ 6.4) |
-| `.htaccess` pris en compte (courriel du 12/10) | Racine servie non modifiable : dossiers internes fermés par `.htaccess`, application jointe par `quest-love/public/` (§ 6.1) |
+| `.htaccess` pris en compte (courriel du 12/10) | Racine servie non modifiable : dossiers internes fermés par `.htaccess`, application jointe par `M2/app/public/` (§ 6.1) |
 | Pas d'accès SSH, seulement SFTP (courriel du 12/10) | Déploiement par SFTP ; tests et réinitialisation des bases exécutés en local (§ 6.3, § 6.4) |
 | `debug.php` déposé à la racine | Consultation du code source par le jury, dès S2 |
 
@@ -70,7 +70,7 @@ MVC à contrôleur frontal : un seul fichier public reçoit toutes les requêtes
 
 ### 2.1 Arborescence
 
-Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/quest-love/`). Seul `app/public/` est joignable par une URL.
+Le code vit dans `app/`, seul dossier copié sur Azrael (`~mlorenzi/M2/app/`). Seul `app/public/` est joignable par une URL.
 
 - **`app/public/`** — racine web
   - `index.php` — contrôleur frontal : amorce, routage, rendu
@@ -374,7 +374,7 @@ Manifeste des fichiers à produire. Chemins relatifs à `app/` sauf `sql/` et `t
 **Exploitation** _(commun)_
 
 - [x] `sql/demonstration.sql` — jeu de données reproductible (§ 6.5) _(attente de B2, D3 à la connexion et historique de Léa et Tom ajoutés avec la spec #122 ; un écran ajouté plus tard y ajoute son groupe)_
-- [ ] `debug.php` déposé à la racine du dossier Azrael _(au binôme : ticket #128, mise en ligne sur Azrael)_
+- [x] `debug.php` déposé à la racine du dossier Azrael _(mise en ligne du lot 1 le 07/12, #128)_
 
 ### 5.2 Lot 2 — gamification
 
@@ -401,8 +401,8 @@ Non développé. Pistes en § 7, à reprendre en recul réflexif.
 
 ### 6.1 Installation
 
-1. Copier le dossier `app/` dans `~mlorenzi/quest-love/` sur Azrael, par SFTP : le compte n'a pas d'accès SSH (courriel de l'enseignant du 12/10). Aucune installation de dépendances. `sql/` et `tests/` ne sont pas copiés.
-2. Faire de `app/public/` la racine servie ; à défaut (cas d'Azrael), chaque dossier interne d'`app/` porte un `.htaccess` `Require all denied` et l'application se joint par `quest-love/public/` (ADR-0001). Les `.htaccess` sont pris en compte sur Azrael (même courriel).
+1. Copier le dossier `app/` dans `~mlorenzi/M2/app/` sur Azrael, par SFTP : le compte n'a pas d'accès SSH (courriel de l'enseignant du 12/10). Aucune installation de dépendances. `sql/` et `tests/` ne sont pas copiés.
+2. Faire de `app/public/` la racine servie ; à défaut (cas d'Azrael), chaque dossier interne d'`app/` porte un `.htaccess` `Require all denied` et l'application se joint par `M2/app/public/` (ADR-0001). Les `.htaccess` sont pris en compte sur Azrael (même courriel).
 3. Créer la base, puis charger `schema.sql` et `defis.sql` (§ 6.3), par l'onglet Importer de phpMyAdmin. Sur Azrael : base `weuxNN_XXX_quest_love` (`utf8mb4_unicode_ci`), distincte des autres bases du compte. **Ne jamais y charger `demonstration.sql`** : ses comptes de démonstration y deviendraient des comptes réels.
 4. Copier `config/config.exemple.php` en `config/config.php` et y renseigner les identifiants de base ; laisser `HORLOGE_DECALAGE` vide (§ 3.8). Ce fichier n'est jamais versionné et ne se dépose pas depuis le dépôt local, dont le `config.php` vise WAMP : le créer à part, puis le déposer dans `config/`. Sur Azrael, la base écoute sur `localhost:3307` : `BDD_HOTE = '127.0.0.1;port=3307'`. Le compte `weuxNN_XXX` est le seul fourni et phpMyAdmin n'y permet pas de créer d'utilisateur : l'application s'y connecte avec ces droits étendus. En local, créer un utilisateur à droits limités (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, pas de `DROP`) plutôt que `root` sans mot de passe. Garder les marqueurs `/*secret(*/…/*)*/` autour de `BDD_UTILISATEUR` et `BDD_MOT_DE_PASSE`, valeur et marqueurs sur une même ligne : `debug.php` lit `config.php` côté serveur, malgré le `.htaccess` de `config/`, et n'affiche alors que « …secret… ». Renseigner aussi `CLE_SECRETE_TENTATIVES`, entre les mêmes marqueurs, avec une valeur propre à Azrael, tirée en local par `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"` (le compte n'a pas de ligne de commande) : clé des empreintes HMAC de la table `tentative` (§ 3.7, modèle de données § 2). Vide ou absente, la première tentative de connexion échoue au lieu de hacher sans secret ; la changer ne fait que remettre à zéro les compteurs en cours.
 5. Déposer `debug.php` à la racine du dossier.

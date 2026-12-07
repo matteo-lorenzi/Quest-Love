@@ -83,7 +83,7 @@ Repli sans diagramme (même contenu) :
 | Lot | Statut | Écrans faits | Écrans à faire |
 |---|---|---|---|
 | Socle | Fait | Noyau MVC, routeur, horloge, garde-fous CI | — |
-| 1 — Duo et défi du jour | En cours, 15 sur 17 | A2, A3, B1, B2, B3, C1, C2, C3, D1, D3, D5, F1, F2, F3, G1 | A1, A4 |
+| 1 — Duo et défi du jour | Fait, en ligne sur Azrael depuis le 07/12 | A1, A2, A3, A4, B1, B2, B3, C1, C2, C3, D1, D3, D5, F1, F2, F3, G1 | — |
 | 2 — Gamification | Conditionnel | — | C3+, D1+, D4, D5+, D6, D7, E1, E2, E3, E4 |
 | 3 — Confort | À faire | — | Catégories, statistiques (F4), changement de mot de passe et de pseudo (F5), avatars |
 | 4 — Perspectives | Non développé | — | Défis personnalisés, preuve photo, courriel, web push, récupération de compte |
@@ -94,10 +94,11 @@ Repli sans diagramme (même contenu) :
 |---|---|---|
 | Validation de la conception fonctionnelle | 07/10 | Fait |
 | Maquettes du lot 1 (Figma, 28 cadres) | S5 | Fait |
-| Feuille de style (`base.css`, `composants.css`, `ecrans.css`) | S6 | En cours : `base.css` et `composants.css` de C1 |
+| Feuille de style (`base.css`, `composants.css`, `ecrans.css`) | S6 | Fait (refonte graphique, 03/12) |
 | Schéma de la base validé à l'oral | S8, 09–15/11 | À faire |
 | Couple témoin recruté | S9, 16–22/11 | À confirmer |
-| Lot 1 fonctionnel de bout en bout | S11, 30/11–06/12 | À faire |
+| Lot 1 fonctionnel de bout en bout | S11, 30/11–06/12 | Fait (27/11) |
+| Lot 1 en ligne sur Azrael | S11 | Fait (07/12) |
 | Gel du code, audit d'accessibilité, vidéo et sauvegarde Azrael | 13/12 | À faire |
 | Rendu du dossier | 16/12 | À faire |
 | Soutenance | 18/12 | À faire |
@@ -170,7 +171,7 @@ Les fichiers `.json` sont les fichiers de travail générés par l'outil de conc
 - Parcours 1 — arrivée et appairage (FigJam) : https://www.figma.com/board/NDb4YHNxJ62zUXGGJ9a3Vn/Quest---Love---Parcours-1-_-arriv%C3%A9e-et-appairage--v3-?node-id=0-1
 - Parcours 2 — journée de jeu (FigJam) : https://www.figma.com/board/vBm24iEeigI92RZ99AyWxM/Quest---Love---Parcours-2-_-journ%C3%A9e-de-jeu--v3-
 - Parcours 3 — fin de défi et événements (FigJam) : https://www.figma.com/board/UHsyf9H1fFEcpqHKkIm49F/Quest---Love---Parcours-3-_-fin-de-d%C3%A9fi-et-%C3%A9v%C3%A9nements--v3-
-- Application déployée : https://azrael.sha.univ-poitiers.fr/~mlorenzi/quest-love/public/
+- Application déployée : https://azrael.sha.univ-poitiers.fr/~mlorenzi/M2/app/public/
 - Code source : https://azrael.sha.univ-poitiers.fr/~mlorenzi/debug.php
 
 ## Outillage IA
