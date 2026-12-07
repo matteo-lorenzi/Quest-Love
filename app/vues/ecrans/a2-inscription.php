@@ -51,8 +51,8 @@ $criteres = [
 
 $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot de passe'];
 ?>
-<header class="entete-ecran">
-    <a class="entete-ecran__retour" href="index.php?ecran=bienvenue" aria-label="Retour à l'accueil">←</a>
+<?php // Sans flèche retour (décision du 07/12, cadrage § 16) : le lien alternatif mène à l'autre formulaire ; venu d'A1, le retour du navigateur y ramène. ?>
+<header class="entete-ecran entete-ecran--sans-retour">
     <h1 class="entete-ecran__titre">Inscription</h1>
 </header>
 <main class="inscription">

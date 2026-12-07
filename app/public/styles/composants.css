@@ -899,7 +899,7 @@
     color: var(--couleur-texte);
 }
 
-/* Flèche ← de l'en-tête (A2, A3, B1, B3, F1, F2) : zone de 44 × 44 px au moins (cadrage § 9). */
+/* Flèche ← de l'en-tête (A4, B1, B3, F1, F2, F3) : zone de 44 × 44 px au moins (cadrage § 9). */
 .entete-ecran__retour {
     display: inline-flex;
     align-items: center;

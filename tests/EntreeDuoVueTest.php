@@ -34,6 +34,10 @@ class EntreeDuoVueTest extends TestCase
         $html = self::rendre('a3-connexion', ['identifiant' => '', 'erreurs' => ['identifiant' => true], 'attente' => null, 'codeRecu' => null]);
         $this->assertStringContainsString('<p class="formulaire__erreur zone-erreur" id="erreur-identifiant">', $html);
         $this->assertSame(2, substr_count($html, 'class="formulaire__champ champ"'));
+        // En-tête sans flèche retour, le lien alternatif mène à A2 (cadrage § 16, décision du 07/12).
+        $this->assertStringContainsString('<header class="entete-ecran entete-ecran--sans-retour">', $html);
+        $this->assertStringNotContainsString('entete-ecran__retour', $html);
+        $this->assertStringContainsString('href="index.php?ecran=inscription"', $html);
 
         $html = self::rendre('a3-connexion', ['identifiant' => '', 'erreurs' => ['general' => true], 'attente' => null, 'codeRecu' => null]);
         $this->assertStringContainsString('class="connexion__erreur formulaire__erreur-generale zone-erreur zone-erreur--generale" id="erreur-general"', $html);
