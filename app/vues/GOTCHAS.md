@@ -26,5 +26,5 @@ Rappels courts. La règle fait foi dans `04-technique/doc-technique.md` (§ 2.4,
 ## HTML et accessibilité
 
 - HTML sémantique avant `div` ; un seul `main` par page ; titres sans saut de niveau ; classes BEM français (`carte-defi__titre`, `carte-defi--realise`).
-- Cible tactile d'au moins 44 px, unités relatives, erreur de formulaire en texte à côté du champ (cadrage § 9 ; doc technique § 4.4).
+- Cible tactile : cadrage § 9 (44 × 44 px pour toute zone interactive). Unités relatives, erreur de formulaire en texte à côté du champ (doc technique § 4.4).
 - Style : un composant va dans `composants.css` ; `ecrans.css` doit rester le plus petit fichier, s'il grossit un composant manque (§ 4.5).

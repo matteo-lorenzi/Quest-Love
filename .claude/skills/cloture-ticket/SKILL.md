@@ -22,15 +22,15 @@ Fin d'un ticket, lancée avant la revue de code pour que la doc soit à jour qua
 
 ## 3. Documentation
 
-1. Note de la spec dans `docs/agents/notes/` : ajouter ce qui servira au ticket suivant, corriger ce que ce ticket a rendu faux. Ticket sans spec parente : la note prend son numéro (`spec-<N>-<sujet>.md`) et dit qu'elle tient lieu de note de spec.
+1. Note de la spec dans `docs/agents/notes/` : ajouter ce qui servira au ticket suivant, corriger ce que ce ticket a rendu faux. Ticket sans spec parente : sa note s'appelle `ticket-<N>-<sujet>.md`, pour ne pas passer pour une spec.
 2. Section de `04-technique/doc-technique.md` que le ticket ou sa revue rend fausse : la corriger.
 3. `GOTCHAS.md` du dossier modifié : ajouter le piège découvert, s'il y en a un, avec renvoi à la règle (il ne la remplace pas).
 4. Tickets et tests citent l'écran et le parcours couverts.
-5. Tableaux de `03-conception/trames.md` : accents graves échappés (`` \` ``), une substitution `sed` n'y trouve rien sans erreur ; modifier avec l'outil Edit.
+5. `03-conception/trames.md` : accents graves échappés (`` \` ``) dans tout le fichier, une substitution `sed` n'y trouve rien sans erreur ; modifier avec l'outil Edit.
 
 ## 4. Revue
 
-Lancer le sous-agent `revue-couches-mvc` pour tout diff, données SQL et doc comprises : un diff sans code PHP a aussi ses commentaires à relire. Lui passer : le numéro du ticket, le résultat du § 1 (`verifier.sh`, `tester.sh`, vérification dans le navigateur) et le chemin de la note de spec. Corriger ce qu'il retient, puis relancer le § 1. Le skill `/mattpocock-skills:implement` ne se lance qu'à la main : quand il a été utilisé, ne garder de sa revue que l'axe Spec : l'axe Standards double `revue-couches-mvc`.
+Lancer le sous-agent `revue-couches-mvc` pour tout diff, données SQL et doc comprises : un diff sans code PHP a aussi ses commentaires à relire. Lui passer : le numéro du ticket, le résultat du § 1 (`verifier.sh`, `tester.sh`, vérification dans le navigateur) et le chemin de la note de spec. Corriger ce qu'il retient, puis relancer le § 1. Le skill `/mattpocock-skills:implement` ne se lance qu'à la main. Quand il a été utilisé, sa revue passe après celle-ci par `mattpocock-skills:code-review`, nom complet (`code-review` seul charge la revue intégrée, sans axes), et seul son axe Spec est lancé : l'axe Standards double `revue-couches-mvc`.
 
 ## 5. Commit, PR et ticket
 

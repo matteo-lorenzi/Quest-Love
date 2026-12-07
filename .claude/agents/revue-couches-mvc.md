@@ -10,7 +10,7 @@ L'appelant te donne : le numéro du ticket, le résultat de `bash scripts/verifi
 
 ## Méthode
 
-1. Liste le changement contre `origin/main` (le `main` local d'un worktree peut être en retard) : `git fetch -q`, `git diff origin/main...HEAD --stat`, puis le diff des fichiers de `app/`, `sql/` et `tests/` (`git diff origin/main...HEAD -- <fichier>`), plus `git diff` pour ce qui n'est pas encore committé.
+1. Liste le changement contre `origin/main` (le `main` local d'un worktree peut être en retard) : `git fetch -q`, `git diff origin/main...HEAD --stat`, puis le diff des fichiers de `app/`, `sql/` et `tests/` et des Markdown de doc (`03-conception/`, `04-technique/`, `docs/agents/notes/`), où vivent les renvois au cadrage (`git diff origin/main...HEAD -- <fichier>`), plus `git diff` pour ce qui n'est pas encore committé.
 2. Lis le ticket (`gh issue view <n> --json title,body`) et la note de spec : critères d'acceptation, choix assumés, vérification dans le navigateur déjà faite. Lis aussi `docs/adr/0001-controleur-frontal-mvc.md`, `04-technique/doc-technique.md` § 2.4 et le `GOTCHAS.md` des dossiers touchés (`app/modeles/`, `app/controleurs/`, `app/vues/`).
 3. Reprends le résultat de `verifier.sh` et `tester.sh` donné par l'appelant : ce qu'ils attrapent n'est pas refait à la main. S'il manque, lance `bash scripts/verifier.sh` seul ; `tester.sh` recharge la base, il reste à l'appelant.
 4. Contrôle ce qu'il ne voit pas :
