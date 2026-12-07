@@ -1,6 +1,6 @@
 # Notes d'implémentation — ticket #151, bouton œil des mots de passe (A2, A3)
 
-Ticket isolé, sans spec parente : cette note en tient lieu.
+Ticket isolé, sans spec parente.
 
 Livré : `app/public/scripts/mot-de-passe.js`, chargé par A2 et A3 ; enveloppe `champ__saisie` et bouton `champ__oeil` dans `composants.css` ; doc technique § 4.3.
 
