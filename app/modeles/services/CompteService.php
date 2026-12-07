@@ -8,7 +8,7 @@ class CompteService
     public const IDENTIFIANT_MAX = 30;
     // Longueur maximale d'un pseudo (cadrage § 6.6) ; le minimum est 1, c'est-à-dire non vide.
     public const PSEUDO_MAX = 30;
-    // Longueurs d'un mot de passe (cadrage § 6.6), reprises par la règle affichée sous le champ.
+    // Longueurs d'un mot de passe (cadrage § 6.6), reprises par les critères affichés en A2 et par la coche côté navigateur (doc technique § 4.3).
     public const MDP_MIN = 12;
     public const MDP_MAX = 64;
     // Empreinte d'un mot de passe que personne ne connaît, vérifiée quand l'identifiant est inconnu (A3) : même algorithme et mêmes coûts qu'à l'inscription.
@@ -80,6 +80,7 @@ class CompteService
         if (preg_match('/\p{Cc}/u', $pseudo)) {
             $erreurs['pseudo'][] = ErreurInscription::Controle;
         }
+        // Ces cinq tests (longueur, majuscule, minuscule, chiffre, spécial) sont recopiés côté navigateur pour cocher les critères en A2 (doc technique § 4.3) : à changer ensemble.
         $longueurMdp = mb_strlen($mdp);
         if ($longueurMdp < self::MDP_MIN || $longueurMdp > self::MDP_MAX) {
             $erreurs['mdp'][] = ErreurInscription::Longueur;

@@ -427,6 +427,17 @@
 /* Barre décorative : texte de remplacement vide, le lecteur d'écran ne lit que les critères. */
 .formulaire__critere:not(:last-child)::after { content: " /" / ""; }
 
+/* Coche posée par mot-de-passe.js, absente sans JavaScript : cercle vide ou coché, à la taille du texte. */
+.formulaire__etat-critere svg {
+    width: 1em;
+    height: 1em;
+    margin-inline-end: 0.2em;
+    vertical-align: -0.15em;
+}
+
+/* Critère rempli : texte plein en plus de la coche, jamais la couleur seule (cadrage § 9). */
+.formulaire__critere--rempli { color: var(--couleur-texte); }
+
 .champ {
     display: flex;
     flex-direction: column;

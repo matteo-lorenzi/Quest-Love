@@ -299,6 +299,7 @@ Trois fichiers, sans dépendance. L'application reste utilisable sans eux.
   - Vrai bouton (`type="button"`) au nom qui change (« Afficher le mot de passe » / « Masquer le mot de passe »), `aria-pressed`, dessin `aria-hidden`, cible de 44 px (cadrage § 9).
   - Le champ repasse en masqué à l'envoi du formulaire et au départ de la page (`pagehide`) : un champ texte resterait en clair dans l'historique de saisie, ou serait restauré tel quel par le navigateur. Son `autocomplete` ne change pas.
   - **Sans JavaScript** : pas de bouton, le champ reste masqué. F5 (lot 3) reprendra le même script.
+  - **Critères du mot de passe (A2)** : chaque critère de la liste `criteres-mdp` se coche à chaque frappe, avec les tests de `CompteService` (longueur en points de code après NFC, bornes lues dans la page). L'état est un dessin `aria-hidden` et un texte masqué (« fait » / « manquant ») ; pas de région dynamique, comme pour `echeance.js`. Sans JavaScript, les critères restent en texte, sans coche.
 
 ### 4.4 Accessibilité
 
