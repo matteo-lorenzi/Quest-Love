@@ -3,7 +3,10 @@
 > **Statut : rédigée, en attente de validation orale S4.** Contenu adapté du cadrage unifié et des documents de recherche/conception ; maquettes et parcours consultables dans Figma (liens en § Carte de navigation et § Maquettes et écrans) ; reste à compléter deux sections différées : catégories de défis (S5) et textes d'interface définitifs (S6), toutes deux signalées par `⚠` à l'endroit concerné.
 > Référence : cadrage unifié V2.9 (18/09/2026) · inventaire des écrans v2.2. En cas d'écart, le cadrage fait foi.
 >
-> **Version 1.1 — 14 octobre 2026.**
+> **Version 1.2 — 7 décembre 2026.**
+> Changements depuis la V1.1 (14/10/2026) : profils utilisateurs ramenés à des renvois vers les proto-personas version 2 (§ Profils utilisateurs).
+>
+> Version 1.1 — 14 octobre 2026.
 > Changements depuis la V1.0 (02/10/2026) : codes d'écrans ajoutés dans la répartition en lots et gestion du temps au lot 1 (§ Lots, remarques n° 4 et n° 5 de l'encadrant du 07/10) ; variante d'erreur rattachée à G1, conformément à l'inventaire v2.2 ; renvoi aux règles des comptes du cadrage § 6.6 (§ Sécurité) ; arbitrage A3 clos, courriel déplacé en lot 4 (§ Lots, § Idées pour la suite).
 
 ## Description synthétique
@@ -56,10 +59,12 @@ Code source : <https://azrael.sha.univ-poitiers.fr/~mlorenzi/debug.php>
 
 ### Profils utilisateurs
 
-> Détail complet : [`proto-personas.md`](../02-recherche-utilisateur/proto-personas.md). Personas à confirmer par la recherche utilisateur.
+> Fiches : [`proto-personas.md`](../02-recherche-utilisateur/proto-personas.md) (version 2) ; sources et justification trait par trait : [`personas-justification.md`](../02-recherche-utilisateur/personas-justification.md). Proto-personas, à confirmer par la recherche utilisateur.
 
-- **Joueur initiateur** : crée le compte et partage le code (persona Sylvianne, 26 ans, en couple depuis 3 ans, très à l'aise mobile). Ouvre l'application en tout début ou toute fin de journée, choisit son défi vite, sur un coup de tête. Cherche à casser la routine du quotidien sans « grande discussion » à avoir, redoute un usage qui s'essouffle comme la plupart des apps de gamification. *« Je veux pas un truc qui me demande de "travailler ma relation", je veux juste un truc qui nous fait marrer ce soir. »*
-- **Joueur invité** : rejoint via le code, profil plus sceptique (persona Joul, 31 ans, en couple depuis 8 mois). N'a pas cherché l'application lui-même, teste en observateur les premiers jours avant de s'investir, se méfie des mécaniques de gamification qu'il trouve parfois culpabilisantes. *« Tant que ça reste léger et que ça ne devient pas un devoir de plus, je suis partant. Mais à la première fois où ça me fait sentir en faute, je désinstalle. »*
+- **Joueur initiateur** : crée le compte et partage le code d'invitation (persona primaire P1, Sylvianne).
+- **Joueur invité** : rejoint le duo par le code reçu, profil plus prudent face à la pénalité (persona primaire P2, Joul).
+- **Joueur du soir** : n'ouvre l'application qu'après 12 h, quel que soit son rôle ; la bascule de 12 h l'empêche de jouer (persona secondaire P3).
+- **Public non visé** : couples en quête de défis intimes ou d'un échange dans l'outil (persona négatif N1).
 - Rôles symétriques une fois le duo formé : chaque joueur est à la fois **émetteur** et **destinataire**.
 
 ### Scénario d'utilisation

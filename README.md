@@ -153,8 +153,9 @@ erDiagram
 | `01-cadrage/doc-fonctionnelle.md` | Documentation fonctionnelle : écrans, règles, lots. | V1.1 (14/10/2026) — codes d'écrans dans les lots, gestion du temps au lot 1 |
 | `01-cadrage/remarques-jury.md` | Suivi des remarques de l'encadrant et du jury : source, statut, réponse ; questions de soutenance anticipées. | V1.1 (14/10/2026) — aucune remarque bloquante |
 | `01-cadrage/lean-canvas.json` | Cadrage stratégique : problème, utilisateurs, hypothèses. | Encadrés 7 et 8 à compléter |
-| `02-recherche-utilisateur/proto-personas.*` | Sylvianne (initiatrice) et Joul (invité sceptique). | À confirmer par la recherche utilisateur |
-| `02-recherche-utilisateur/parcours-utilisateur.*` | Customer journey map : découverte → fidélisation. | À jour |
+| `02-recherche-utilisateur/proto-personas.*` | P1 Sylvianne (initiatrice), P2 Joul (invité prudent), P3 joueur du soir, N1 persona négatif. | Version 2 (07/12/2026) — à confirmer par la recherche utilisateur |
+| `02-recherche-utilisateur/personas-justification.md` | Sources, codage, dimensions, matrice et justification des proto-personas. | Version 1 (07/12/2026) |
+| `02-recherche-utilisateur/parcours-utilisateur.*` | Customer journey map : découverte → fidélisation. | À reprendre : décrit encore Sylvianne version 1 |
 | `02-recherche-utilisateur/guide-animation-focus-group.md` | Déroulé et questions du focus group (2 h, 6 à 8 participants). | v0.3 (07/10/2026) — exercice, séance non tenue |
 | `03-conception/inventaire-ecrans.md` | Liste des écrans et avancement du zonage Figma. | v2.4 — lot 1 complet (28/28 cadres), contenu des sections renvoyé aux trames |
 | `03-conception/trames.md` | Trames des sections et des briques : rôle, écrans, emplacements, noms communs à Figma et au CSS. | v1 — 19 sections, 8 briques (refonte graphique) |
