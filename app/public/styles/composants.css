@@ -433,13 +433,14 @@
 /* Champ en erreur : trait brique, et l'erreur écrite en texte à côté, jamais la couleur seule (cadrage § 9). */
 .champ input[aria-invalid="true"] { border-color: var(--couleur-erreur); }
 
-/* Bouton œil (A2, A3) : enveloppe posée par mot-de-passe.js, absente sans JavaScript. Le bouton occupe la droite de la pilule, cible de 44 px (doc technique § 4.4). */
+/* Bouton œil (A2, A3) : enveloppe posée par mot-de-passe.js, absente sans JavaScript. Le bouton occupe la droite de la pilule, cible de 44 px (cadrage § 9). */
 .champ__saisie {
     position: relative;
     display: flex;
     flex-direction: column;
 }
 
+/* Marge de droite = largeur du bouton (2.75rem) + son décalage (--espace-1) + 0.25rem d'air : le texte saisi ne passe jamais sous l'œil. À changer avec la largeur du bouton. */
 .champ__saisie input { padding-inline-end: 3.25rem; }
 
 .champ__oeil {
@@ -457,6 +458,12 @@
     background: none;
     color: var(--couleur-texte);
     cursor: pointer;
+}
+
+/* Dessin en rem : il grandit avec le texte à 200 % (doc technique § 4.4). */
+.champ__oeil svg {
+    width: 1.5rem;
+    height: 1.5rem;
 }
 
 /* Erreur en texte : sous le champ, ou générale en tête de formulaire ou d'écran. */

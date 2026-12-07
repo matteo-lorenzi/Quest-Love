@@ -296,8 +296,8 @@ Trois fichiers, sans dépendance. L'application reste utilisable sans eux.
   - Mise à jour au changement de minute, jamais à la seconde ; à zéro, texte figé sans rechargement (le rattrapage est serveur). Seulement sur C3 en cours.
   - **Mouvement réduit** : le script ne fait rien, le texte du serveur reste.
 - **`mot-de-passe.js`** — bouton œil dans les champs mot de passe de A2 et A3 : un toucher affiche la saisie, un second la masque.
-  - Vrai bouton (`type="button"`) au nom qui change (« Afficher le mot de passe » / « Masquer le mot de passe »), `aria-pressed`, dessin `aria-hidden`, cible de 44 px (§ 4.4).
-  - Le champ repasse en masqué à l'envoi du formulaire : un champ texte resterait en clair dans l'historique de saisie du navigateur. Son `autocomplete` ne change pas.
+  - Vrai bouton (`type="button"`) au nom qui change (« Afficher le mot de passe » / « Masquer le mot de passe »), `aria-pressed`, dessin `aria-hidden`, cible de 44 px (cadrage § 9).
+  - Le champ repasse en masqué à l'envoi du formulaire et au départ de la page (`pagehide`) : un champ texte resterait en clair dans l'historique de saisie, ou serait restauré tel quel par le navigateur. Son `autocomplete` ne change pas.
   - **Sans JavaScript** : pas de bouton, le champ reste masqué. F5 (lot 3) reprendra le même script.
 
 ### 4.4 Accessibilité
