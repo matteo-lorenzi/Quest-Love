@@ -40,13 +40,13 @@ $regles = [
     'mdp' => 'Les mots de passe trop courants, ou qui contiennent ton identifiant ou ton pseudo, sont refusés.',
 ];
 
-// Critères du mot de passe (glossaire), vérifiables en tapant : le reste des règles ne se vérifie qu'à l'envoi.
+// Critères du mot de passe (glossaire), vérifiables en tapant : le reste des règles ne se vérifie qu'à l'envoi. La clé nomme le critère pour mot-de-passe.js, qui le coche.
 $criteres = [
-    CompteService::MDP_MIN . ' à ' . CompteService::MDP_MAX . ' caractères',
-    'une majuscule',
-    'une minuscule',
-    'un chiffre',
-    'un caractère spécial',
+    'longueur' => CompteService::MDP_MIN . ' à ' . CompteService::MDP_MAX . ' caractères',
+    'majuscule' => 'une majuscule',
+    'minuscule' => 'une minuscule',
+    'chiffre' => 'un chiffre',
+    'special' => 'un caractère spécial',
 ];
 
 $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot de passe'];
@@ -74,9 +74,10 @@ $champs = ['identifiant' => 'Identifiant', 'pseudo' => 'Pseudo', 'mdp' => 'Mot d
                 <label for="<?= $champ ?>"><?= $libelle ?></label>
                 <?php if ($champ === 'mdp'): ?>
                     <?php // Seule indication au-dessus d'un champ : sur mobile, le clavier masque ce qui est sous le champ actif, au moment où les critères servent. ?>
-                    <ul class="formulaire__criteres" id="criteres-mdp">
-                        <?php foreach ($criteres as $critere): ?>
-                            <li class="formulaire__critere"><?= e($critere) ?></li>
+                    <?php // Bornes de longueur lues par mot-de-passe.js : une seule source, les constantes du service. ?>
+                    <ul class="formulaire__criteres" id="criteres-mdp" data-min="<?= CompteService::MDP_MIN ?>" data-max="<?= CompteService::MDP_MAX ?>">
+                        <?php foreach ($criteres as $nom => $critere): ?>
+                            <li class="formulaire__critere" data-critere="<?= $nom ?>"><?= e($critere) ?></li>
                         <?php endforeach ?>
                     </ul>
                 <?php endif ?>
