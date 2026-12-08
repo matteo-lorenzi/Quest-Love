@@ -66,6 +66,13 @@ class BienvenueVueTest extends TestCase
         $this->assertStringContainsString('<img class="illustration presentation__illustration" src="medias/illustration-ambiance.svg" alt="">', $sans);
     }
 
+    // Spec #160 : l'accroche se règle sur son mot le plus long (« Quelqu'un », l'apostrophe ne coupe pas la ligne ; « Quest »), qui tient sur une ligne sans être cassé.
+    public function testLAccrocheSeRegleSurSonMotLePlusLong(): void
+    {
+        $this->assertStringContainsString('<h1 class="bienvenue__titre presentation__accroche texte-ajuste" style="--longueur: 9">Quelqu&#039;un t&#039;invite à jouer</h1>', $this->rendre('ABCD-EFGH'));
+        $this->assertStringContainsString('<h1 class="bienvenue__titre presentation__accroche texte-ajuste" style="--longueur: 5">Quest &amp; Love</h1>', $this->rendre(null));
+    }
+
     private static function titre(string $html): string
     {
         preg_match('#<h1[^>]*>(.*?)</h1>#s', $html, $m);

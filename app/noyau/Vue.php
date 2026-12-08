@@ -41,6 +41,14 @@ function longueurVisible(string $texte): int
     return is_int($graphemes) ? $graphemes : mb_strlen($texte, 'UTF-8');
 }
 
+// Longueur visible du mot le plus long, pour un titre de plusieurs mots en texte-ajuste (spec #160) : la ligne se coupe aux espaces et après un trait d'union,
+// c'est donc ce mot qui doit tenir sur une ligne pour qu'aucun mot ne soit cassé en plein milieu. L'espace insécable (typographie française avant « ! ») ne coupe pas la ligne : pas de \s.
+function longueurMot(string $texte): int
+{
+    $mots = preg_split('/[ \t\r\n]+|(?<=-)/u', $texte, -1, PREG_SPLIT_NO_EMPTY) ?: [$texte];
+    return max(array_map('longueurVisible', $mots));
+}
+
 // Durée restante en « 2 h 05 » (C2, C3), à la minute supérieure : 30 s restantes ne s'affichent pas « 0 h 00 ». Même arrondi dans echeance.js.
 function heuresMinutes(int $secondes): string
 {

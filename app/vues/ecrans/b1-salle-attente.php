@@ -46,7 +46,7 @@ if (!$dejaEnDuo) {
             <h2 class="code-invitation__titre" id="titre-code">Ton code</h2>
             <p class="code-invitation__consigne">Donne ce code à ton partenaire : il le saisit de son côté, et votre duo se forme.</p>
             <?php // Tuiles cachées au lecteur d'écran, qui épellerait le code : il lit une fois le code entier, en texte masqué. ?>
-            <p class="salle-attente__code code-invitation__code">
+            <p class="salle-attente__code code-invitation__code texte-ajuste" style="--longueur: <?= longueurVisible($code) ?>">
                 <span class="texte-masque"><?= e($code) ?></span>
                 <span class="code-invitation__tuiles" aria-hidden="true"><?php foreach (str_split($code) as $caractere): ?><span class="code-invitation__<?= $caractere === '-' ? 'separateur' : 'tuile' ?>"><?= e($caractere) ?></span><?php endforeach ?></span>
             </p>

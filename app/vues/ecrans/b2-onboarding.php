@@ -27,7 +27,7 @@
             <?php if ($rang + 1 === (int) $etape): ?>
                 <li class="regle regle--fil" aria-current="step">
                     <img class="illustration regle__illustration" src="medias/illustration-regle.svg" alt="">
-                    <h2 class="onboarding__titre regle__titre"><?= e($regle['titre']) ?></h2>
+                    <h2 class="onboarding__titre regle__titre texte-ajuste" style="--longueur: <?= longueurMot($regle['titre']) ?>"><?= e($regle['titre']) ?></h2>
                     <p class="onboarding__texte regle__texte"><?= e($regle['texte']) ?></p>
                 </li>
             <?php else: ?>

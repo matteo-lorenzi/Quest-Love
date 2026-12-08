@@ -10,7 +10,7 @@
     <?php if ($variante !== 'expire'): ?>
         <img class="illustration bloc-evenement__illustration" src="medias/illustration-evenement.svg" alt="">
     <?php endif ?>
-    <h1 class="bloc-evenement__titre"><?= e($titre) ?></h1>
+    <h1 class="bloc-evenement__titre"><span class="texte-ajuste" style="--longueur: <?= longueurMot($titre) ?>"><?= e($titre) ?></span></h1>
     <p class="bloc-evenement__texte"><?= e($texte) ?></p>
     <?php if ($pv !== null) {
         $pvJauge = $pv;

@@ -69,6 +69,15 @@ class TirageVueTest extends TestCase
         $this->assertStringNotContainsString('carte=2"', $html);
     }
 
+    // Spec #160 : le titre de la carte se règle sur son mot le plus long, qui doit tenir sur une ligne sans être cassé ; la ligne peut se couper au trait d'union
+    // (« déjeuner », 8 lettres, et non « Petit-déjeuner », 14). Le titre reste entier et échappé dans la page.
+    public function testLeTitreDeLaCarteSeRegleSurSonMotLePlusLong(): void
+    {
+        $html = $this->rendreTirage(retournee: 2);
+
+        $this->assertStringContainsString('<h2 class="carte-defi__titre texte-ajuste" style="--longueur: 8">Petit-déjeuner</h2>', $html);
+    }
+
     // Passé 12 h : seul le message, en zone d'erreur, sans éventail ni cadran.
     public function testPasseMidiSeulLeMessageEstMontre(): void
     {

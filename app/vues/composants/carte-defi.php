@@ -5,7 +5,7 @@
 ?>
 <article class="carte-defi<?= isset($classesCarte) ? ' ' . $classesCarte : '' ?>">
     <p class="carte-defi__categorie"><?= e($defi->libelleCategorie) ?></p>
-    <h2 class="carte-defi__titre"><?= e($defi->titre) ?></h2>
+    <h2 class="carte-defi__titre texte-ajuste" style="--longueur: <?= longueurMot($defi->titre) ?>"><?= e($defi->titre) ?></h2>
     <p class="carte-defi__description"><?= e($defi->description) ?></p>
     <?php if (!empty($illustrationCarte)): ?>
         <img class="illustration carte-defi__illustration" src="medias/illustration-defi.svg" alt="" width="56" height="56">

@@ -97,14 +97,42 @@ const debordement = () => document.documentElement.scrollWidth - document.docume
 // Le texte est mesuré par un Range (position des lettres, « … » et lignes cachées comprises), pas par scrollWidth, qui compterait le décor de ::before et ::after.
 // Déborde : lettres hors de la boîte, laissées visibles. En hauteur, il faut une demi-ligne cachée (le « … » après la dernière ligne permise) :
 // une police d'affiche à interligne serré dépasse sa ligne de quelques pixels sans rien perdre. Élément en ligne non mesuré (clientWidth nul) : il n'a pas de boîte à lui.
+// Mot cassé : un mot dont les lettres tombent sur deux lignes (Range du mot, deux hauteurs de ligne). Toléré sur un texte ajusté à sa taille plancher seulement,
+// dernier recours d'un mot plus large que la boîte (spec #160) ; une coupure au trait d'union n'en est pas une (le segmenteur en fait deux mots).
 function mesurerTextes(abregeEstUnEcart) {
     const affiche = /^"?(Big Shoulders Display|Anton)/;
+    const mots = new Intl.Segmenter('fr', { granularity: 'word' });
+    const auPlancher = (el, s) => {
+        if (!el.classList.contains('texte-ajuste')) return false;
+        const sonde = document.createElement('span');
+        sonde.style.fontSize = 'var(--taille-ajuste-min)';
+        el.append(sonde);
+        const plancher = parseFloat(getComputedStyle(sonde).fontSize);
+        sonde.remove();
+        return parseFloat(s.fontSize) <= plancher + 0.5;
+    };
+    const motCasse = (el) => {
+        for (const noeud of el.childNodes) {
+            if (noeud.nodeType !== Node.TEXT_NODE) continue;
+            for (const { segment, index, isWordLike } of mots.segment(noeud.textContent)) {
+                if (!isWordLike || segment.length < 2) continue;
+                const plage = document.createRange();
+                plage.setStart(noeud, index);
+                plage.setEnd(noeud, index + segment.length);
+                const hauts = [...plage.getClientRects()].filter((r) => r.width > 0).map((r) => r.top);
+                if (hauts.length > 1 && Math.max(...hauts) - Math.min(...hauts) > 1) return segment;
+            }
+        }
+        return null;
+    };
     const ecarts = [];
     document.querySelectorAll('body *').forEach((el) => {
         const s = getComputedStyle(el);
         if (!el.classList.contains('texte-ajuste') && !affiche.test(s.fontFamily)) return;
         if (![...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim())) return;
         if (el.clientWidth < 2 || el.closest('.texte-masque')) return;
+        const casse = motCasse(el);
+        if (casse && !auPlancher(el, s)) ecarts.push(`mot cassé en plein milieu « ${casse} » dans « ${el.textContent.trim().slice(0, 30)} »`);
         const boite = el.getBoundingClientRect();
         const gauche = boite.left + el.clientLeft + parseFloat(s.paddingLeft);
         const droite = gauche + el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);

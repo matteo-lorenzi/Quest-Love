@@ -274,13 +274,13 @@
     transform: rotate(-4deg);
 }
 
+/* Titre en texte ajusté (§ 4.5), réglé sur son mot le plus long : il passe à la ligne aux espaces sans casser un mot. */
 .carte-defi__titre {
+    --taille-ajuste-max: var(--taille-6);
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-6);
     line-height: 0.95;
     text-transform: uppercase;
-    overflow-wrap: anywhere;
     color: var(--couleur-accent);
 }
 
@@ -353,19 +353,19 @@
     transform: rotate(-4deg);
 }
 
+/* Accroche en texte ajusté (§ 4.5), réglée sur son mot le plus long. */
 .presentation__accroche {
+    --taille-ajuste-max: var(--taille-8);
     order: -1;
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-8);
     line-height: 0.85;
     text-transform: uppercase;
-    overflow-wrap: anywhere;
     color: var(--couleur-accent);
 }
 
-/* Le titre long de la variante invitation tient sur l'écran de 390 px. */
-.presentation--invitation .presentation__accroche { font-size: var(--taille-7); }
+/* Taille de maquette plus petite pour le titre long de la variante invitation. */
+.presentation--invitation .presentation__accroche { --taille-ajuste-max: var(--taille-7); }
 .presentation--invitation .presentation__etiquette { order: -2; }
 
 .presentation__actions {
@@ -534,13 +534,16 @@
     font-weight: var(--graisse-moyenne);
 }
 
+/* Code en texte ajusté (§ 4.5), sur une ligne à 390 px. La chasse est celle d'une tuile et de son écart, plus large qu'une lettre : une tuile de « W » fait 1 em
+   plus 11 px de bordure et de marge intérieure, et 1,55 fait tenir « WWWW-WWWW » (mesuré dans Chrome). Plancher à --taille-4 : à --taille-5, neuf tuiles ne tiennent pas dans la carte. */
 .code-invitation__code {
+    --chasse: 1.55;
+    --taille-ajuste-max: var(--taille-7);
+    --taille-ajuste-min: var(--taille-4);
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-7);
     line-height: 1;
     letter-spacing: 0.02em;
-    overflow-wrap: anywhere;
     color: var(--couleur-accent);
 }
 
@@ -657,18 +660,20 @@
     margin-block: var(--espace-4);
 }
 
+/* Titre en texte ajusté (§ 4.5), réglé sur son mot le plus long. Sa taille de maquette est déjà le plancher par défaut :
+   il descend à --taille-4 pour que « partenaire » tienne entier à 200 %. */
 .regle__titre {
+    --taille-ajuste-max: var(--taille-5);
+    --taille-ajuste-min: var(--taille-4);
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-5);
     line-height: 1;
     text-transform: uppercase;
     color: var(--couleur-accent);
 }
 
 .regle--fil { margin-block: 0; }
-/* Plafonné en vw : à 200 %, « partenaire » en --taille-6 dépasse la largeur de l'écran. */
-.regle--fil .regle__titre { font-size: min(var(--taille-6), 13vw); }
+.regle--fil .regle__titre { --taille-ajuste-max: var(--taille-6); }
 
 .regle--fil .regle__texte {
     padding: var(--espace-3);
@@ -938,13 +943,14 @@
     gap: var(--espace-4);
 }
 
+/* Le texte du titre est un span en texte ajusté (§ 4.5), réglé sur son mot le plus long ; le titre garde sa boîte pour le fil coupé de D1 (::after). */
 .bloc-evenement__titre {
+    --chasse: var(--chasse-titre-evenement);
+    --taille-ajuste-max: var(--taille-6);
     font-family: var(--police-titre-evenement);
     font-weight: var(--graisse-normale);
-    font-size: var(--taille-6);
     line-height: 0.95;
     text-transform: uppercase;
-    overflow-wrap: anywhere;
     color: var(--couleur-accent);
 }
 
@@ -976,7 +982,7 @@ body:has(> :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--
     color: var(--couleur-texte-inverse);
 }
 
-:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__titre { font-size: var(--taille-7); color: var(--couleur-texte-inverse); }
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__titre { --taille-ajuste-max: var(--taille-7); color: var(--couleur-texte-inverse); }
 
 /* Sur fond accent, encre sur brique ne donne que 2,25:1 : le contour de focus passe en crème (note de la spec #132, correction 8). */
 :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) :focus-visible { outline-color: var(--couleur-focus-inverse); }

@@ -109,6 +109,25 @@ class EntreeDuoVueTest extends TestCase
         $html = self::rendre('b3-regles', ['regles' => Regles::toutes(), 'retour' => 'ecran=accueil']);
 
         $this->assertSame(count(Regles::toutes()), substr_count($html, '<section class="regle"'));
-        $this->assertSame(count(Regles::toutes()), substr_count($html, 'class="regle__titre"'));
+        $this->assertSame(count(Regles::toutes()), substr_count($html, 'class="regle__titre texte-ajuste"'));
+    }
+
+    // Spec #160 : le titre de règle se règle sur son mot le plus long (« partenaire », « tournant »), en B3 comme en B2.
+    public function testLeTitreDeRegleSeRegleSurSonMotLePlusLong(): void
+    {
+        $regles = Regles::toutes();
+        $liste = self::rendre('b3-regles', ['regles' => $regles, 'retour' => 'ecran=accueil']);
+        $fil = self::rendre('b2-onboarding', [
+            'attente' => false, 'regle' => $regles[1], 'titres' => array_column($regles, 'titre'), 'etape' => 2, 'total' => 3,
+        ]);
+
+        $this->assertStringContainsString('<h2 class="regle__titre texte-ajuste" id="regle-0" style="--longueur: 10">Un défi pour ton partenaire</h2>', $liste);
+        $this->assertStringContainsString('<h2 class="onboarding__titre regle__titre texte-ajuste" style="--longueur: 8">Midi, le grand tournant</h2>', $fil);
+    }
+
+    // Spec #160 : le code d'invitation tient sur une ligne, sa taille réglée sur ses neuf caractères (tiret compris) ; les tuiles en héritent.
+    public function testLeCodeSeRegleSurSaLongueur(): void
+    {
+        $this->assertStringContainsString('<p class="salle-attente__code code-invitation__code texte-ajuste" style="--longueur: 9">', self::salleAttente());
     }
 }
