@@ -78,13 +78,14 @@
     gap: var(--espace-1) var(--espace-2);
 }
 
+/* Pseudo ajusté (§ 4.5) sur toute la largeur de la colonne, sous la bulle : à côté d'elle, il n'aurait que 107 px à 390 px, où 30 émojis ne tiennent
+   en quatre lignes qu'à 10 px. Sur la colonne (171 px), ils tiennent au plancher --taille-3, huit par ligne ; un pseudo court garde la taille de la maquette. */
 .socle-c1__pseudo {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    --taille-ajuste-max: var(--taille-5);
+    --taille-ajuste-min: var(--taille-3);
+    grid-column: 1 / -1;
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-5);
     line-height: 1;
     text-transform: uppercase;
     color: var(--couleur-accent);
@@ -109,7 +110,7 @@
 
 @media (min-width: 22rem) {
     .socle-c1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .socle-c1__pseudo { font-size: var(--taille-6); }
+    .socle-c1__pseudo { --taille-ajuste-max: var(--taille-6); }
 }
 
 /* Zone d'action : la seule action utile de la journée, pleine largeur sous le socle. */
@@ -588,9 +589,13 @@
 
 .message-attente__actions .bouton { width: 100%; }
 
-/* Carte du duo (B1, B2) : deux initiales face à face, puis la phrase qui nomme le partenaire. */
+/* Carte du duo (B1, B2, F1) : deux initiales face à face, puis la phrase qui nomme le partenaire.
+   Conteneur du texte ajusté : elle prend toute la largeur (align-self), sans quoi B1, qui centre ses blocs, la réduirait à rien.
+   Une phrase trop longue pour tenir à côté des bulles passe dessous (à 200 %, il ne lui restait que 19 px). */
 .carte-duo {
+    align-self: stretch;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--espace-2);
     max-width: 100%;
@@ -599,8 +604,16 @@
     background: var(--couleur-fond-carte);
 }
 
+/* Bulles à leur taille : une phrase longue les écrasait. */
+.carte-duo__initiales { flex-shrink: 0; }
 .carte-duo__initiales + .carte-duo__initiales { margin-left: calc(-1 * var(--espace-3)); }
-.carte-duo__texte { min-width: 0; font-weight: var(--graisse-demi); }
+/* Phrase en police de texte : elle garde sa taille (la spec #160 ne rétrécit que les polices d'affiche) ; texte-ajuste la passe à la ligne, quatre lignes puis « … ». */
+.carte-duo__texte {
+    --taille-ajuste-max: var(--taille-4);
+    --taille-ajuste-min: var(--taille-4);
+    min-width: 0;
+    font-weight: var(--graisse-demi);
+}
 
 /* Onboarding (B2) : progression, annonce en brique, fil des règles, action pleine largeur. */
 .etape-onboarding {
@@ -804,26 +817,18 @@
     white-space: nowrap;
 }
 
-/* Texte entier dans la page, « … » ajouté à l'affichage quand il déborde : le lecteur d'écran lit tout (F1, cadrage § 9). */
-.texte-coupe {
-    display: block;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
 /* Texte ajusté à sa boîte (doc technique § 4.5) : la plus grande taille qui tient, jamais au-delà de celle de la maquette (--taille-ajuste-max).
    Largeur du texte = --longueur (caractères visibles, écrite par la vue) × --chasse (largeur d'une lettre, en tailles de police) ; 100cqi = largeur du parent,
    qui devient conteneur pour que cqi le mesure. Au plancher (--taille-ajuste-min), le texte passe à la ligne (en plein mot seulement s'il n'a pas d'espace), puis « … ».
-   Trois lignes et non deux comme le prévoyait la spec : 30 « W » au plancher mesurent 720 px, sur un écran de 390 px, deux lignes de 358 px n'en tiennent que 716.
+   Quatre lignes et non deux comme le prévoyait la spec (décision du binôme, 08/12) : sur F1 à 390 px, au plancher, 30 émojis (1 236 px) prennent quatre lignes de 358 px.
    Sans JavaScript : la taille est juste dès l'affichage. Le texte reste entier dans la page pour le lecteur d'écran (cadrage § 9). */
 :has(> .texte-ajuste) { container-type: inline-size; }
 
 .texte-ajuste {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
     overflow: hidden;
     overflow-wrap: break-word;
     font-size: max(var(--taille-ajuste-min), min(var(--taille-ajuste-max), 100cqi / (var(--longueur) * var(--chasse))));
