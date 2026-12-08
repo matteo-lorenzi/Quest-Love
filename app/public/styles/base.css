@@ -75,8 +75,9 @@ body, h1, h2, p { margin: 0; }
     --chasse-titre: 0.8;
     --chasse-titre-evenement: 0.75;
     --chasse-texte: 1.08;
-    /* Tuile du code d'invitation (B1) en Big Shoulders : une tuile de « W » fait 1 em plus 11 px de bordure et de marge intérieure, plus 4 px d'écart ; 1,55 fait tenir « WWWW-WWWW » (mesuré dans Chrome). */
-    --chasse-code-invitation: 1.55;
+    /* Tuile du code d'invitation (B1) en Big Shoulders : 1,1 em de large, écart de 0,1 em, tiret de 0,45 em ; une ligne « WWWW- » fait environ 5,1 em plus 12 px de bordure.
+       1,1 garde la taille de la maquette (56 px) à 390 px et fait tenir « WWWW- » sur sa ligne à 200 % (mesuré dans Chrome). */
+    --chasse-code-invitation: 1.1;
 
     /* Forme. */
     --rayon-1: 0.875rem;

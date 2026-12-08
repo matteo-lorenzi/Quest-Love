@@ -535,30 +535,42 @@
     font-weight: var(--graisse-moyenne);
 }
 
-/* Code en texte ajusté (§ 4.5), sur une ligne à 390 px. La chasse est celle d'une tuile et de son écart, plus large qu'une lettre (jeton de base.css).
-   Plancher à --taille-4 : à --taille-5, neuf tuiles ne tiennent pas dans la carte. */
 .code-invitation__code {
-    --chasse: var(--chasse-code-invitation);
-    --taille-ajuste-max: var(--taille-7);
-    --taille-ajuste-min: var(--taille-4);
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
     line-height: 1;
     letter-spacing: 0.02em;
     color: var(--couleur-accent);
+    /* Copie : un clic ou un glisser sur le code prend tout le paragraphe, soit le code entier du texte masqué ; les tuiles ne se sélectionnent pas
+       (chaque tuile ajouterait un saut de ligne) et laissent passer le clic jusqu'au paragraphe. */
+    user-select: all;
 }
 
-/* Code en tuiles (récit 22) : un caractère par tuile, le tiret en simple séparateur ; les tuiles passent à la ligne à 200 %. */
+/* Code en tuiles (récit 22) : un caractère par tuile, le tiret en simple séparateur, sur deux lignes (« XXXX- » puis « XXXX »). */
 .code-invitation__tuiles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-1);
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Chaque ligne en texte ajusté (§ 4.5), réglée sur cinq caractères : taille de la maquette à 390 px, plus petite à 200 %. La chasse est celle d'une tuile et de son écart,
+   plus large qu'une lettre (jeton de base.css) ; marge intérieure et écart en em pour qu'elle reste juste à toute taille. Plancher à --taille-4 : à --taille-5 (défaut),
+   « WWWW- » ne tient pas à 200 %. display: flex l'emporte sur celui de .texte-ajuste (sélecteur plus précis) : les tuiles restent en rangée. */
+.code-invitation__tuiles > .texte-ajuste {
+    --chasse: var(--chasse-code-invitation);
+    --taille-ajuste-max: var(--taille-7);
+    --taille-ajuste-min: var(--taille-4);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--espace-1);
+    gap: 0.1em;
 }
 
 .code-invitation__tuile {
     min-width: 1.1em;
-    padding: var(--espace-1);
+    padding: 0.1em;
     border: var(--bordure-1) solid var(--couleur-trait);
     border-radius: var(--rayon-1);
     background: var(--couleur-fond);

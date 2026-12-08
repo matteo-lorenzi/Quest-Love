@@ -50,7 +50,7 @@ class EntreeDuoVueTest extends TestCase
 
         $this->assertStringContainsString('<section class="code-invitation" aria-labelledby="titre-code">', $html);
         $this->assertStringContainsString('<span class="texte-masque">K7RM-42QX</span>', $html);
-        $this->assertStringContainsString('<span class="code-invitation__tuiles" aria-hidden="true"><span class="code-invitation__tuile">K</span>', $html);
+        $this->assertStringContainsString('<span class="code-invitation__tuiles" aria-hidden="true">', $html);
         $this->assertSame(8, substr_count($html, 'class="code-invitation__tuile"'));
         $this->assertSame(1, substr_count($html, 'class="code-invitation__separateur"'));
         $this->assertStringContainsString('<div class="message-attente">', $html);
@@ -141,9 +141,18 @@ class EntreeDuoVueTest extends TestCase
         $this->assertStringContainsString('<h2 class="onboarding__titre regle__titre texte-ajuste" style="--longueur: 8">Midi, le grand tournant</h2>', $fil);
     }
 
-    // Spec #160 : le code d'invitation tient sur une ligne, sa taille réglée sur ses neuf caractères (tiret compris) ; les tuiles en héritent.
-    public function testLeCodeSeRegleSurSaLongueur(): void
+    // Spec #160 : le code d'invitation passe sur deux lignes, la première finie par le tiret, chacune réglée sur la moitié la plus longue (cinq caractères, tiret compris).
+    // Le lecteur d'écran a le code entier, d'un seul tenant : le texte masqué, hors des lignes de tuiles.
+    public function testLeCodeSAfficheEnDeuxMoities(): void
     {
-        $this->assertStringContainsString('<p class="salle-attente__code code-invitation__code texte-ajuste" style="--longueur: 9">', self::salleAttente());
+        $html = self::salleAttente();
+        $tuile = fn (string $caractere) => '<span class="code-invitation__tuile">' . $caractere . '</span>';
+        $ligne = '<span class="code-invitation__ligne texte-ajuste" style="--longueur: 5">';
+
+        $this->assertStringContainsString('<span class="texte-masque">K7RM-42QX</span>', $html);
+        $this->assertSame(2, substr_count($html, $ligne));
+        $this->assertStringContainsString($ligne . $tuile('K') . $tuile('7') . $tuile('R') . $tuile('M') . '<span class="code-invitation__separateur">-</span></span>', $html);
+        $this->assertStringContainsString($ligne . $tuile('4') . $tuile('2') . $tuile('Q') . $tuile('X') . '</span>', $html);
+        $this->assertStringNotContainsString('code-invitation__code texte-ajuste', $html);
     }
 }
