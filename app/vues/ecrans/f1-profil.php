@@ -2,7 +2,7 @@
 // Vue du profil — F1 — parcours Profil, duo et système — lot 1 — A.
 // Reçoit de ProfilControleur : $pseudo et $identifiant (du joueur connecté), $carteDuo (ligne du duo et « Quitter mon duo »),
 // $partenaire (pseudo seul, cadrage § 10), $barre (barre basse) et $retour (écran de la flèche ←, ou null).
-// Textes d'attente, à relire en S6 (cadrage § 8.3). Sections des trames : identite, carte-duo (composant), liste-liens (numéros en compteur CSS), zone-sensible. Un texte trop long n'est jamais coupé ici : la classe texte-coupe ajoute « … ».
+// Textes d'attente, à relire en S6 (cadrage § 8.3). Sections des trames : identite, carte-duo (composant), liste-liens (numéros en compteur CSS), zone-sensible. Pseudo et identifiant en texte-ajuste : la vue écrit leur longueur visible, la feuille en tire la taille (doc technique § 4.5) ; le texte reste entier dans la page.
 ?>
 <header class="entete-ecran<?= $retour === null ? ' entete-ecran--sans-retour' : '' ?>">
     <?php if ($retour !== null): ?>
@@ -12,10 +12,10 @@
 </header>
 <main class="profil">
     <div class="identite">
-        <p class="identite__pseudo texte-coupe"><?= e($pseudo) ?></p>
+        <p class="identite__pseudo texte-ajuste" style="--longueur: <?= longueurVisible($pseudo) ?>"><?= e($pseudo) ?></p>
         <p>
             <span class="identite__libelle profil__libelle">Ton identifiant · celui qui t'ouvre la porte</span><br>
-            <span class="identite__identifiant texte-coupe"><?= e($identifiant) ?></span>
+            <span class="identite__identifiant texte-ajuste" style="--longueur: <?= longueurVisible($identifiant) ?>"><?= e($identifiant) ?></span>
         </p>
     </div>
     <?php if ($carteDuo) {

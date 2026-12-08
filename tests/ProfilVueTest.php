@@ -3,7 +3,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-// Vue.php définit e() ; les deux contrôleurs donnent le paramètre d'origine des liens vers B3 et F2. Aucun n'a de dépendance au chargement.
+// Vue.php définit e() et longueurVisible() ; les deux contrôleurs donnent le paramètre d'origine des liens vers B3 et F2. Aucun n'a de dépendance au chargement.
 require_once __DIR__ . '/../app/noyau/Vue.php';
 require_once __DIR__ . '/../app/controleurs/ReglesControleur.php';
 require_once __DIR__ . '/../app/controleurs/QuitterDuoControleur.php';
@@ -11,10 +11,9 @@ require_once __DIR__ . '/../app/controleurs/QuitterDuoControleur.php';
 class ProfilVueTest extends TestCase
 {
     // Rend la vue comme Vue::rendre le ferait, sans gabarit d'en-tête ni de pied : variante « duo activé » par défaut, « sans duo » si $sansDuo.
-    private function rendre(bool $sansDuo = false): string
+    private function rendre(bool $sansDuo = false, string $pseudo = 'Léa <b>'): string
     {
         $vue = 'f1-profil';
-        $pseudo = 'Léa <b>';
         $identifiant = 'lea.martin&co';
         $carteDuo = !$sansDuo;
         $partenaire = $sansDuo ? null : 'Tom';
@@ -41,14 +40,26 @@ class ProfilVueTest extends TestCase
         $html = $this->rendre();
 
         $this->assertStringContainsString('<header class="entete-ecran entete-ecran--sans-retour">', $html);
-        $this->assertStringContainsString('<p class="identite__pseudo texte-coupe">Léa &lt;b&gt;</p>', $html);
-        $this->assertStringContainsString('<span class="identite__identifiant texte-coupe">lea.martin&amp;co</span>', $html);
+        $this->assertStringContainsString('<p class="identite__pseudo texte-ajuste" style="--longueur: 7">Léa &lt;b&gt;</p>', $html);
+        $this->assertStringContainsString('<span class="identite__identifiant texte-ajuste" style="--longueur: 13">lea.martin&amp;co</span>', $html);
         $this->assertStringContainsString('<span class="initiales initiales--joueur carte-duo__initiales" aria-hidden="true">L</span>', $html);
         $this->assertStringContainsString('<span class="initiales initiales--partenaire carte-duo__initiales" aria-hidden="true">T</span>', $html);
         $this->assertStringContainsString('<p class="carte-duo__texte texte-coupe">Tu es en duo avec Tom</p>', $html);
         $this->assertSame(3, substr_count($html, 'class="liste-liens__lien"'));
         $this->assertStringContainsString('class="zone-sensible__lien bouton bouton--secondaire"', $html);
         $this->assertStringContainsString('class="zone-sensible__lien zone-sensible__lien--discret lien"', $html);
+    }
+
+    // Spec #160 : la taille du pseudo se calcule sur ce que voit le joueur. Un émoji composé (famille : sept points de code) compte pour un caractère,
+    // et le pseudo reste entier dans la page, pour le lecteur d'écran, même quand l'écran l'abrège (cadrage § 9).
+    public function testLaLongueurDuPseudoCompteLesCaracteresVisibles(): void
+    {
+        $html = $this->rendre(pseudo: "Zoé \u{1F469}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}");
+
+        $this->assertStringContainsString(
+            "<p class=\"identite__pseudo texte-ajuste\" style=\"--longueur: 5\">Zoé \u{1F469}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}</p>",
+            $html,
+        );
     }
 
     // Sans duo : ni carte du duo ni initiales, l'en-tête garde sa flèche.

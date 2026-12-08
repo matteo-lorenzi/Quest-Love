@@ -70,6 +70,17 @@ body, h1, h2, p { margin: 0; }
     --taille-7: 3.5rem;
     --taille-8: 6.25rem;
     --taille-9: 9.375rem;
+    /* Chasse : avance d'une lettre rapportée à la taille de la police, pire cas mesuré dans Chrome sur « W » et « M » (spec #160) ;
+       Big Shoulders Display 900 : W 0,800, M 0,745 ; Anton : M 0,746, W 0,712 ; Instrument Sans 700 : W 1,079, M 0,894. À remesurer si une police change. */
+    --chasse-titre: 0.8;
+    --chasse-titre-evenement: 0.75;
+    --chasse-texte: 1.08;
+    /* Réglages de la classe texte-ajuste (composants.css), valeurs par défaut : chaque composant pose sa police (--chasse) et sa taille de maquette ;
+       --longueur est écrite par la vue dans l'attribut style. */
+    --longueur: 1;
+    --chasse: var(--chasse-titre);
+    --taille-ajuste-max: var(--taille-8);
+    --taille-ajuste-min: var(--taille-5);
 
     /* Forme. */
     --rayon-1: 0.875rem;

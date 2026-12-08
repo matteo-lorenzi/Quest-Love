@@ -39,6 +39,8 @@ const SCENARIOS = {
         { cadre: 'C1 défi réalisé, C3 réalisé', compte: 'yann', etapes: [{ attendu: '.socle-c1' }, { url: '?ecran=defi-recu', attendu: '.carte-defi' }] },
         { cadre: 'C1 journée blanche', compte: 'paul', etapes: [{ attendu: '.socle-c1--journee-blanche' }] },
         { cadre: 'C1 premier jour demain', compte: 'zoe', etapes: [{ attendu: '.socle-c1--premier-jour-demain' }] },
+        // Pseudo de 30 « W » et identifiant de 30 « m » : le pire cas des textes ajustés (spec #160).
+        { cadre: 'F1 pseudo le plus large', compte: 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm', etapes: [{ url: '?ecran=profil', attendu: '.identite' }] },
         { cadre: 'D1, D5', compte: 'rose', etapes: [{ attendu: '.bloc-evenement--expire' }, { url: '?ecran=evenement', attendu: '.bloc-evenement--zero' }] },
     ],
     // Après la bascule de midi : le rattrapage annule la mission de Jade, que son partenaire n'a pas suivie.
@@ -90,6 +92,36 @@ function mesurer() {
 
 const debordement = () => document.documentElement.scrollWidth - document.documentElement.clientWidth;
 
+// Textes ajustés (classe texte-ajuste) et textes en police d'affiche, un par un : la mesure de la page ne voit pas un texte coupé par « … »
+// ni un texte qui sort de sa boîte sans élargir la page (spec #160). Abrégé : contenu plus grand que la boîte, caché par overflow.
+// Le texte est mesuré par un Range (position des lettres, « … » et lignes cachées comprises), pas par scrollWidth, qui compterait le décor de ::before et ::after.
+// Déborde : lettres hors de la boîte, laissées visibles. En hauteur, il faut une demi-ligne cachée (le « … » après la dernière ligne permise) :
+// une police d'affiche à interligne serré dépasse sa ligne de quelques pixels sans rien perdre. Élément en ligne non mesuré (clientWidth nul) : il n'a pas de boîte à lui.
+function mesurerTextes(abregeEstUnEcart) {
+    const affiche = /^"?(Big Shoulders Display|Anton)/;
+    const ecarts = [];
+    document.querySelectorAll('body *').forEach((el) => {
+        const s = getComputedStyle(el);
+        if (!el.classList.contains('texte-ajuste') && !affiche.test(s.fontFamily)) return;
+        if (![...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim())) return;
+        if (el.clientWidth < 2 || el.closest('.texte-masque')) return;
+        const boite = el.getBoundingClientRect();
+        const gauche = boite.left + el.clientLeft + parseFloat(s.paddingLeft);
+        const droite = gauche + el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+        const bas = boite.top + el.clientTop + el.clientHeight;
+        const plage = document.createRange();
+        plage.selectNodeContents(el);
+        const lettres = plage.getBoundingClientRect();
+        const ligne = parseFloat(s.lineHeight) || parseFloat(s.fontSize);
+        const large = lettres.right > droite + 1 || lettres.left < gauche - 1;
+        const haut = lettres.bottom - bas > ligne / 2;
+        const texte = `« ${el.textContent.trim().slice(0, 30)} »`;
+        if ((large && s.overflowX === 'visible') || (haut && s.overflowY === 'visible')) ecarts.push(`texte qui déborde de sa boîte ${texte}`);
+        else if ((large || haut) && abregeEstUnEcart) ecarts.push(`texte abrégé par « … » ${texte}`);
+    });
+    return ecarts;
+}
+
 // Élément focalisé sans contour ni ombre : focus invisible.
 const focusInvisible = () => {
     const e = document.activeElement;
@@ -113,10 +145,13 @@ async function verifierEtape(page, base, etape, nom, sortie) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.screenshot({ path: path.join(sortie, `${nom}-390.png`), fullPage: true });
     ecarts.push(...await page.evaluate(mesurer));
+    ecarts.push(...await page.evaluate(mesurerTextes, true));
     await page.setViewportSize({ width: 195, height: 422 });
     await page.screenshot({ path: path.join(sortie, `${nom}-200.png`), fullPage: true });
     const deborde = await page.evaluate(debordement);
     if (deborde > 0) ecarts.push(`déborde de ${deborde} px à 200 %`);
+    // À 200 %, un « … » sur un pseudo extrême est toléré (cadrage § 9) : seul le débordement compte.
+    ecarts.push(...(await page.evaluate(mesurerTextes, false)).map((e) => `${e} à 200 %`));
     await page.setViewportSize({ width: 390, height: 844 });
 
     for (let i = 0; i < 14; i++) {

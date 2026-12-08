@@ -316,6 +316,7 @@ Exigences et niveau visé : cadrage § 9. Traductions techniques qui n'en décou
 - **`composants.css`** — les quatre composants partagés, navigation, boutons, champs.
 - **`ecrans.css`** — ce qui ne sert qu'à un écran. Doit rester le plus petit des trois ; s'il grossit, c'est qu'un composant manque.
 - Mobile d'abord : les requêtes de média n'ajoutent que l'adaptation grand écran.
+- **Texte ajusté à sa boîte** (classe `texte-ajuste`, spec #160) — un texte en police d'affiche prend la plus grande taille qui tient sur une ligne, sans dépasser celle de la maquette, au lieu d'être coupé par « … ». La vue écrit le nombre de caractères visibles dans l'attribut `style` (`style="--longueur: <?= longueurVisible($pseudo) ?>"`, fonction de `noyau/Vue.php`, en graphèmes : un émoji composé compte pour un ; repli sur les points de code sans l'extension `intl`) ; la feuille calcule `max(plancher, min(maquette, 100cqi / (--longueur × --chasse)))`, le parent devenant conteneur (`container-type: inline-size`) pour que `cqi` mesure sa largeur. La chasse est la largeur d'une lettre rapportée à la taille, un jeton par police dans `base.css`, mesurée dans Chrome sur « W » et « M » (pire cas) : un texte ordinaire est donc un peu plus petit qu'il ne pourrait. Au plancher (`--taille-ajuste-min`, `--taille-5` par défaut), le texte passe sur trois lignes au plus, puis « … » ; il reste entier dans le HTML pour le lecteur d'écran (cadrage § 9). Choisi contre une mesure en JavaScript (exacte, mais coupée sans script, § 4.3) et contre des paliers calculés par le serveur (trop grossiers). Un nouveau texte : la classe, `--longueur` dans la vue, et dans son bloc `--taille-ajuste-max` (sa taille de maquette) et `--chasse` si sa police n'est pas Big Shoulders. La recette (`scripts/recette.sh`) mesure chacun de ces textes : écart s'il déborde, ou s'il est abrégé à 390 px.
 - Contrôlé par `scripts/verifier.sh` : couleur brute hors de `base.css`, `var(--x)` jamais défini dans `base.css`, URL `http` dans une feuille, `ecrans.css` plus gros qu'une des deux autres.
 
 ---
@@ -497,6 +498,7 @@ Piège de WAMP : le cache d'opcodes d'Apache (`opcache.revalidate_freq=2`) ne re
 - une mission expirée, `date_decouverte` nulle, pour la variante « jamais découvert » ;
 - une journée blanche par refus et une par choix manquant (mission annulée) ; la seconde (duo 8, Jade et Owen) ne se montre qu'après 12 h ou avec `HORLOGE_DECALAGE` (§ 3.8) : avant, Jade lit l'état 4 et Owen l'état 3 ;
 - un joueur à 1 point de vie, pour atteindre D5 en une action ;
+- un duo aux pseudos les plus larges (30 « W » et 30 émojis, identifiant de 30 « m »), pour la recette des textes ajustés (§ 4.5) ;
 - _(lot 2)_ un gage en attente.
 
 Cadrage § 6.4.
