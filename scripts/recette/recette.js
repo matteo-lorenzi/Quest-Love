@@ -39,8 +39,10 @@ const SCENARIOS = {
         { cadre: 'C1 défi réalisé, C3 réalisé', compte: 'yann', etapes: [{ attendu: '.socle-c1' }, { url: '?ecran=defi-recu', attendu: '.carte-defi' }] },
         { cadre: 'C1 journée blanche', compte: 'paul', etapes: [{ attendu: '.socle-c1--journee-blanche' }] },
         { cadre: 'C1 premier jour demain', compte: 'zoe', etapes: [{ attendu: '.socle-c1--premier-jour-demain' }] },
-        // Pseudo de 30 « W » et identifiant de 30 « m » : le pire cas des textes ajustés (spec #160).
-        { cadre: 'F1 pseudo le plus large', compte: 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm', etapes: [{ url: '?ecran=profil', attendu: '.identite' }] },
+        // Duo 12, le pire cas des textes ajustés (spec #160) : pseudo de 30 « W » et identifiant de 30 « m », appairé au pseudo de 30 émojis.
+        // Chacun voit les deux pseudos sur C1 et celui de l'autre sur la carte duo de F1.
+        { cadre: 'C1, F1 pseudo le plus large', compte: 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm', etapes: [{ attendu: '.socle-c1--question' }, { url: '?ecran=profil', attendu: '.identite' }] },
+        { cadre: 'C1, F1 pseudo en émojis', compte: 'emojis', etapes: [{ attendu: '.socle-c1--question' }, { url: '?ecran=profil', attendu: '.identite' }] },
         { cadre: 'D1, D5', compte: 'rose', etapes: [{ attendu: '.bloc-evenement--expire' }, { url: '?ecran=evenement', attendu: '.bloc-evenement--zero' }] },
     ],
     // Après la bascule de midi : le rattrapage annule la mission de Jade, que son partenaire n'a pas suivie.

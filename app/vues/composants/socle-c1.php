@@ -1,6 +1,7 @@
 <?php
 // Composant socle de l'accueil — C1 — parcours 2 (journée de jeu) — lot 1 — B. Deux colonnes symétriques, élément commun sous elles, zone d'action pleine largeur.
 // Reçoit : $etat (EtatAccueil), $pseudo, $partenaire (pseudo ou null), $pv, $pvPartenaire (null sans partenaire), $defi (carte du jour : défi envoyé à l'état 4, défi reçu découvert à l'état 6, sinon null), $defiEnvoye (StatutMission du défi envoyé une fois révélé, ou null), $jeton. Chaque état de l'accueil est une variante de ce socle (doc technique § 4.2).
+// Pseudos en texte-ajuste : la vue écrit leur longueur visible, la feuille en tire la taille (doc technique § 4.5) ; le texte reste entier dans la page.
 
 $nomPartenaire = $partenaire ?? 'ton partenaire';
 $modificateur = $etat->modificateur();
@@ -34,7 +35,7 @@ $statutEnvoye = match ($defiEnvoye) {
         $classesInitiales = 'initiales--joueur socle-c1__initiales';
         require __DIR__ . '/initiales.php';
         ?>
-        <p class="socle-c1__pseudo"><?= e($pseudo) ?></p>
+        <p class="socle-c1__pseudo texte-ajuste" style="--longueur: <?= longueurVisible($pseudo) ?>"><?= e($pseudo) ?></p>
         <?php
         $pvJauge = $pv;
         $classesJauge = 'jauge-pv--colonne socle-c1__pv';
@@ -52,7 +53,7 @@ $statutEnvoye = match ($defiEnvoye) {
             require __DIR__ . '/initiales.php';
         }
         ?>
-        <p class="socle-c1__pseudo"><?= e($nomPartenaire) ?></p>
+        <p class="socle-c1__pseudo texte-ajuste" style="--longueur: <?= longueurVisible($nomPartenaire) ?>"><?= e($nomPartenaire) ?></p>
         <?php if ($pvPartenaire !== null) {
             $pvJauge = $pvPartenaire;
             $classesJauge = 'jauge-pv--colonne socle-c1__pv';

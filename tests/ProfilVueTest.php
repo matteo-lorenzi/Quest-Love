@@ -11,12 +11,12 @@ require_once __DIR__ . '/../app/controleurs/QuitterDuoControleur.php';
 class ProfilVueTest extends TestCase
 {
     // Rend la vue comme Vue::rendre le ferait, sans gabarit d'en-tête ni de pied : variante « duo activé » par défaut, « sans duo » si $sansDuo.
-    private function rendre(bool $sansDuo = false, string $pseudo = 'Léa <b>'): string
+    private function rendre(bool $sansDuo = false, string $pseudo = 'Léa <b>', string $nomPartenaire = 'Tom'): string
     {
         $vue = 'f1-profil';
         $identifiant = 'lea.martin&co';
         $carteDuo = !$sansDuo;
-        $partenaire = $sansDuo ? null : 'Tom';
+        $partenaire = $sansDuo ? null : $nomPartenaire;
         $barre = !$sansDuo;
         $retour = $sansDuo ? 'salle-attente' : null;
         $jeton = 'jeton-de-test';
@@ -44,7 +44,7 @@ class ProfilVueTest extends TestCase
         $this->assertStringContainsString('<span class="identite__identifiant texte-ajuste" style="--longueur: 13">lea.martin&amp;co</span>', $html);
         $this->assertStringContainsString('<span class="initiales initiales--joueur carte-duo__initiales" aria-hidden="true">L</span>', $html);
         $this->assertStringContainsString('<span class="initiales initiales--partenaire carte-duo__initiales" aria-hidden="true">T</span>', $html);
-        $this->assertStringContainsString('<p class="carte-duo__texte texte-coupe">Tu es en duo avec Tom</p>', $html);
+        $this->assertStringContainsString('<p class="carte-duo__texte texte-ajuste" style="--longueur: 21">Tu es en duo avec Tom</p>', $html);
         $this->assertSame(3, substr_count($html, 'class="liste-liens__lien"'));
         $this->assertStringContainsString('class="zone-sensible__lien bouton bouton--secondaire"', $html);
         $this->assertStringContainsString('class="zone-sensible__lien zone-sensible__lien--discret lien"', $html);
@@ -58,6 +58,17 @@ class ProfilVueTest extends TestCase
 
         $this->assertStringContainsString(
             "<p class=\"identite__pseudo texte-ajuste\" style=\"--longueur: 5\">Zoé \u{1F469}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}</p>",
+            $html,
+        );
+    }
+
+    // Spec #160 : sur la carte du duo, la longueur est celle de la phrase que voit le joueur, émoji composé compté pour un, pseudo du partenaire entier dans la page.
+    public function testLaLongueurDeLaCarteDuoCompteLesCaracteresVisibles(): void
+    {
+        $html = $this->rendre(nomPartenaire: "Tom \u{1F469}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}");
+
+        $this->assertStringContainsString(
+            "<p class=\"carte-duo__texte texte-ajuste\" style=\"--longueur: 23\">Tu es en duo avec Tom \u{1F469}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}</p>",
             $html,
         );
     }

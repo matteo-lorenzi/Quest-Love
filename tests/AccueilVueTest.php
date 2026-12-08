@@ -3,7 +3,7 @@
 
 use PHPUnit\Framework\TestCase;
 
-// Vue.php définit e() ; les deux contrôleurs donnent le paramètre d'origine des liens vers F2 et B3. Les entités viennent du chargement automatique de l'amorce.
+// Vue.php définit e() et longueurVisible() ; les deux contrôleurs donnent le paramètre d'origine des liens vers F2 et B3. Les entités viennent du chargement automatique de l'amorce.
 require_once __DIR__ . '/../app/noyau/Vue.php';
 require_once __DIR__ . '/../app/controleurs/ReglesControleur.php';
 require_once __DIR__ . '/../app/controleurs/QuitterDuoControleur.php';
@@ -11,10 +11,10 @@ require_once __DIR__ . '/../app/controleurs/QuitterDuoControleur.php';
 class AccueilVueTest extends TestCase
 {
     // Rend la vue comme Vue::rendre le ferait, sans gabarit d'en-tête ni de pied ; la barre basse est incluse par la vue elle-même.
-    private function rendre(EtatAccueil $etat, int $pv = 3, ?int $pvPartenaire = 5, ?Defi $defi = null, string $pseudo = 'Jade'): string
+    private function rendre(EtatAccueil $etat, int $pv = 3, ?int $pvPartenaire = 5, ?Defi $defi = null, string $pseudo = 'Jade', string $nomPartenaire = 'Owen'): string
     {
         $vue = 'c1-accueil';
-        $partenaire = $pvPartenaire === null ? null : 'Owen';
+        $partenaire = $pvPartenaire === null ? null : $nomPartenaire;
         $defiEnvoye = null;
         $confirmerNon = false;
         $message = null;
@@ -43,8 +43,20 @@ class AccueilVueTest extends TestCase
 
         $this->assertStringContainsString('<span class="initiales initiales--joueur socle-c1__initiales" aria-hidden="true">É</span>', $html);
         $this->assertStringContainsString('<span class="initiales initiales--partenaire socle-c1__initiales" aria-hidden="true">O</span>', $html);
-        $this->assertStringContainsString('<p class="socle-c1__pseudo">éva &lt;b&gt;</p>', $html);
-        $this->assertStringContainsString('<p class="socle-c1__pseudo">Owen</p>', $html);
+        $this->assertStringContainsString('<p class="socle-c1__pseudo texte-ajuste" style="--longueur: 7">éva &lt;b&gt;</p>', $html);
+        $this->assertStringContainsString('<p class="socle-c1__pseudo texte-ajuste" style="--longueur: 4">Owen</p>', $html);
+    }
+
+    // Spec #160 : la taille du pseudo du partenaire se calcule sur ce que voit le joueur. Un émoji composé (famille : sept points de code) compte pour un,
+    // et le pseudo reste entier dans la page, pour le lecteur d'écran, même quand l'écran l'abrège (cadrage § 9).
+    public function testLaLongueurDuPseudoDuPartenaireCompteLesCaracteresVisibles(): void
+    {
+        $html = $this->rendre(EtatAccueil::ATirer, nomPartenaire: "Tom \u{1F469}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}");
+
+        $this->assertStringContainsString(
+            "<p class=\"socle-c1__pseudo texte-ajuste\" style=\"--longueur: 5\">Tom \u{1F469}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}</p>",
+            $html,
+        );
     }
 
     // Sans partenaire : « ton partenaire » écrit, sans bulle d'initiale qui ne désignerait personne, et sans sa jauge.
@@ -53,7 +65,7 @@ class AccueilVueTest extends TestCase
         $html = $this->rendre(EtatAccueil::JourneeBlanche, pvPartenaire: null);
 
         $this->assertStringNotContainsString('initiales--partenaire', $html);
-        $this->assertStringContainsString('<p class="socle-c1__pseudo">ton partenaire</p>', $html);
+        $this->assertStringContainsString('<p class="socle-c1__pseudo texte-ajuste" style="--longueur: 14">ton partenaire</p>', $html);
         $this->assertSame(1, substr_count($html, 'class="jauge-pv jauge-pv--colonne socle-c1__pv"'));
     }
 
