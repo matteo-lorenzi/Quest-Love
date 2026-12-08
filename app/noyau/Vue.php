@@ -1,5 +1,5 @@
 <?php
-// Rendu des vues, échappement de sortie et format des durées — tous écrans — lot 1 — commun.
+// Rendu des vues, échappement de sortie, longueur visible des textes et format des durées — tous écrans — lot 1 — commun.
 
 class Vue
 {
@@ -30,6 +30,23 @@ class Vue
 function e(?string $texte): string
 {
     return htmlspecialchars($texte ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+// Nombre de caractères que voit le joueur, pour la classe texte-ajuste (doc technique § 4.5) : un émoji composé compte pour un.
+// Affichage seulement : la borne du pseudo reste comptée en points de code après NFC (cadrage § 6.6).
+// Repli sur les points de code si l'extension intl manque (non vérifiée sur Azrael) ou si le texte n'est pas de l'UTF-8 valide (grapheme_strlen rend alors false ou null).
+function longueurVisible(string $texte): int
+{
+    $graphemes = function_exists('grapheme_strlen') ? grapheme_strlen($texte) : null;
+    return is_int($graphemes) ? $graphemes : mb_strlen($texte, 'UTF-8');
+}
+
+// Longueur visible du mot le plus long, pour un titre de plusieurs mots en texte-ajuste (spec #160) : la ligne se coupe aux espaces et après un trait d'union,
+// c'est donc ce mot qui doit tenir sur une ligne pour qu'aucun mot ne soit cassé en plein milieu. L'espace insécable (typographie française avant « ! ») ne coupe pas la ligne : pas de \s.
+function longueurMot(string $texte): int
+{
+    $mots = preg_split('/[ \t\r\n]+|(?<=-)/u', $texte, -1, PREG_SPLIT_NO_EMPTY) ?: [$texte];
+    return max(array_map('longueurVisible', $mots));
 }
 
 // Durée restante en « 2 h 05 » (C2, C3), à la minute supérieure : 30 s restantes ne s'affichent pas « 0 h 00 ». Même arrondi dans echeance.js.

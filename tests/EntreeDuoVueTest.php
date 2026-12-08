@@ -50,7 +50,7 @@ class EntreeDuoVueTest extends TestCase
 
         $this->assertStringContainsString('<section class="code-invitation" aria-labelledby="titre-code">', $html);
         $this->assertStringContainsString('<span class="texte-masque">K7RM-42QX</span>', $html);
-        $this->assertStringContainsString('<span class="code-invitation__tuiles" aria-hidden="true"><span class="code-invitation__tuile">K</span>', $html);
+        $this->assertStringContainsString('<span class="code-invitation__tuiles" aria-hidden="true">', $html);
         $this->assertSame(8, substr_count($html, 'class="code-invitation__tuile"'));
         $this->assertSame(1, substr_count($html, 'class="code-invitation__separateur"'));
         $this->assertStringContainsString('<div class="message-attente">', $html);
@@ -103,12 +103,56 @@ class EntreeDuoVueTest extends TestCase
         $this->assertStringNotContainsString('Passer', $html);
     }
 
+    // Spec #160 : le titre d'attente de B2 se règle sur son mot le plus long, le pseudo du partenaire compté en caractères visibles (émoji composé pour un),
+    // « partenaire » quand il n'est pas encore connu ; le pseudo reste entier dans la page.
+    public function testLeTitreDAttenteSeRegleSurLePseudoDuPartenaire(): void
+    {
+        $long = str_repeat('W', 30);
+        $html = self::rendre('b2-onboarding', ['attente' => true, 'pseudo' => 'Jade', 'partenaire' => $long]);
+        $this->assertStringContainsString('<h1 class="onboarding__titre texte-ajuste" style="--longueur: 30">En attente de ' . $long . '</h1>', $html);
+
+        $famille = str_repeat("\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}", 8);
+        $html = self::rendre('b2-onboarding', ['attente' => true, 'pseudo' => 'Jade', 'partenaire' => $famille]);
+        $this->assertStringContainsString('style="--longueur: 8">En attente de ' . $famille . '</h1>', $html);
+
+        $html = self::rendre('b2-onboarding', ['attente' => true, 'pseudo' => 'Jade', 'partenaire' => null]);
+        $this->assertStringContainsString('style="--longueur: 10">En attente de ton partenaire</h1>', $html);
+    }
+
     // B3 : chaque règle en section regle, intertitre et texte.
     public function testReglesEnListe(): void
     {
         $html = self::rendre('b3-regles', ['regles' => Regles::toutes(), 'retour' => 'ecran=accueil']);
 
         $this->assertSame(count(Regles::toutes()), substr_count($html, '<section class="regle"'));
-        $this->assertSame(count(Regles::toutes()), substr_count($html, 'class="regle__titre"'));
+        $this->assertSame(count(Regles::toutes()), substr_count($html, 'class="regle__titre texte-ajuste"'));
+    }
+
+    // Spec #160 : le titre de règle se règle sur son mot le plus long (« partenaire », « tournant »), en B3 comme en B2.
+    public function testLeTitreDeRegleSeRegleSurSonMotLePlusLong(): void
+    {
+        $regles = Regles::toutes();
+        $liste = self::rendre('b3-regles', ['regles' => $regles, 'retour' => 'ecran=accueil']);
+        $fil = self::rendre('b2-onboarding', [
+            'attente' => false, 'regle' => $regles[1], 'titres' => array_column($regles, 'titre'), 'etape' => 2, 'total' => 3,
+        ]);
+
+        $this->assertStringContainsString('<h2 class="regle__titre texte-ajuste" id="regle-0" style="--longueur: 10">Un défi pour ton partenaire</h2>', $liste);
+        $this->assertStringContainsString('<h2 class="onboarding__titre regle__titre texte-ajuste" style="--longueur: 8">Midi, le grand tournant</h2>', $fil);
+    }
+
+    // Spec #160 : le code d'invitation passe sur deux lignes, la première finie par le tiret, chacune réglée sur la moitié la plus longue (cinq caractères, tiret compris).
+    // Le lecteur d'écran a le code entier, d'un seul tenant : le texte masqué, hors des lignes de tuiles.
+    public function testLeCodeSAfficheEnDeuxMoities(): void
+    {
+        $html = self::salleAttente();
+        $tuile = fn (string $caractere) => '<span class="code-invitation__tuile">' . $caractere . '</span>';
+        $ligne = '<span class="code-invitation__ligne texte-ajuste" style="--longueur: 5">';
+
+        $this->assertStringContainsString('<span class="texte-masque">K7RM-42QX</span>', $html);
+        $this->assertSame(2, substr_count($html, $ligne));
+        $this->assertStringContainsString($ligne . $tuile('K') . $tuile('7') . $tuile('R') . $tuile('M') . '<span class="code-invitation__separateur">-</span></span>', $html);
+        $this->assertStringContainsString($ligne . $tuile('4') . $tuile('2') . $tuile('Q') . $tuile('X') . '</span>', $html);
+        $this->assertStringNotContainsString('code-invitation__code texte-ajuste', $html);
     }
 }

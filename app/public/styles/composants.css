@@ -78,13 +78,14 @@
     gap: var(--espace-1) var(--espace-2);
 }
 
+/* Pseudo ajusté (§ 4.5) sur toute la largeur de la colonne, sous la bulle : à côté d'elle, il n'aurait que 107 px à 390 px, où 30 émojis ne tiennent
+   en quatre lignes qu'à 10 px. Sur la colonne (171 px), ils tiennent au plancher --taille-3, huit par ligne ; un pseudo court garde la taille de la maquette. */
 .socle-c1__pseudo {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    --taille-ajuste-max: var(--taille-5);
+    --taille-ajuste-min: var(--taille-3);
+    grid-column: 1 / -1;
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-5);
     line-height: 1;
     text-transform: uppercase;
     color: var(--couleur-accent);
@@ -109,7 +110,7 @@
 
 @media (min-width: 22rem) {
     .socle-c1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .socle-c1__pseudo { font-size: var(--taille-6); }
+    .socle-c1__pseudo { --taille-ajuste-max: var(--taille-6); }
 }
 
 /* Zone d'action : la seule action utile de la journée, pleine largeur sous le socle. */
@@ -274,13 +275,13 @@
     transform: rotate(-4deg);
 }
 
+/* Titre en texte ajusté (§ 4.5), réglé sur son mot le plus long : il passe à la ligne aux espaces sans casser un mot. */
 .carte-defi__titre {
+    --taille-ajuste-max: var(--taille-6);
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-6);
     line-height: 0.95;
     text-transform: uppercase;
-    overflow-wrap: anywhere;
     color: var(--couleur-accent);
 }
 
@@ -353,19 +354,19 @@
     transform: rotate(-4deg);
 }
 
+/* Accroche en texte ajusté (§ 4.5), réglée sur son mot le plus long. */
 .presentation__accroche {
+    --taille-ajuste-max: var(--taille-8);
     order: -1;
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-8);
     line-height: 0.85;
     text-transform: uppercase;
-    overflow-wrap: anywhere;
     color: var(--couleur-accent);
 }
 
-/* Le titre long de la variante invitation tient sur l'écran de 390 px. */
-.presentation--invitation .presentation__accroche { font-size: var(--taille-7); }
+/* Taille de maquette plus petite pour le titre long de la variante invitation. */
+.presentation--invitation .presentation__accroche { --taille-ajuste-max: var(--taille-7); }
 .presentation--invitation .presentation__etiquette { order: -2; }
 
 .presentation__actions {
@@ -537,24 +538,39 @@
 .code-invitation__code {
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-7);
     line-height: 1;
     letter-spacing: 0.02em;
-    overflow-wrap: anywhere;
     color: var(--couleur-accent);
+    /* Copie : un clic ou un glisser sur le code prend tout le paragraphe, soit le code entier du texte masqué ; les tuiles ne se sélectionnent pas
+       (chaque tuile ajouterait un saut de ligne) et laissent passer le clic jusqu'au paragraphe. */
+    user-select: all;
 }
 
-/* Code en tuiles (récit 22) : un caractère par tuile, le tiret en simple séparateur ; les tuiles passent à la ligne à 200 %. */
+/* Code en tuiles (récit 22) : un caractère par tuile, le tiret en simple séparateur, sur deux lignes (« XXXX- » puis « XXXX »). */
 .code-invitation__tuiles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-1);
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Chaque ligne en texte ajusté (§ 4.5), réglée sur cinq caractères : taille de la maquette à 390 px, plus petite à 200 %. La chasse est celle d'une tuile et de son écart,
+   plus large qu'une lettre (jeton de base.css) ; marge intérieure et écart en em pour qu'elle reste juste à toute taille. Plancher à --taille-4 : à --taille-5 (défaut),
+   « WWWW- » ne tient pas à 200 %. display: flex l'emporte sur celui de .texte-ajuste (sélecteur plus précis) : les tuiles restent en rangée. */
+.code-invitation__tuiles > .texte-ajuste {
+    --chasse: var(--chasse-code-invitation);
+    --taille-ajuste-max: var(--taille-7);
+    --taille-ajuste-min: var(--taille-4);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--espace-1);
+    gap: 0.1em;
 }
 
 .code-invitation__tuile {
     min-width: 1.1em;
-    padding: var(--espace-1);
+    padding: 0.1em;
     border: var(--bordure-1) solid var(--couleur-trait);
     border-radius: var(--rayon-1);
     background: var(--couleur-fond);
@@ -588,9 +604,13 @@
 
 .message-attente__actions .bouton { width: 100%; }
 
-/* Carte du duo (B1, B2) : deux initiales face à face, puis la phrase qui nomme le partenaire. */
+/* Carte du duo (B1, B2, F1) : deux initiales face à face, puis la phrase qui nomme le partenaire.
+   Conteneur du texte ajusté : elle prend toute la largeur (align-self), sans quoi B1, qui centre ses blocs, la réduirait à rien.
+   Une phrase trop longue pour tenir à côté des bulles passe dessous (à 200 %, il ne lui restait que 19 px). */
 .carte-duo {
+    align-self: stretch;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--espace-2);
     max-width: 100%;
@@ -599,8 +619,16 @@
     background: var(--couleur-fond-carte);
 }
 
+/* Bulles à leur taille : une phrase longue les écrasait. */
+.carte-duo__initiales { flex-shrink: 0; }
 .carte-duo__initiales + .carte-duo__initiales { margin-left: calc(-1 * var(--espace-3)); }
-.carte-duo__texte { min-width: 0; font-weight: var(--graisse-demi); }
+/* Phrase en police de texte : elle garde sa taille (la spec #160 ne rétrécit que les polices d'affiche) ; texte-ajuste la passe à la ligne, quatre lignes puis « … ». */
+.carte-duo__texte {
+    --taille-ajuste-max: var(--taille-4);
+    --taille-ajuste-min: var(--taille-4);
+    min-width: 0;
+    font-weight: var(--graisse-demi);
+}
 
 /* Onboarding (B2) : progression, annonce en brique, fil des règles, action pleine largeur. */
 .etape-onboarding {
@@ -615,10 +643,17 @@
 .etape-onboarding--attente .onboarding__titre {
     font-family: var(--police-titre-evenement);
     font-weight: var(--graisse-normale);
-    font-size: var(--taille-6);
     line-height: 1;
     text-transform: uppercase;
     color: var(--couleur-accent);
+}
+
+.etape-onboarding__annonce-duo { font-size: var(--taille-6); }
+
+/* Titre d'attente en texte ajusté (§ 4.5), réglé sur son mot le plus long (le pseudo du partenaire). Pas de font-size ici : ce sélecteur, plus précis, l'emporterait sur .texte-ajuste. */
+.etape-onboarding--attente .onboarding__titre {
+    --chasse: var(--chasse-titre-evenement);
+    --taille-ajuste-max: var(--taille-6);
 }
 
 /* Fil qui relie les règles : trait brique à gauche, décor sans contenu. */
@@ -657,18 +692,20 @@
     margin-block: var(--espace-4);
 }
 
+/* Titre en texte ajusté (§ 4.5), réglé sur son mot le plus long. Sa taille de maquette est déjà le plancher par défaut :
+   il descend à --taille-4 pour que « partenaire » tienne entier à 200 %. */
 .regle__titre {
+    --taille-ajuste-max: var(--taille-5);
+    --taille-ajuste-min: var(--taille-4);
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-5);
     line-height: 1;
     text-transform: uppercase;
     color: var(--couleur-accent);
 }
 
 .regle--fil { margin-block: 0; }
-/* Plafonné en vw : à 200 %, « partenaire » en --taille-6 dépasse la largeur de l'écran. */
-.regle--fil .regle__titre { font-size: min(var(--taille-6), 13vw); }
+.regle--fil .regle__titre { --taille-ajuste-max: var(--taille-6); }
 
 .regle--fil .regle__texte {
     padding: var(--espace-3);
@@ -804,25 +841,49 @@
     white-space: nowrap;
 }
 
-/* Texte entier dans la page, « … » ajouté à l'affichage quand il déborde : le lecteur d'écran lit tout (F1, cadrage § 9). */
-.texte-coupe {
-    display: block;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+/* Texte ajusté à sa boîte (doc technique § 4.5) : la plus grande taille qui tient, jamais au-delà de celle de la maquette (--taille-ajuste-max).
+   Largeur du texte = --longueur (caractères visibles, écrite par la vue) × --chasse (largeur d'une lettre, en tailles de police) ; 100cqi = largeur du parent,
+   qui devient conteneur pour que cqi le mesure. Au plancher (--taille-ajuste-min), le texte passe à la ligne (en plein mot seulement s'il n'a pas d'espace), puis « … ».
+   Quatre lignes et non deux comme le prévoyait la spec (décision du binôme, 08/12) : sur F1 à 390 px, au plancher, 30 émojis (1 236 px) prennent quatre lignes de 358 px.
+   Sans JavaScript : la taille est juste dès l'affichage. Le texte reste entier dans la page pour le lecteur d'écran (cadrage § 9). */
+:has(> .texte-ajuste) { container-type: inline-size; }
+
+/* Paramètres de la classe et leurs valeurs par défaut : ce ne sont pas des jetons (doc technique § 2.4), ils sont déclarés avec elle. :where() leur donne une spécificité nulle,
+   pour que la valeur d'un composant l'emporte quel que soit l'ordre des règles. Un composant les pose donc sur l'élément qui porte texte-ajuste :
+   posés sur un parent, ils seraient masqués par ces défauts. --longueur est écrite par la vue dans l'attribut style. */
+:where(.texte-ajuste) {
+    --longueur: 1;
+    --chasse: var(--chasse-titre);
+    --taille-ajuste-max: var(--taille-8);
+    --taille-ajuste-min: var(--taille-5);
 }
 
-/* Identité de F1 : le pseudo en très grand, coupé par « … » s'il déborde, l'identifiant dessous. */
+.texte-ajuste {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    font-size: max(var(--taille-ajuste-min), min(var(--taille-ajuste-max), 100cqi / (var(--longueur) * var(--chasse))));
+}
+
+/* Identité de F1 : le pseudo en très grand, ajusté à la largeur de l'écran, l'identifiant dessous, ajusté entre la taille du texte et celle des étiquettes. */
 .identite__pseudo {
+    --taille-ajuste-max: var(--taille-8);
     font-family: var(--police-titre);
     font-weight: var(--graisse-noire);
-    font-size: var(--taille-8);
     line-height: 0.9;
     text-transform: uppercase;
     color: var(--couleur-accent);
 }
 
-.identite__identifiant { font-weight: var(--graisse-grasse); }
+.identite__identifiant {
+    --chasse: var(--chasse-texte);
+    --taille-ajuste-max: var(--taille-4);
+    --taille-ajuste-min: var(--taille-2);
+    font-weight: var(--graisse-grasse);
+}
 
 /* Liste de liens et d'actions en ligne (F1) : chaque ligne est une cible de 44 px au moins (cadrage § 9), séparée par un filet, numérotée par un compteur (décor). */
 .liste-liens {
@@ -916,13 +977,18 @@
     gap: var(--espace-4);
 }
 
+/* Le texte du titre est un span en texte ajusté (§ 4.5), réglé sur son mot le plus long ; le titre garde sa boîte pour le fil coupé de D1 (::after).
+   Les paramètres d'ajustement vont sur le span : posés sur le titre, ils seraient masqués par les défauts de texte-ajuste. */
+.bloc-evenement__titre > .texte-ajuste {
+    --chasse: var(--chasse-titre-evenement);
+    --taille-ajuste-max: var(--taille-6);
+}
+
 .bloc-evenement__titre {
     font-family: var(--police-titre-evenement);
     font-weight: var(--graisse-normale);
-    font-size: var(--taille-6);
     line-height: 0.95;
     text-transform: uppercase;
-    overflow-wrap: anywhere;
     color: var(--couleur-accent);
 }
 
@@ -954,7 +1020,8 @@ body:has(> :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--
     color: var(--couleur-texte-inverse);
 }
 
-:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__titre { font-size: var(--taille-7); color: var(--couleur-texte-inverse); }
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__titre { color: var(--couleur-texte-inverse); }
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__titre > .texte-ajuste { --taille-ajuste-max: var(--taille-7); }
 
 /* Sur fond accent, encre sur brique ne donne que 2,25:1 : le contour de focus passe en crème (note de la spec #132, correction 8). */
 :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) :focus-visible { outline-color: var(--couleur-focus-inverse); }

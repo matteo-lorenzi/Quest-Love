@@ -4,7 +4,7 @@
 ?>
 <main class="erreur bloc-evenement bloc-evenement--erreur">
     <img class="illustration bloc-evenement__illustration" src="medias/illustration-erreur.svg" alt="">
-    <h1 class="erreur__titre bloc-evenement__titre"><?= e($titre) ?></h1>
+    <h1 class="erreur__titre bloc-evenement__titre"><span class="texte-ajuste" style="--longueur: <?= longueurMot($titre) ?>"><?= e($titre) ?></span></h1>
     <p class="erreur__texte bloc-evenement__texte"><?= e($texte) ?></p>
     <a class="erreur__lien bouton bloc-evenement__action" href="index.php">[TEXTE À RÉDIGER : retour à l'accueil]</a>
 </main>

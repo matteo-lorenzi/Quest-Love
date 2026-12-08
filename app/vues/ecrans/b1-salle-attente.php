@@ -45,10 +45,17 @@ if (!$dejaEnDuo) {
         <section class="code-invitation" aria-labelledby="titre-code">
             <h2 class="code-invitation__titre" id="titre-code">Ton code</h2>
             <p class="code-invitation__consigne">Donne ce code à ton partenaire : il le saisit de son côté, et votre duo se forme.</p>
-            <?php // Tuiles cachées au lecteur d'écran, qui épellerait le code : il lit une fois le code entier, en texte masqué. ?>
+            <?php
+            // Tuiles cachées au lecteur d'écran, qui épellerait le code : il lit une fois le code entier, en texte masqué, que la copie prend aussi.
+            // Deux lignes de tuiles, « XXXX- » puis « XXXX », en texte ajusté sur la moitié la plus longue (§ 4.5) : les deux gardent la même taille.
+            $moities = str_split($code, 5);
+            $longueurMoitie = max(array_map('longueurVisible', $moities));
+            ?>
             <p class="salle-attente__code code-invitation__code">
                 <span class="texte-masque"><?= e($code) ?></span>
-                <span class="code-invitation__tuiles" aria-hidden="true"><?php foreach (str_split($code) as $caractere): ?><span class="code-invitation__<?= $caractere === '-' ? 'separateur' : 'tuile' ?>"><?= e($caractere) ?></span><?php endforeach ?></span>
+                <span class="code-invitation__tuiles" aria-hidden="true"><?php foreach ($moities as $moitie): ?>
+                    <span class="code-invitation__ligne texte-ajuste" style="--longueur: <?= $longueurMoitie ?>"><?php foreach (str_split($moitie) as $caractere): ?><span class="code-invitation__<?= $caractere === '-' ? 'separateur' : 'tuile' ?>"><?= e($caractere) ?></span><?php endforeach ?></span>
+                <?php endforeach ?></span>
             </p>
             <p class="echeance code-invitation__echeance">Valable une seule fois, jusqu'à <?= e($heure($echeance)) ?>.</p>
             <form class="code-invitation__nouveau-code" method="post" action="index.php?ecran=salle-attente">

@@ -4,15 +4,18 @@
 
 // Variante « entrée par invitation » : l'étiquette, le titre et l'accroche changent, et rien ne nomme l'invitant (cadrage § 6.3).
 $invite = $codeRecu !== null;
+// Accroche en texte ajusté (doc technique § 4.5) : sa taille se règle sur son mot le plus long.
+$accroche = $invite ? "Quelqu'un t'invite à jouer" : 'Quest & Love';
 ?>
 <main class="bienvenue presentation<?= $invite ? ' presentation--invitation' : '' ?>">
     <img class="illustration presentation__illustration" src="medias/illustration-ambiance.svg" alt="">
     <?php if ($invite): ?>
         <p class="presentation__etiquette">invitation reçue</p>
-        <h1 class="bienvenue__titre presentation__accroche">Quelqu'un t'invite à jouer</h1>
+    <?php endif ?>
+    <h1 class="bienvenue__titre presentation__accroche texte-ajuste" style="--longueur: <?= longueurMot($accroche) ?>"><?= e($accroche) ?></h1>
+    <?php if ($invite): ?>
         <p class="bienvenue__accroche presentation__promesse">Quest &amp; Love est un jeu à deux : chaque jour, tu choisis un défi pour ton partenaire, et lui un pour toi. Crée ton compte ou connecte-toi, ton code d'invitation t'attend en salle d'attente.</p>
     <?php else: ?>
-        <h1 class="bienvenue__titre presentation__accroche">Quest &amp; Love</h1>
         <p class="bienvenue__accroche presentation__promesse">Chaque jour, tu choisis un défi pour ton partenaire, et lui un pour toi. Relève le tien avant minuit, sinon tu perds un point de vie.</p>
     <?php endif ?>
 

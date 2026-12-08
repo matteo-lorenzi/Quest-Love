@@ -40,6 +40,14 @@ class EvenementVueTest extends TestCase
         $this->assertStringNotContainsString('illustration', $html);
     }
 
+    // Spec #160 : le titre se règle sur son mot le plus long (« expiré »), dans un span : le titre de D1 garde son fil coupé (::after), que la coupe du texte ajusté masquerait.
+    public function testLeTitreSeRegleSurSonMotLePlusLong(): void
+    {
+        $html = $this->rendre(Evenement::DefiExpire, 4, '02/12 — 00 h 00', PointsDeVieService::PENALITE);
+
+        $this->assertStringContainsString('<h1 class="bloc-evenement__titre"><span class="texte-ajuste" style="--longueur: 6">Défi expiré</span></h1>', $html);
+    }
+
     // D1 suivi de D5 : la jauge montre la chute à zéro, tous les cœurs en creux.
     public function testD1AZeroMontreTousLesCoeursEnCreux(): void
     {
@@ -80,7 +88,7 @@ class EvenementVueTest extends TestCase
         $html = ob_get_clean();
 
         $this->assertStringContainsString('<main class="erreur bloc-evenement bloc-evenement--erreur">', $html);
-        $this->assertStringContainsString('class="erreur__titre bloc-evenement__titre"', $html);
+        $this->assertStringContainsString('<h1 class="erreur__titre bloc-evenement__titre"><span class="texte-ajuste" style="--longueur: 11">Page introuvable</span></h1>', $html);
         $this->assertStringContainsString('<img class="illustration bloc-evenement__illustration" src="medias/illustration-erreur.svg" alt="">', $html);
         $this->assertStringContainsString('class="erreur__lien bouton bloc-evenement__action" href="index.php"', $html);
     }

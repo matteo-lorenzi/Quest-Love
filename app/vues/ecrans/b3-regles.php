@@ -11,7 +11,7 @@
     <p class="regles__intro">Voici tout ce qu'il faut savoir pour jouer à deux.</p>
     <?php foreach ($regles as $i => $regle): ?>
         <section class="regle" aria-labelledby="regle-<?= (int) $i ?>">
-            <h2 class="regle__titre" id="regle-<?= (int) $i ?>"><?= e($regle['titre']) ?></h2>
+            <h2 class="regle__titre texte-ajuste" id="regle-<?= (int) $i ?>" style="--longueur: <?= longueurMot($regle['titre']) ?>"><?= e($regle['titre']) ?></h2>
             <p class="regle__texte"><?= e($regle['texte']) ?></p>
         </section>
     <?php endforeach ?>

@@ -70,6 +70,14 @@ body, h1, h2, p { margin: 0; }
     --taille-7: 3.5rem;
     --taille-8: 6.25rem;
     --taille-9: 9.375rem;
+    /* Chasse : avance d'une lettre rapportée à la taille de la police, pire cas mesuré dans Chrome sur « W » et « M » (spec #160) ;
+       Big Shoulders Display 900 : W 0,800, M 0,745 ; Anton : M 0,746, W 0,712 ; Instrument Sans 700 : W 1,079, M 0,894. À remesurer si une police change. */
+    --chasse-titre: 0.8;
+    --chasse-titre-evenement: 0.75;
+    --chasse-texte: 1.08;
+    /* Tuile du code d'invitation (B1) en Big Shoulders : 1,1 em de large, écart de 0,1 em, tiret de 0,45 em ; une ligne « WWWW- » fait environ 5,1 em plus 12 px de bordure.
+       1,1 garde la taille de la maquette (56 px) à 390 px et fait tenir « WWWW- » sur sa ligne à 200 % (mesuré dans Chrome). */
+    --chasse-code-invitation: 1.1;
 
     /* Forme. */
     --rayon-1: 0.875rem;

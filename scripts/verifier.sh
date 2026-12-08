@@ -103,11 +103,14 @@ brutes=$(for f in "${feuilles[@]}"; do
     sed -E 's#/\*.*\*/##g' "$f" | grep -nE '#[0-9a-fA-F]{3,8}\b|\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(' | sed "s#^#$f:#"
 done)
 [ -n "$brutes" ] && signaler "couleur brute hors de base.css (employer une variable du design system) :"$'\n'"$brutes"
-# 14. var(--x) employé dans une feuille ou une vue mais défini nulle part dans base.css : une faute de frappe ne passerait qu'en silence.
-definies=$(grep -oE -- '--[a-z0-9-]+[[:space:]]*:' app/public/styles/base.css | grep -oE -- '--[a-z0-9-]+' | sort -u)
+# 14. var(--x) employé dans une feuille ou une vue mais défini nulle part : ni jeton de base.css, ni paramètre d'une classe utilitaire déclaré avec elle
+#     dans un bloc :where(…) de composants.css (texte-ajuste, doc technique § 2.4). Une faute de frappe ne passerait qu'en silence.
+#     Seuls les blocs :where(…) comptent : une variable posée dans un composant et lue par lui serait un jeton par composant, que le § 2.4 interdit.
+definies=$( { cat app/public/styles/base.css; sed -n '/^:where(/,/^}/p' app/public/styles/composants.css; } \
+    | grep -oE -- '--[a-z0-9-]+[[:space:]]*:' | grep -oE -- '--[a-z0-9-]+' | sort -u)
 inconnues=$(grep -noE 'var\(--[a-z0-9-]+' -- "${feuilles[@]}" $(printf '%s\n' "${fichiers[@]}" | grep '^app/vues/.*\.php$') /dev/null \
     | while IFS= read -r ligne; do grep -qxF -- "${ligne##*var(}" <<< "$definies" || printf '%s\n' "$ligne"; done)
-[ -n "$inconnues" ] && signaler "variable CSS employée mais jamais définie dans base.css :"$'\n'"$inconnues"
+[ -n "$inconnues" ] && signaler "variable CSS employée mais jamais définie (ni dans base.css ni dans un bloc :where(…) de composants.css) :"$'\n'"$inconnues"
 # 15. Aucune URL absolue (http:, https: ou //) dans une feuille : police ou fond servis par un tiers (cadrage § 10).
 #     L'espace de noms SVG d'un fond en data: n'est pas une requête : seule cette occurrence est retirée, le reste de la ligne reste contrôlé.
 tiers=$(grep -nE -- '(https?:)?//' "${feuilles[@]}" /dev/null | sed -E 's#http://www\.w3\.org/[^"'"'"' )]*##g' | grep -E -- '(https?:)?//')

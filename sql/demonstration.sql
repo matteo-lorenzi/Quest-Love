@@ -146,6 +146,21 @@ INSERT INTO joueur (id, identifiant, pseudo, mdp_hash, duo_id, onboarding_vu, da
 INSERT INTO joueur (id, identifiant, pseudo, mdp_hash, dissolution_a_signaler, date_creation) VALUES
   (120, 'marc', 'Marc', '$2y$10$rjwoUdt8qkxCXqIp/CTRieI7ivw1Rz0.gNWneozgKyCpRLBmr/38W', 1, '2026-10-12 17:50:00');
 
+-- Un douzième duo aux pseudos les plus larges (spec #160) : 30 « W », le pire cas de la police d'affiche, et 30 émojis d'un seul point de code (borne de 30, cadrage § 6.6).
+-- Chacun voit le pseudo de l'autre sur sa carte du duo (F1, B1 « déjà en duo ») et les deux sur C1 ; la recette joue ces trois écrans pour les deux comptes. Identifiant de 30 « m », le plus large en police de texte.
+-- C1 reste à l'état 1 (aucune participation aujourd'hui).
+INSERT INTO duo (id, date_creation, date_activation) VALUES (12, '2026-10-13 18:00:00', '2026-10-13 18:05:00');
+INSERT INTO joueur (id, identifiant, pseudo, mdp_hash, duo_id, onboarding_vu, date_creation) VALUES
+  (121, 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm', 'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW', '$2y$10$rjwoUdt8qkxCXqIp/CTRieI7ivw1Rz0.gNWneozgKyCpRLBmr/38W', 12, 1, '2026-10-13 17:50:00'),
+  (122, 'emojis', '💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛💛', '$2y$10$rjwoUdt8qkxCXqIp/CTRieI7ivw1Rz0.gNWneozgKyCpRLBmr/38W', 12, 1, '2026-10-13 17:55:00');
+
+-- Un treizième duo pour B2 attente avec un pseudo long (spec #160) : Mila a fini l'onboarding, son partenaire au pseudo de 30 « M » (le pire cas d'Anton, police du titre d'attente) non.
+-- Duo formé mais pas encore activé, comme le duo 11. La recette joue B2 attente de Mila : titre « En attente de MMM… » et carte du duo.
+INSERT INTO duo (id, date_creation, date_activation) VALUES (13, '2026-10-14 18:00:00', NULL);
+INSERT INTO joueur (id, identifiant, pseudo, mdp_hash, duo_id, onboarding_vu, date_creation) VALUES
+  (123, 'mila', 'Mila', '$2y$10$rjwoUdt8qkxCXqIp/CTRieI7ivw1Rz0.gNWneozgKyCpRLBmr/38W', 13, 1, '2026-10-14 17:50:00'),
+  (124, 'maxence', 'MMMMMMMMMMMMMMMMMMMMMMMMMMMMMM', '$2y$10$rjwoUdt8qkxCXqIp/CTRieI7ivw1Rz0.gNWneozgKyCpRLBmr/38W', 13, 0, '2026-10-14 17:55:00');
+
 -- Trois jours d'historique pour Léa et Tom (duo 1), d'il y a trois jours (J-3) à hier (J-1) : missions validées et expirées, déjà passées par le rattrapage (statuts terminaux).
 -- Rien aujourd'hui : C1 reste à l'état 1. Chacun a perdu 1 PV par défi expiré (pv à 4 plus haut, cadrage § 4.4).
 -- Les défis reçus par Tom (7, 9, 11) et par Léa (8, 10, 12) ne reviennent plus à son tirage (cadrage § 4.6). Défis 1 à 15 seulement.
