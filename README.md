@@ -5,6 +5,18 @@ Application web qui transforme le quotidien d'un couple en jeu : défi du jour t
 **Binôme :** Sheyrel, Matteo — Master 2
 **Document de référence :** [`01-cadrage/cadrage-unifie.md`](01-cadrage/cadrage-unifie.md) (V2.18, 18/11/2026). En cas d'écart entre deux documents, le cadrage fait foi.
 
+## Compte de test
+
+En local seulement : le jeu de démonstration n'est jamais chargé sur Azrael (doc technique § 6.5). Lancer l'application comme décrit dans [Ouvrir l'application en local](#ouvrir-lapplication-en-local).
+
+| Identifiant | Mot de passe | Situation |
+|---|---|---|
+| `lea` | `Quest-Love-demo-2026!` | En duo avec Tom, mène à l'accueil |
+| `tom` | `Quest-Love-demo-2026!` | Le partenaire de Léa, pour jouer l'autre côté du duo |
+| `sylvianne` | `Quest-Love-demo-2026!` | Sans duo, mène à la salle d'attente |
+
+Les autres comptes et leur rôle : commentaires de `sql/demonstration.sql`. Après quelques connexions, `php sql/reinitialiser.php` remet l'état de départ.
+
 ## Feuille de route
 
 État du **code** au 25/11/2026. Le périmètre de chaque lot est arrêté dans le [cadrage § 11](01-cadrage/cadrage-unifie.md) ; le calendrier semaine par semaine est au § 12 et fait foi. Les maquettes du lot 1 sont toutes zonées (28 cadres sur 28) : ce qui reste à faire est le code.
