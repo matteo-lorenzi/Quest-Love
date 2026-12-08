@@ -836,6 +836,16 @@
    Sans JavaScript : la taille est juste dès l'affichage. Le texte reste entier dans la page pour le lecteur d'écran (cadrage § 9). */
 :has(> .texte-ajuste) { container-type: inline-size; }
 
+/* Paramètres de la classe et leurs valeurs par défaut : ce ne sont pas des jetons (doc technique § 2.4), ils sont déclarés avec elle. :where() leur donne une spécificité nulle,
+   pour que la valeur d'un composant l'emporte quel que soit l'ordre des règles. Un composant les pose donc sur l'élément qui porte texte-ajuste :
+   posés sur un parent, ils seraient masqués par ces défauts. --longueur est écrite par la vue dans l'attribut style. */
+:where(.texte-ajuste) {
+    --longueur: 1;
+    --chasse: var(--chasse-titre);
+    --taille-ajuste-max: var(--taille-8);
+    --taille-ajuste-min: var(--taille-5);
+}
+
 .texte-ajuste {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -955,10 +965,14 @@
     gap: var(--espace-4);
 }
 
-/* Le texte du titre est un span en texte ajusté (§ 4.5), réglé sur son mot le plus long ; le titre garde sa boîte pour le fil coupé de D1 (::after). */
-.bloc-evenement__titre {
+/* Le texte du titre est un span en texte ajusté (§ 4.5), réglé sur son mot le plus long ; le titre garde sa boîte pour le fil coupé de D1 (::after).
+   Les paramètres d'ajustement vont sur le span : posés sur le titre, ils seraient masqués par les défauts de texte-ajuste. */
+.bloc-evenement__titre > .texte-ajuste {
     --chasse: var(--chasse-titre-evenement);
     --taille-ajuste-max: var(--taille-6);
+}
+
+.bloc-evenement__titre {
     font-family: var(--police-titre-evenement);
     font-weight: var(--graisse-normale);
     line-height: 0.95;
@@ -994,7 +1008,8 @@ body:has(> :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--
     color: var(--couleur-texte-inverse);
 }
 
-:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__titre { --taille-ajuste-max: var(--taille-7); color: var(--couleur-texte-inverse); }
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__titre { color: var(--couleur-texte-inverse); }
+:is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) .bloc-evenement__titre > .texte-ajuste { --taille-ajuste-max: var(--taille-7); }
 
 /* Sur fond accent, encre sur brique ne donne que 2,25:1 : le contour de focus passe en crème (note de la spec #132, correction 8). */
 :is(.bloc-evenement--expire, .bloc-evenement--zero, .bloc-evenement--dissous) :focus-visible { outline-color: var(--couleur-focus-inverse); }
