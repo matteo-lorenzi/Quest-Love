@@ -6,7 +6,9 @@
 ?>
 <?php if ($attente): ?>
 <main class="onboarding etape-onboarding etape-onboarding--attente">
-    <h1 class="onboarding__titre">En attente de <?= $partenaire !== null ? e($partenaire) : 'ton partenaire' ?></h1>
+    <?php // Titre en texte ajusté (§ 4.5), réglé sur son mot le plus long : le pseudo du partenaire, quand il est long. ?>
+    <?php $titreAttente = 'En attente de ' . ($partenaire ?? 'ton partenaire'); ?>
+    <h1 class="onboarding__titre texte-ajuste" style="--longueur: <?= longueurMot($titreAttente) ?>"><?= e($titreAttente) ?></h1>
     <?php
     $pseudoDuo = $pseudo;
     $partenaireDuo = $partenaire;

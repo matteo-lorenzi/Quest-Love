@@ -40,9 +40,15 @@ const SCENARIOS = {
         { cadre: 'C1 journée blanche', compte: 'paul', etapes: [{ attendu: '.socle-c1--journee-blanche' }] },
         { cadre: 'C1 premier jour demain', compte: 'zoe', etapes: [{ attendu: '.socle-c1--premier-jour-demain' }] },
         // Duo 12, le pire cas des textes ajustés (spec #160) : pseudo de 30 « W » et identifiant de 30 « m », appairé au pseudo de 30 émojis.
-        // Chacun voit les deux pseudos sur C1 et celui de l'autre sur la carte duo de F1.
-        { cadre: 'C1, F1 pseudo le plus large', compte: 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm', etapes: [{ attendu: '.socle-c1--question' }, { url: '?ecran=profil', attendu: '.identite' }] },
-        { cadre: 'C1, F1 pseudo en émojis', compte: 'emojis', etapes: [{ attendu: '.socle-c1--question' }, { url: '?ecran=profil', attendu: '.identite' }] },
+        // Chacun voit les deux pseudos sur C1 et celui de l'autre sur la carte duo de F1 et de B1 « déjà en duo » (code reçu par lien, comme pour lea).
+        { cadre: 'C1, F1, B1 déjà en duo pseudo le plus large', compte: 'mmmmmmmmmmmmmmmmmmmmmmmmmmmmmm', etapes: [
+            { attendu: '.socle-c1--question' }, { url: '?ecran=profil', attendu: '.identite' }, { url: '?ecran=salle-attente&code=ABCD2345', attendu: '.message-attente--deja-en-duo' },
+        ] },
+        { cadre: 'C1, F1, B1 déjà en duo pseudo en émojis', compte: 'emojis', etapes: [
+            { attendu: '.socle-c1--question' }, { url: '?ecran=profil', attendu: '.identite' }, { url: '?ecran=salle-attente&code=ABCD2345', attendu: '.message-attente--deja-en-duo' },
+        ] },
+        // Duo 13 : B2 attente, titre « En attente de » et carte duo avec le pseudo de 30 « M » du partenaire.
+        { cadre: 'B2 attente pseudo le plus large', compte: 'mila', etapes: [{ attendu: '.etape-onboarding--attente' }] },
         { cadre: 'D1, D5', compte: 'rose', etapes: [{ attendu: '.bloc-evenement--expire' }, { url: '?ecran=evenement', attendu: '.bloc-evenement--zero' }] },
     ],
     // Après la bascule de midi : le rattrapage annule la mission de Jade, que son partenaire n'a pas suivie.

@@ -103,6 +103,22 @@ class EntreeDuoVueTest extends TestCase
         $this->assertStringNotContainsString('Passer', $html);
     }
 
+    // Spec #160 : le titre d'attente de B2 se règle sur son mot le plus long, le pseudo du partenaire compté en caractères visibles (émoji composé pour un),
+    // « partenaire » quand il n'est pas encore connu ; le pseudo reste entier dans la page.
+    public function testLeTitreDAttenteSeRegleSurLePseudoDuPartenaire(): void
+    {
+        $long = str_repeat('W', 30);
+        $html = self::rendre('b2-onboarding', ['attente' => true, 'pseudo' => 'Jade', 'partenaire' => $long]);
+        $this->assertStringContainsString('<h1 class="onboarding__titre texte-ajuste" style="--longueur: 30">En attente de ' . $long . '</h1>', $html);
+
+        $famille = str_repeat("\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}", 8);
+        $html = self::rendre('b2-onboarding', ['attente' => true, 'pseudo' => 'Jade', 'partenaire' => $famille]);
+        $this->assertStringContainsString('style="--longueur: 8">En attente de ' . $famille . '</h1>', $html);
+
+        $html = self::rendre('b2-onboarding', ['attente' => true, 'pseudo' => 'Jade', 'partenaire' => null]);
+        $this->assertStringContainsString('style="--longueur: 10">En attente de ton partenaire</h1>', $html);
+    }
+
     // B3 : chaque règle en section regle, intertitre et texte.
     public function testReglesEnListe(): void
     {

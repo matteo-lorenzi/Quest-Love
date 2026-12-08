@@ -75,6 +75,8 @@ body, h1, h2, p { margin: 0; }
     --chasse-titre: 0.8;
     --chasse-titre-evenement: 0.75;
     --chasse-texte: 1.08;
+    /* Tuile du code d'invitation (B1) en Big Shoulders : une tuile de « W » fait 1 em plus 11 px de bordure et de marge intérieure, plus 4 px d'écart ; 1,55 fait tenir « WWWW-WWWW » (mesuré dans Chrome). */
+    --chasse-code-invitation: 1.55;
     /* Réglages de la classe texte-ajuste (composants.css), valeurs par défaut : chaque composant pose sa police (--chasse) et sa taille de maquette ;
        --longueur est écrite par la vue dans l'attribut style. */
     --longueur: 1;
