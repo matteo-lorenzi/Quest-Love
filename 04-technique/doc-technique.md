@@ -102,7 +102,7 @@ Arborescence du lot 1. Les lots suivants n'ajoutent pas de dossier : leurs contr
 
 ### 2.2 Cycle d'une requête
 
-1. `public/index.php` inclut `noyau/amorce.php` : autoloader, fuseau `Europe/Paris`, session, connexion PDO, jeton CSRF. Il lit l'heure du serveur une seule fois, dans `$maintenant`, en appliquant le décalage de démonstration s'il est réglé (§ 3.8).
+1. `public/index.php` inclut `noyau/amorce.php` : autoloader, fuseau `Europe/Paris`, session, connexion PDO, jeton CSRF. Il lit l'heure du serveur une seule fois, dans `$maintenant`, puis, si la démonstration est active, la fait passer par l'horloge de démonstration (§ 3.8).
 2. Le routeur lit `?ecran=` ; un écran absent de la table renvoie vers G1 (page introuvable).
 3. Si un joueur est connecté, le routeur appelle `RattrapageService`, qui rejoue les échéances manquées (§ 3.2). Aucune sortie n'a encore été émise : une redirection reste possible.
 4. Si le rattrapage a produit des événements à montrer, le routeur redirige vers l'écran `evenement`.
@@ -252,8 +252,9 @@ Le mécanisme central : il remplace la tâche planifiée absente et rejoue tout 
 Réponse à la remarque n° 5 de l'enseignant (07/10/2026) : comment effectuer ou simuler la gestion du temps au lot 1.
 
 - **Une seule lecture de l'horloge** : `public/index.php` crée `$maintenant` (heure du serveur, fuseau `Europe/Paris`) au début de chaque requête, puis le transmet au routeur et aux services (§ 2.4). Aucun autre fichier ne lit l'heure.
-- **Décalage de démonstration** : si la constante `HORLOGE_DECALAGE` du fichier `config/config.php` n'est pas vide (par exemple `'+11 hours 55 minutes'`), `index.php` l'applique à `$maintenant` par `modify`. On peut ainsi montrer en direct la bascule de 12 h ou l'expiration de minuit sans attendre. Le décalage est réglé côté serveur, dans la configuration : jamais par le navigateur, jamais par l'URL. Vide en fonctionnement normal.
-- **Signalement** : quand le décalage est actif, `pied.php` affiche une mention visible `[TEXTE À RÉDIGER : horloge de démonstration active]`, pour qu'une démonstration ne soit jamais confondue avec l'heure réelle.
+- **Horloge de démonstration** (spec #165) : si la constante `HORLOGE_DEMONSTRATION` de `config/config.php` vaut `true`, `index.php` fait passer l'heure réelle par `HorlogeDemonstrationService::heureDuJeu`, qui lui ajoute l'écart en secondes enregistré dans la table d'une ligne `horloge_demonstration` (heure réelle s'il n'y en a pas). L'heure simulée avance donc avec l'heure réelle et vaut pour tout le serveur, les deux téléphones d'un duo compris. On peut ainsi montrer en direct la bascule de 12 h ou l'expiration de minuit sans attendre. `false` en fonctionnement normal : l'écart en base est ignoré, sans être effacé. Constante absente d'un `config.php` antérieur : démonstration désactivée.
+- **Réglage local des scripts** : `scripts/servir.sh --decalage '<modify>'` (vérification d'un écran, recette à `09:00` et `14:00`) pose la constante `HORLOGE_SERVEUR_LOCAL` avant `config.php`, par `auto_prepend_file`. Elle prime sur l'écart en base et n'existe jamais sur Azrael. L'ancien décalage écrit dans `config.php` (`HORLOGE_DECALAGE`) n'existe plus.
+- **Signalement** : quand l'heure du jeu n'est pas l'heure réelle (démonstration active ou réglage local), `pied.php` affiche une mention visible `[TEXTE À RÉDIGER : horloge de démonstration active]` suivie de l'heure simulée (jour et heure), pour qu'une démonstration ne soit jamais confondue avec l'heure réelle. `index.php` la transmet par `Vue::signalerHeureSimulee`.
 - **Horodatages en base** : écrits à partir de `$maintenant`, jamais par `NOW()` ni `CURRENT_TIMESTAMP` en SQL ; sinon le décalage ne s'appliquerait qu'à moitié.
 - **Échéance affichée** : le serveur écrit en texte statique l'heure limite et le temps restant calculés depuis `$maintenant` ; `echeance.js` ne fait que décompter à partir de cette durée, sans jamais lire l'heure du téléphone pour décider de quoi que ce soit (§ 4.3).
 - **Tests** : chaque test construit le `$maintenant` de son choix (11 h 59, puis 12 h 01 ; 23 h 59, puis 00 h 01 ; jour du changement d'heure) et le passe au service testé. Aucun mécanisme spécial n'est nécessaire (§ 6.4).
@@ -269,7 +270,7 @@ Réponse à la remarque n° 5 de l'enseignant (07/10/2026) : comment effectuer o
 - **Une vue d'écran = un gabarit d'en-tête, un contenu, un gabarit de pied.** Aucun HTML dupliqué entre deux écrans.
 - **`entete.php`** — ouverture du document, `lang="fr"`, méta `viewport`, feuilles de style, titre passé en variable.
 - **`navigation.php`** — barre basse en pictogrammes, libellé de chaque onglet en texte masqué ; onglets Accueil et Profil (actif sur F1 quand le duo est activé) ; Gages et Historique affichés indisponibles, sans lien, jusqu'au lot 2 (liste finale des onglets : cadrage § 8.5) ; incluse seulement par les écrans qui la portent, jamais sur les sous-écrans focalisés ni sur les événements.
-- **`pied.php`** — fermeture du document, scripts en fin de corps, mention d'horloge décalée quand elle est active (§ 3.8).
+- **`pied.php`** — fermeture du document, scripts en fin de corps, mention d'horloge de démonstration et heure simulée quand elle est active (§ 3.8).
 - Les textes d'interface sont rédigés en S6 et remplacent les textes d'attente ; ils ne sont pas improvisés dans le code. Cadrage § 8.3.
 
 ### 4.2 Composants partagés
@@ -410,7 +411,7 @@ Non développé. Pistes en § 7, à reprendre en recul réflexif.
 1. Copier le dossier `app/` dans `~mlorenzi/M2/app/` sur Azrael, par SFTP : le compte n'a pas d'accès SSH (courriel de l'enseignant du 12/10). Aucune installation de dépendances. `sql/` et `tests/` ne sont pas copiés.
 2. Faire de `app/public/` la racine servie ; à défaut (cas d'Azrael), chaque dossier interne d'`app/` porte un `.htaccess` `Require all denied` et l'application se joint par `M2/app/public/` (ADR-0001). Les `.htaccess` sont pris en compte sur Azrael (même courriel).
 3. Créer la base, puis charger `schema.sql` et `defis.sql` (§ 6.3), par l'onglet Importer de phpMyAdmin. Sur Azrael : base `weuxNN_XXX_quest_love` (`utf8mb4_unicode_ci`), distincte des autres bases du compte. **Ne jamais y charger `demonstration.sql`** : ses comptes de démonstration y deviendraient des comptes réels.
-4. Copier `config/config.exemple.php` en `config/config.php` et y renseigner les identifiants de base ; laisser `HORLOGE_DECALAGE` vide (§ 3.8). Ce fichier n'est jamais versionné et ne se dépose pas depuis le dépôt local, dont le `config.php` vise WAMP : le créer à part, puis le déposer dans `config/`. Sur Azrael, la base écoute sur `localhost:3307` : `BDD_HOTE = '127.0.0.1;port=3307'`. Le compte `weuxNN_XXX` est le seul fourni et phpMyAdmin n'y permet pas de créer d'utilisateur : l'application s'y connecte avec ces droits étendus. En local, créer un utilisateur à droits limités (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, pas de `DROP`) plutôt que `root` sans mot de passe. Garder les marqueurs `/*secret(*/…/*)*/` autour de `BDD_UTILISATEUR` et `BDD_MOT_DE_PASSE`, valeur et marqueurs sur une même ligne : `debug.php` lit `config.php` côté serveur, malgré le `.htaccess` de `config/`, et n'affiche alors que « …secret… ». Renseigner aussi `CLE_SECRETE_TENTATIVES`, entre les mêmes marqueurs, avec une valeur propre à Azrael, tirée en local par `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"` (le compte n'a pas de ligne de commande) : clé des empreintes HMAC de la table `tentative` (§ 3.7, modèle de données § 2). Vide ou absente, la première tentative de connexion échoue au lieu de hacher sans secret ; la changer ne fait que remettre à zéro les compteurs en cours.
+4. Copier `config/config.exemple.php` en `config/config.php` et y renseigner les identifiants de base ; laisser `HORLOGE_DEMONSTRATION` à `false` hors soutenance (§ 3.8). Ce fichier n'est jamais versionné et ne se dépose pas depuis le dépôt local, dont le `config.php` vise WAMP : le créer à part, puis le déposer dans `config/`. Sur Azrael, la base écoute sur `localhost:3307` : `BDD_HOTE = '127.0.0.1;port=3307'`. Le compte `weuxNN_XXX` est le seul fourni et phpMyAdmin n'y permet pas de créer d'utilisateur : l'application s'y connecte avec ces droits étendus. En local, créer un utilisateur à droits limités (`SELECT`, `INSERT`, `UPDATE`, `DELETE`, pas de `DROP`) plutôt que `root` sans mot de passe. Garder les marqueurs `/*secret(*/…/*)*/` autour de `BDD_UTILISATEUR` et `BDD_MOT_DE_PASSE`, valeur et marqueurs sur une même ligne : `debug.php` lit `config.php` côté serveur, malgré le `.htaccess` de `config/`, et n'affiche alors que « …secret… ». Renseigner aussi `CLE_SECRETE_TENTATIVES`, entre les mêmes marqueurs, avec une valeur propre à Azrael, tirée en local par `php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"` (le compte n'a pas de ligne de commande) : clé des empreintes HMAC de la table `tentative` (§ 3.7, modèle de données § 2). Vide ou absente, la première tentative de connexion échoue au lieu de hacher sans secret ; la changer ne fait que remettre à zéro les compteurs en cours.
 5. Déposer `debug.php` à la racine du dossier.
 6. Vérifier que l'heure du serveur et le fuseau `Europe/Paris` concordent : tout le modèle temporel en dépend.
 
@@ -464,7 +465,7 @@ Une commande : `php sql/reinitialiser.php`. Le script lit `app/config/config.php
 - il ne s'exécute qu'en ligne de commande, jamais depuis le web ;
 - il refuse de s'exécuter si l'hôte de la base n'est pas `localhost` ou `127.0.0.1` : une erreur de configuration ne peut donc jamais effacer la base d'Azrael.
 
-Piège de WAMP : le cache d'opcodes d'Apache (`opcache.revalidate_freq=2`) ne relit un fichier PHP modifié, `config.php` compris, qu'au bout de 2 secondes. Un changement de `HORLOGE_DECALAGE` testé immédiatement semble donc sans effet.
+Piège de WAMP : le cache d'opcodes d'Apache (`opcache.revalidate_freq=2`) ne relit un fichier PHP modifié, `config.php` compris, qu'au bout de 2 secondes. Un changement de `HORLOGE_DEMONSTRATION` testé immédiatement semble donc sans effet.
 
 #### Faire évoluer le schéma
 
@@ -490,13 +491,13 @@ Piège de WAMP : le cache d'opcodes d'Apache (`opcache.revalidate_freq=2`) ne re
 
 ### 6.5 Jeu de données de démonstration
 
-`sql/demonstration.sql`, rechargeable en une commande (§ 6.3), **en local seulement : il ne se charge jamais sur Azrael**, où ses comptes seraient réels. Avec le décalage d'horloge (§ 3.8), c'est ce qui permet de démontrer l'expiration sans attendre minuit. Doit contenir :
+`sql/demonstration.sql`, rechargeable en une commande (§ 6.3), **en local seulement : il ne se charge jamais sur Azrael**, où ses comptes seraient réels. Avec l'horloge de démonstration ou le réglage local de `servir.sh` (§ 3.8), c'est ce qui permet de démontrer l'expiration sans attendre minuit. Doit contenir :
 
 - un duo formé, avec quelques jours d'historique (Léa et Tom : missions validées et expirées les trois jours précédents ; les défis reçus ne reviennent pas au tirage) ;
 - un duo formé dont un seul joueur a fini l'onboarding (Chloé voit l'attente de B2 et F1 « duo sans accès au jeu », Enzo l'onboarding) ;
 - un joueur sans duo dont la dissolution est à signaler (Marc lit D3 à la connexion) ;
 - une mission expirée, `date_decouverte` nulle, pour la variante « jamais découvert » ;
-- une journée blanche par refus et une par choix manquant (mission annulée) ; la seconde (duo 8, Jade et Owen) ne se montre qu'après 12 h ou avec `HORLOGE_DECALAGE` (§ 3.8) : avant, Jade lit l'état 4 et Owen l'état 3 ;
+- une journée blanche par refus et une par choix manquant (mission annulée) ; la seconde (duo 8, Jade et Owen) ne se montre qu'après 12 h ou avec une heure de démonstration (§ 3.8) : avant, Jade lit l'état 4 et Owen l'état 3 ;
 - un joueur à 1 point de vie, pour atteindre D5 en une action ;
 - un duo aux pseudos les plus larges (30 « W » et 30 émojis, identifiant de 30 « m »), pour la recette des textes ajustés (§ 4.5) ;
 - un duo formé non activé dont le partenaire qui n'a pas fini l'onboarding a un pseudo de 30 « M » (Mila voit l'attente de B2), pour la même recette ;

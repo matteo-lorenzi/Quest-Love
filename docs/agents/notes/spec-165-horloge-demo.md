@@ -1,0 +1,12 @@
+# Notes d'implémentation — spec #165, horloge de démonstration (G2), lot Retouches
+
+## Ticket #166 — écart en base, démonstration activée par la configuration
+
+- Livré : table `horloge_demonstration` (`sql/schema.sql`, une ligne : clé `id` = 1 tenue par une contrainte CHECK) et `sql/evolution-2026-12-17.sql` (même définition, à importer sur Azrael, #168) ; `HorlogeDemonstrationDepot` (`lireEcart`, `enregistrer`) ; `HorlogeDemonstrationService::heureDuJeu` ; `app/public/index.php` ; `app/vues/gabarits/pied.php` ; `Vue::signalerHeureSimulee` ; `config.exemple.php` (`HORLOGE_DEMONSTRATION`) ; `scripts/servir.sh` ; tests `HorlogeDemonstrationServiceTest` et deux cas de `SchemaTest`.
+- Configuration : `HORLOGE_DEMONSTRATION` (booléen). `index.php` la lit par `defined()` : un `config.php` antérieur, sans la constante, vaut « désactivée » au lieu d'une erreur fatale. `HORLOGE_DECALAGE` n'est plus lu nulle part : le binôme peut le retirer de son `config.php` local et de celui d'Azrael.
+- Ordre dans `index.php` : `HORLOGE_SERVEUR_LOCAL` (posée par `servir.sh --decalage` via `auto_prepend_file`, recette comprise) prime ; sinon l'écart en base si la démonstration est active. Les deux cas appellent `Vue::signalerHeureSimulee($maintenant)`, que `Vue::rendre` passe au pied en `$heureSimulee` (null hors démonstration). La mention montre `d/m/Y H:i`.
+- L'écart s'ajoute à l'horodatage (`setTimestamp`), en secondes réelles : c'est une durée. Le calendrier (`modify`) ne sert qu'au calcul de la cible, au ticket #167.
+- Pour #167 : `enregistrer($ecart, $reelle)` écrit l'heure réelle du réglage, pas l'heure simulée. La règle « l'écart ne fait que croître » est à tenir dans le service (`regler`), le dépôt écrase sans contrôle.
+- Démonstration activée sans toucher à `config.php` (agent) : `php -d auto_prepend_file=<fichier définissant HORLOGE_DEMONSTRATION = true> -S localhost:<port> -t app/public` ; le `config.php` copié dans un worktree n'a pas la constante, aucune redéfinition.
+- Vérifié dans le navigateur (375 px, `lea`) : écart de 8 h 49 écrit en base, démonstration active : C1 et le pied « (17/12/2026 23:51) » à 15 h 02 réelles, « 23:52 » au rechargement une minute plus tard ; démonstration désactivée : pas de mention, écart ignoré. Recette (9 h et 14 h) conforme.
+- MySQL : le service `wampmysqld64` refuse de démarrer depuis l'agent ; `mysqld.exe --defaults-file=…/my.ini --console` lancé à la main (piège déjà noté dans `docs/agents/verifier-un-ecran.md`).

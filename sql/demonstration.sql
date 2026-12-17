@@ -24,7 +24,7 @@ INSERT INTO joueur (id, identifiant, pseudo, mdp_hash, duo_id, onboarding_vu, da
   (100, 'ines', 'Inès', '$2y$10$rjwoUdt8qkxCXqIp/CTRieI7ivw1Rz0.gNWneozgKyCpRLBmr/38W', 2, 1, '2026-10-03 17:50:00'),
   (101, 'hugo', 'Hugo', '$2y$10$rjwoUdt8qkxCXqIp/CTRieI7ivw1Rz0.gNWneozgKyCpRLBmr/38W', 2, 1, '2026-10-03 17:55:00');
 -- La journée de jeu est celle du rechargement : CURDATE() est la seule date relative du jeu de démonstration, l'application n'écrit jamais ainsi (§ 3.8).
--- TODO(simplif): l'état 2 ne vaut que le jour du rechargement et sans HORLOGE_DECALAGE qui change de jour, à revoir si la démonstration se prépare la veille.
+-- TODO(simplif): l'état 2 ne vaut que le jour du rechargement et sans heure de démonstration qui change de jour (doc technique § 3.8), à revoir si la démonstration se prépare la veille.
 INSERT INTO participation (duo_id, joueur_id, date_jour, reponse, date_reponse) VALUES
   (2, 100, CURDATE(), 'oui', CONCAT(CURDATE(), ' 08:00:00'));
 
@@ -86,7 +86,7 @@ INSERT INTO mission (duo_id, tirage_id, defi_id, emetteur_id, destinataire_id, d
   (7, 3, 5, 111, 110, CONCAT(CURDATE(), ' 08:30:00'), CONCAT(CURDATE() + INTERVAL 1 DAY, ' 00:00:00'), 'attribue_non_revele');
 
 -- Un huitième duo pour C1 « aucun jeu », variante « l'un de vous n'a pas choisi » : Jade a choisi le défi d'Owen, Owen n'a pas pioché.
--- La mission de Jade reste non révélée : au premier chargement après 12 h (ou avec HORLOGE_DECALAGE, § 3.8), le rattrapage l'annule et les deux lisent la journée blanche.
+-- La mission de Jade reste non révélée : au premier chargement après 12 h (ou avec une heure de démonstration, § 3.8), le rattrapage l'annule et les deux lisent la journée blanche.
 -- Avant 12 h, Jade lit l'état 4 et Owen l'état 3. Le duo d'Ana et Noé passe aussi dans cette variante ; celui-ci la montre sans toucher à l'état 4. Même limite que l'état 2 (CURDATE()).
 INSERT INTO duo (id, date_creation, date_activation) VALUES (8, '2026-10-08 18:00:00', '2026-10-08 18:05:00');
 INSERT INTO joueur (id, identifiant, pseudo, mdp_hash, duo_id, onboarding_vu, date_creation) VALUES

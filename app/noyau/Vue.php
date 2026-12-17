@@ -3,11 +3,21 @@
 
 class Vue
 {
+    // Heure du jeu quand elle n'est pas l'heure réelle (démonstration, § 3.8), posée par public/index.php ; null sinon.
+    private static ?DateTimeImmutable $heureSimulee = null;
+
+    public static function signalerHeureSimulee(DateTimeImmutable $maintenant): void
+    {
+        self::$heureSimulee = $maintenant;
+    }
+
     public static function rendre(string $vue, string $titre, array $donnees = []): void
     {
         // Chaque vue dispose du jeton pour ses formulaires, sans appeler Securite elle-même.
         $jeton = Securite::jeton();
-        // EXTR_SKIP : une donnée ne peut pas écraser $vue, $titre ou $jeton.
+        // Le pied de page la lit pour la mention d'horloge de démonstration.
+        $heureSimulee = self::$heureSimulee;
+        // EXTR_SKIP : une donnée ne peut pas écraser $vue, $titre, $jeton ou $heureSimulee.
         extract($donnees, EXTR_SKIP);
         $dossier = dirname(__DIR__) . '/vues';
         // Tampon de sortie : une exception en plein rendu n'a rien envoyé, le gestionnaire d'amorce.php (ou le catch d'ErreurHttp de index.php) vide ce tampon et pose encore le code d'erreur.

@@ -10,11 +10,18 @@ require __DIR__ . '/../noyau/amorce.php';
 // Ainsi midi, minuit et le changement d'heure se testent en passant l'heure voulue, sans attendre (§ 3.8).
 $maintenant = new DateTimeImmutable('now');
 
-// Le décalage de démonstration vient de config.php, jamais du navigateur ni de l'URL.
-// Il permet de montrer en direct la bascule de 12 h ou l'expiration de minuit.
-if (HORLOGE_DECALAGE !== '') {
-    $maintenant = $maintenant->modify(HORLOGE_DECALAGE)
-        ?: throw new RuntimeException('HORLOGE_DECALAGE invalide dans config/config.php.');
+// Heure de démonstration : elle permet de montrer en direct la bascule de 12 h ou l'expiration de minuit, jamais réglée par le navigateur ni par l'URL.
+// Deux sources, la première l'emporte :
+// - HORLOGE_SERVEUR_LOCAL, posée par scripts/servir.sh pour la recette et la vérification d'un écran en local, jamais présente sur Azrael ;
+// - l'écart enregistré en base (G2), lu seulement si config.php active la démonstration. Absente d'un config.php antérieur, la constante vaut désactivée.
+// Le pied de page signale alors l'heure simulée, pour qu'une démonstration ne soit jamais confondue avec l'heure réelle.
+if (defined('HORLOGE_SERVEUR_LOCAL')) {
+    $maintenant = $maintenant->modify(HORLOGE_SERVEUR_LOCAL)
+        ?: throw new RuntimeException('HORLOGE_SERVEUR_LOCAL invalide (scripts/servir.sh --decalage).');
+    Vue::signalerHeureSimulee($maintenant);
+} elseif (defined('HORLOGE_DEMONSTRATION') && HORLOGE_DEMONSTRATION === true) {
+    $maintenant = HorlogeDemonstrationService::construire($pdo)->heureDuJeu($maintenant);
+    Vue::signalerHeureSimulee($maintenant);
 }
 
 // Étapes 2 à 6 — le routeur résout l'écran, contrôle l'accès, vérifie le jeton et appelle le contrôleur.

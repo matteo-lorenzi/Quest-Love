@@ -29,7 +29,7 @@ class JourneeService
         return $maintenant < $this->bascule($maintenant);
     }
 
-    // C2 — temps restant pour choisir, nul passé 12 h. Depuis $maintenant, donc décalage de démonstration compris (doc technique § 3.8).
+    // C2 — temps restant pour choisir, nul passé 12 h. Depuis $maintenant, donc heure de démonstration comprise (doc technique § 3.8).
     public function secondesAvantBascule(DateTimeImmutable $maintenant): int
     {
         return max(0, $this->bascule($maintenant)->getTimestamp() - $maintenant->getTimestamp());

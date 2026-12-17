@@ -147,6 +147,31 @@ class SchemaTest extends TestCase
         }
     }
 
+    // G2 Horloge de démonstration (spec #165) : un seul écart pour tout le serveur, une seconde ligne est refusée.
+    public function testLHorlogeDeDemonstrationNAQuUneLigne(): void
+    {
+        $this->inserer('horloge_demonstration', ['id' => 1, 'ecart_secondes' => 3600, 'date_reglage' => '2026-12-17 15:10:00']);
+
+        try {
+            $this->inserer('horloge_demonstration', ['id' => 2, 'ecart_secondes' => 7200, 'date_reglage' => '2026-12-17 15:11:00']);
+            $this->fail('Une seconde ligne d\'horloge a été acceptée.');
+        } catch (PDOException $e) {
+            // 3819 : contrainte CHECK violée.
+            $this->assertSame(3819, $e->errorInfo[1]);
+        }
+    }
+
+    // Doc technique § 6.3 (« Faire évoluer le schéma ») : l'évolution appliquée à une base d'avant crée la table telle que schema.sql la définit.
+    public function testLEvolutionDeLHorlogeDonneLaTableDuSchema(): void
+    {
+        $attendue = $this->pdo->query('SHOW CREATE TABLE horloge_demonstration')->fetchColumn(1);
+        $this->pdo->exec('DROP TABLE horloge_demonstration');
+
+        $this->pdo->exec(file_get_contents(__DIR__ . '/../sql/evolution-2026-12-17.sql'));
+
+        $this->assertSame($attendue, $this->pdo->query('SHOW CREATE TABLE horloge_demonstration')->fetchColumn(1));
+    }
+
     // Le duo d'abord : sa suppression emporte les données de jeu, qui bloqueraient celle des joueurs.
     private function viderLaBase(): void
     {
