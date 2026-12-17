@@ -17,3 +17,10 @@
     text-transform: uppercase;
     color: var(--couleur-accent);
 }
+
+/* G2 Horloge de démonstration : les trois moments empilés, un bouton pleine largeur chacun. */
+.horloge-demonstration__moments {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+}

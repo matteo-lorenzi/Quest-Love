@@ -3,7 +3,9 @@
 > Source unique de vérité du projet. Tient lieu de cahier des charges : il est daté, versionné et figurera en annexe du dossier.
 > Toute modification de règle est reportée ici **avant** d'être codée. Toute évolution après la validation du schéma (S8) part en lot 4.
 >
-> **Version 2.20 — 7 décembre 2026.** Retire la flèche retour d'A2 et A3 : on passe de l'un à l'autre par leur lien alternatif, et le retour vers A1 se fait par le navigateur ; consigne aussi les règles des champs d'A2 raccourcies, le détail n'étant nommé que par les erreurs (§ 6.6 inchangé) ; décisions du 07/12, qui remplacent le retour vers A1 du 16/09 (§ 16).
+> **Version 2.21 — 17 décembre 2026.** Nuance la règle du temps serveur : aucune date ne provient d'un formulaire de jeu, et l'heure de démonstration se règle par l'écran G2 seulement si la configuration l'active, par trois moments qui ne font qu'avancer l'heure (§ 6.3) ; retours de l'encadrant du 17/12 (§ 16, [ADR-0005](../docs/adr/0005-horloge-de-demonstration.md)).
+>
+> La V2.20 (7 décembre 2026) : Retire la flèche retour d'A2 et A3 : on passe de l'un à l'autre par leur lien alternatif, et le retour vers A1 se fait par le navigateur ; consigne aussi les règles des champs d'A2 raccourcies, le détail n'étant nommé que par les erreurs (§ 6.6 inchangé) ; décisions du 07/12, qui remplacent le retour vers A1 du 16/09 (§ 16).
 >
 > La V2.19 (1er décembre 2026) : intercale la refonte graphique entre le lot 1 et le lot 2, en deux phases, Figma puis CSS ; elle reprend la finition graphique du lot 3, où restent les avatars graphiques (§ 11) ; la phase CSS se termine avant le gel du code du dimanche 13 décembre, le lot 2 ne passe qu'ensuite (§ 12) ; consigne la décision du 01/12 (§ 16, [`remarques-jury.md`](remarques-jury.md)).
 >
@@ -246,7 +248,8 @@ Les 3 propositions du jour sont enregistrées en base dès leur première géné
 
 ### 6.3 Temps serveur uniquement
 
-- Échéances calculées en PHP, fuseau fixé explicitement : `date_default_timezone_set('Europe/Paris')`. Aucune date ne provient du client.
+- Échéances calculées en PHP, fuseau fixé explicitement : `date_default_timezone_set('Europe/Paris')`. Aucune date ne provient d'un formulaire de jeu.
+- Heure de démonstration : réglable depuis l'écran G2 seulement si la configuration du serveur active la démonstration, par trois moments fixes qui ne font qu'avancer l'heure, jamais par une heure saisie ([ADR-0005](../docs/adr/0005-horloge-de-demonstration.md)).
 - Bornes de journée calculées par le calendrier (`today`, `tomorrow`), **jamais par addition de 86 400 secondes** : les jours de changement d'heure durent 23 h ou 25 h.
 - Une journée de jeu est identifiée par une date `AAAA-MM-JJ`. Fenêtre de contestation calculée avec `modify('+24 hours')`. Validité du code d'invitation calculée avec `modify('+60 minutes')`.
 - Secondes intercalaires sans effet (insérées à 1 h ou 2 h, heure de Paris, non représentées par PHP ni MariaDB).
@@ -648,6 +651,8 @@ L'application entrera au portfolio, indépendamment de sa survie fonctionnelle. 
 **Tranchées le 01/12** (séance de conception, spec #132) : refonte graphique intercalée entre le lot 1 et le lot 2, en deux phases, Figma puis CSS ; elle reprend la finition graphique du lot 3, les avatars graphiques restent au lot 3 et les initiales du lot 1 sont gardées (§ 11) ; phase CSS terminée avant le gel du code, lot 2 ensuite seulement (§ 12). Écarté : « lot A » et « lot B », « A » et « B » nommant déjà le périmètre A et les colonnes de l'accueil (glossaire).
 
 **Tranchées le 07/12** (#152, #156) : A2 et A3 sans flèche retour ; « Déjà un compte ? » et « Pas encore de compte ? » font passer de l'un à l'autre, le retour vers A1 passe par le navigateur. A1 ne propose que le choix entre A2 et A3, et le code d'invitation reçu est déjà rappelé en tête d'A2 et d'A3 : rien d'utile ne se perd. Remplace le retour d'A2 et A3 vers A1 du 16/09. Sur A2, les règles des champs sont raccourcies en une ligne sous le champ, les critères du mot de passe au-dessus du sien, le détail n'étant nommé que par les erreurs (§ 6.6 inchangé, information sur les mots de passe courants maintenue).
+
+**Tranchées le 17/12** (retours de l'encadrant, spec #165) : l'heure de démonstration ne se règle plus par un décalage écrit dans la configuration, mais par l'écran G2, qui n'existe que si la configuration active la démonstration ; trois moments (prochaine 11 h 59, prochaine 23 h 59, lendemain 9 h), jamais une heure saisie ; le temps n'avance que vers l'avant ; G2 public pendant la démonstration, risque accepté (§ 6.3). Écartés : fuseau horaire réglable (il avance par heures entières), code secret, horloge par duo, bouton « heure réelle » (ADR-0005).
 
 ## 17. Note de fusion
 

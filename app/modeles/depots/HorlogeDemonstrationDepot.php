@@ -13,11 +13,12 @@ class HorlogeDemonstrationDepot
     }
 
     // Crée la ligne au premier réglage, la remplace ensuite. $reglage est l'heure réelle, jamais l'heure simulée.
+    // GREATEST : deux réglages simultanés (deux téléphones) calculés sur le même écart ne font jamais reculer l'heure, le plus grand écart l'emporte (spec #165).
     public function enregistrer(int $ecartSecondes, DateTimeImmutable $reglage): void
     {
         $this->pdo->prepare(
             'INSERT INTO horloge_demonstration (id, ecart_secondes, date_reglage) VALUES (1, ?, ?)
-             ON DUPLICATE KEY UPDATE ecart_secondes = VALUES(ecart_secondes), date_reglage = VALUES(date_reglage)'
+             ON DUPLICATE KEY UPDATE date_reglage = IF(VALUES(ecart_secondes) > ecart_secondes, VALUES(date_reglage), date_reglage), ecart_secondes = GREATEST(ecart_secondes, VALUES(ecart_secondes))'
         )->execute([$ecartSecondes, $reglage->format('Y-m-d H:i:s')]);
     }
 }

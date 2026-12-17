@@ -27,22 +27,31 @@ class Routeur
         // Accès Connecté, hors verrou du jeu : D3 s'adresse à un joueur que la dissolution a laissé sans duo (§ 3.6).
         'evenement' => ['EvenementControleur', 'afficher', null, NiveauAcces::Connecte],
         'erreur' => ['ErreurControleur', 'afficher', null, NiveauAcces::Public],
+        // Accès Public : la démonstration se règle avant même que le duo existe (spec #165). N'existe que si config.php active la démonstration.
+        'horloge' => ['HorlogeDemonstrationControleur', 'afficher', 'regler', NiveauAcces::Public],
     ];
+
+    // Écrans qui n'existent que pendant une démonstration (§ 3.8) : désactivée, leur route répond comme un écran inconnu.
+    private const ECRANS_DEMONSTRATION = ['horloge'];
 
     // Écran affiché quand l'URL n'en précise aucun.
     private const ECRAN_PAR_DEFAUT = 'bienvenue';
 
-    public static function traiter(PDO $pdo, DateTimeImmutable $maintenant): void
+    // $demonstration : la configuration active l'horloge de démonstration, décidé une fois par index.php.
+    // $reelle : heure réelle de la même lecture, quand $maintenant est une heure simulée (§ 3.8) ; null : $maintenant est l'heure réelle.
+    public static function traiter(PDO $pdo, DateTimeImmutable $maintenant, bool $demonstration = false, ?DateTimeImmutable $reelle = null): void
     {
         // Étape 2 — résolution de l'écran.
         // On lit ?ecran= ; un écran absent de la table affiche G1 (404), sans rien exécuter d'autre.
+        // G2 aussi quand la démonstration est désactivée : personne ne peut alors déplacer l'heure du jeu.
         $ecran = $_GET['ecran'] ?? self::ECRAN_PAR_DEFAUT;
-        if (!is_string($ecran) || !isset(self::ECRANS[$ecran])) {
+        if (!is_string($ecran) || !isset(self::ECRANS[$ecran]) || (!$demonstration && in_array($ecran, self::ECRANS_DEMONSTRATION, true))) {
             self::erreur(404);
         }
         [$classe, $methodeGet, $methodePost, $acces] = self::ECRANS[$ecran];
         // Étape 2 (suite) — session inactive depuis plus de 2 h : elle est vidée avant le calcul de $connecte, donc l'étape 5 renvoie vers A3.
-        Securite::expirerSiInactive($maintenant->getTimestamp());
+        // L'inactivité se mesure en heure réelle : un réglage de G2 qui avance l'heure du jeu de 20 h ne déconnecte pas les joueurs de la démonstration.
+        Securite::expirerSiInactive(($reelle ?? $maintenant)->getTimestamp());
         $connecte = isset($_SESSION['joueur_id']);
 
         // Étape 3 — rattrapage.

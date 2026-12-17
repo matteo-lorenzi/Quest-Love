@@ -6,6 +6,10 @@ use PHPUnit\Framework\TestCase;
 
 // Le routeur n'est pas dans l'autochargement des tests (couche modèle seulement) ; son fichier n'a aucune dépendance au chargement.
 require_once __DIR__ . '/../app/noyau/Routeur.php';
+// Les exceptions de sortie et le jeton CSRF, pour jouer les étapes 2 à 6 de Routeur::traiter sur G2 (aucun contrôleur n'est appelé).
+require_once __DIR__ . '/../app/noyau/ErreurHttp.php';
+require_once __DIR__ . '/../app/noyau/Redirection.php';
+require_once __DIR__ . '/../app/noyau/Securite.php';
 
 class RouteurTest extends TestCase
 {
@@ -57,5 +61,40 @@ class RouteurTest extends TestCase
         foreach (EtapeAcces::cases() as $etape) {
             $this->assertNull(Routeur::redirectionAcces($acces, true, $etape), $etape->name);
         }
+    }
+
+    // G2 Horloge de démonstration (parcours de démonstration, spec #165) : publique, affichage en GET, réglage seulement en POST.
+    public function testLHorlogeDeDemonstrationRegleSeulementEnPost(): void
+    {
+        $this->assertSame(['HorlogeDemonstrationControleur', 'afficher', 'regler', NiveauAcces::Public], Routeur::ECRANS['horloge']);
+    }
+
+    // Démonstration désactivée : G2 répond comme un écran inconnu (G1, 404), en GET comme en POST jeton compris.
+    public function testDemonstrationDesactiveeLHorlogeEstIntrouvable(): void
+    {
+        $this->assertSame(404, $this->statutDeLaRequete('GET', false));
+        $this->assertSame(404, $this->statutDeLaRequete('POST', false, Securite::jeton()));
+    }
+
+    // Démonstration active : un réglage sans jeton CSRF, ou avec un faux, est refusé (G1, 403) avant tout appel du contrôleur (§ 3.7).
+    public function testDemonstrationActiveUnReglageSansJetonEstRefuse(): void
+    {
+        $this->assertSame(403, $this->statutDeLaRequete('POST', true));
+        $this->assertSame(403, $this->statutDeLaRequete('POST', true, 'faux-jeton'));
+    }
+
+    // Joue la requête sur ?ecran=horloge pour un visiteur et rend le code de G1 levé par le routeur.
+    private function statutDeLaRequete(string $methode, bool $demonstration, ?string $jeton = null): int
+    {
+        $_SESSION = ['jeton' => $_SESSION['jeton'] ?? bin2hex(random_bytes(32))];
+        $_GET = ['ecran' => 'horloge'];
+        $_POST = $jeton === null ? [] : ['jeton' => $jeton];
+        $_SERVER['REQUEST_METHOD'] = $methode;
+        try {
+            Routeur::traiter(Bdd::connexion(), new DateTimeImmutable('2026-12-17 15:10:00'), $demonstration);
+        } catch (ErreurHttp $erreur) {
+            return $erreur->statut;
+        }
+        $this->fail('Le routeur aurait dû répondre par G1.');
     }
 }

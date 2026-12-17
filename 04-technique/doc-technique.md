@@ -102,8 +102,8 @@ Arborescence du lot 1. Les lots suivants n'ajoutent pas de dossier : leurs contr
 
 ### 2.2 Cycle d'une requête
 
-1. `public/index.php` inclut `noyau/amorce.php` : autoloader, fuseau `Europe/Paris`, session, connexion PDO, jeton CSRF. Il lit l'heure du serveur une seule fois, dans `$maintenant`, puis, si la démonstration est active, la fait passer par l'horloge de démonstration (§ 3.8).
-2. Le routeur lit `?ecran=` ; un écran absent de la table renvoie vers G1 (page introuvable).
+1. `public/index.php` inclut `noyau/amorce.php` : autoloader, fuseau `Europe/Paris`, session, connexion PDO, jeton CSRF. Il lit l'heure du serveur une seule fois, dans `$maintenant`, puis, si la démonstration est active, la fait passer par l'horloge de démonstration (§ 3.8). Il transmet au routeur l'heure du jeu, l'heure réelle de la même lecture (inactivité de la session) et l'état de la démonstration (G2).
+2. Le routeur lit `?ecran=` ; un écran absent de la table renvoie vers G1 (page introuvable), comme G2 quand la démonstration est désactivée. La session inactive depuis plus de 2 h, en heure réelle, est vidée.
 3. Si un joueur est connecté, le routeur appelle `RattrapageService`, qui rejoue les échéances manquées (§ 3.2). Aucune sortie n'a encore été émise : une redirection reste possible.
 4. Si le rattrapage a produit des événements à montrer, le routeur redirige vers l'écran `evenement`.
 5. Le routeur vérifie les préconditions d'accès de l'écran (public, connecté, en duo) et redirige le cas échéant (§ 3.6).
@@ -132,10 +132,11 @@ Une ligne par écran du lot 1. Le code renvoie à l'inventaire des écrans et au
 | `quitter-duo` | F2 | `QuitterDuoControleur` | en duo |
 | `supprimer-compte` | F3 | `SupprimerCompteControleur` | connecté |
 | `erreur` | G1 | `ErreurControleur` | public |
+| `horloge` | G2 | `HorlogeDemonstrationControleur` | public, seulement si la démonstration est active (sinon G1, page introuvable) ; réglage en `POST` (§ 3.8) |
 
 ### 2.4 Conventions de code
 
-- **Temps serveur uniquement** — `date_default_timezone_set` sur `Europe/Paris` dans `amorce.php` ; aucune date issue du client n'est acceptée. Cadrage § 6.3.
+- **Temps serveur uniquement** — `date_default_timezone_set` sur `Europe/Paris` dans `amorce.php` ; aucune date issue d'un formulaire de jeu n'est acceptée ; l'horloge de démonstration ne se règle que par les trois moments de G2 (§ 3.8). Cadrage § 6.3.
 - **L'heure en paramètre** — tout service qui dépend de l'heure reçoit `DateTimeImmutable $maintenant` ; seul `index.php` lit l'horloge. C'est ce qui rend minuit, 12 h et le changement d'heure testables sans attendre. Les horodatages écrits en base viennent aussi de `$maintenant`, jamais de `NOW()` en SQL (§ 3.8).
 - **Bornes de journée par le calendrier** — `DateTimeImmutable` sur `today` et `tomorrow`, décalages par `modify` ; jamais d'addition de 86 400 secondes.
 - **Contrôleurs fins** — un contrôleur lit la requête, appelle un service, puis redirige ou rend sa vue. Aucune règle du jeu ni aucun SQL dans un contrôleur ou une vue.
@@ -249,15 +250,17 @@ Le mécanisme central : il remplace la tâche planifiée absente et rejoue tout 
 
 ### 3.8 Horloge et simulation du temps
 
-Réponse à la remarque n° 5 de l'enseignant (07/10/2026) : comment effectuer ou simuler la gestion du temps au lot 1.
+Réponse à la remarque n° 5 de l'enseignant (07/10/2026) : comment effectuer ou simuler la gestion du temps au lot 1 ; reprise avec les retours du 17/12 (spec #165, [ADR-0005](../docs/adr/0005-horloge-de-demonstration.md)).
 
 - **Une seule lecture de l'horloge** : `public/index.php` crée `$maintenant` (heure du serveur, fuseau `Europe/Paris`) au début de chaque requête, puis le transmet au routeur et aux services (§ 2.4). Aucun autre fichier ne lit l'heure.
-- **Horloge de démonstration** (spec #165) : si la constante `HORLOGE_DEMONSTRATION` de `config/config.php` vaut `true`, `index.php` fait passer l'heure réelle par `HorlogeDemonstrationService::heureDuJeu`, qui lui ajoute l'écart en secondes enregistré dans la table d'une ligne `horloge_demonstration` (heure réelle s'il n'y en a pas). L'heure simulée avance donc avec l'heure réelle et vaut pour tout le serveur, les deux téléphones d'un duo compris. On peut ainsi montrer en direct la bascule de 12 h ou l'expiration de minuit sans attendre. `false` en fonctionnement normal : l'écart en base est ignoré, sans être effacé. Constante absente d'un `config.php` antérieur : démonstration désactivée.
-- **Réglage local des scripts** : `scripts/servir.sh --decalage '<modify>'` (vérification d'un écran, recette à `09:00` et `14:00`) pose la constante `HORLOGE_SERVEUR_LOCAL` avant `config.php`, par `auto_prepend_file`. Elle prime sur l'écart en base et n'existe jamais sur Azrael. L'ancien décalage écrit dans `config.php` (`HORLOGE_DECALAGE`) n'existe plus.
-- **Signalement** : quand l'heure du jeu n'est pas l'heure réelle (démonstration active ou réglage local), `pied.php` affiche une mention visible `[TEXTE À RÉDIGER : horloge de démonstration active]` suivie de l'heure simulée (jour et heure), pour qu'une démonstration ne soit jamais confondue avec l'heure réelle. `index.php` la transmet par `Vue::signalerHeureSimulee`.
+- **Horloge de démonstration** : si la constante `HORLOGE_DEMONSTRATION` de `config/config.php` vaut `true`, `index.php` fait passer l'heure réelle par `HorlogeDemonstrationService::heureDuJeu`, qui lui ajoute l'écart en secondes enregistré dans la table d'une ligne `horloge_demonstration` (heure réelle s'il n'y en a pas). L'heure simulée avance donc avec l'heure réelle et vaut pour tout le serveur, les deux téléphones d'un duo compris. `false` en fonctionnement normal : l'écart en base est ignoré, sans être effacé, et G2 répond comme un écran inconnu. Constante absente d'un `config.php` antérieur : démonstration désactivée.
+- **G2 Horloge de démonstration** (`?ecran=horloge`, public, seulement démonstration active) : l'heure simulée en texte et trois boutons, « 11 h 59 », « 23 h 59 », « Lendemain 9 h ». Le `POST` (jeton CSRF) envoie l'un des trois cas de `MomentDemonstration`, jamais une heure ; toute autre valeur est refusée. `HorlogeDemonstrationService::regler` reçoit l'heure du jeu transmise par le routeur et vise la prochaine 11 h 59 ou 23 h 59 strictement après elle, ou 9 h 00 du jour qui suit la date simulée, par le calendrier (`setTime`, `modify('tomorrow')`), en heure de Paris. Il enregistre le nouvel écart (cible moins heure réelle, l'heure réelle se déduisant de l'heure du jeu et de l'écart en vigueur) et l'heure réelle du réglage. La cible est toujours après l'heure du jeu : **le temps n'avance que vers l'avant**, aucun fait enregistré n'est daté « du futur » par un retour en arrière. Fin de démonstration : `HORLOGE_DEMONSTRATION = false`, puis suppression des comptes de la démo (F3), dont les faits restent datés de l'heure simulée.
+- **Inactivité de la session** : mesurée en heure réelle (`index.php` la transmet au routeur avec l'heure du jeu), pour qu'un réglage qui avance l'heure du jeu de plusieurs heures ne déconnecte pas les joueurs de la démo.
+- **Réglage local des scripts** : `scripts/servir.sh --decalage '<modify>'` (vérification d'un écran, recette à `09:00` et `14:00`) pose la constante `HORLOGE_SERVEUR_LOCAL` avant `config.php`, par `auto_prepend_file`. Elle prime sur l'écart en base, ferme G2 et n'existe jamais sur Azrael. L'ancien décalage écrit dans `config.php` (`HORLOGE_DECALAGE`) n'existe plus.
+- **Signalement** : quand l'heure du jeu n'est pas l'heure réelle (démonstration active ou réglage local), `pied.php` affiche une mention visible `[TEXTE À RÉDIGER : horloge de démonstration active]` suivie de l'heure simulée (jour et heure), pour qu'une démonstration ne soit jamais confondue avec l'heure réelle. `index.php` la transmet par `Vue::signalerHeureSimulee`. Démonstration active, la mention est un lien vers G2, le seul de l'application : aucun menu ne montre G2.
 - **Horodatages en base** : écrits à partir de `$maintenant`, jamais par `NOW()` ni `CURRENT_TIMESTAMP` en SQL ; sinon le décalage ne s'appliquerait qu'à moitié.
 - **Échéance affichée** : le serveur écrit en texte statique l'heure limite et le temps restant calculés depuis `$maintenant` ; `echeance.js` ne fait que décompter à partir de cette durée, sans jamais lire l'heure du téléphone pour décider de quoi que ce soit (§ 4.3).
-- **Tests** : chaque test construit le `$maintenant` de son choix (11 h 59, puis 12 h 01 ; 23 h 59, puis 00 h 01 ; jour du changement d'heure) et le passe au service testé. Aucun mécanisme spécial n'est nécessaire (§ 6.4).
+- **Tests** : chaque test construit le `$maintenant` de son choix (11 h 59, puis 12 h 01 ; 23 h 59, puis 00 h 01 ; jour du changement d'heure) et le passe au service testé. Aucun mécanisme spécial n'est nécessaire (§ 6.4). `HorlogeDemonstrationServiceTest` couvre les trois moments, l'ordre des réglages et les deux changements d'heure ; `RouteurTest`, G2 fermée hors démonstration et le refus d'un réglage sans jeton.
 - **Complément** : le jeu de démonstration (§ 6.5) fournit un historique déjà daté, pour les cas qu'on ne veut pas rejouer en direct.
 - **Règle** : cadrage § 4.2, § 6.3.
 
@@ -382,6 +385,13 @@ Manifeste des fichiers à produire. Chemins relatifs à `app/` sauf `sql/` et `t
 
 - [x] `sql/demonstration.sql` — jeu de données reproductible (§ 6.5) _(attente de B2, D3 à la connexion et historique de Léa et Tom ajoutés avec la spec #122 ; un écran ajouté plus tard y ajoute son groupe)_
 - [x] `debug.php` déposé à la racine du dossier Azrael _(mise en ligne du lot 1 le 07/12, #128)_
+
+### Lot Retouches
+
+Lot intercalé entre la refonte graphique et le lot 2 (glossaire) ; cases recochées par le ticket de clôture du lot, d'après les notes de spec.
+
+- [ ] `sql/schema.sql` (table `horloge_demonstration`), `sql/evolution-2026-12-17.sql` reporté sur Azrael · `HorlogeDemonstrationDepot` · `HorlogeDemonstrationService` (`heureDuJeu`, `regler`) · énumération `MomentDemonstration` · `config.exemple.php` (`HORLOGE_DEMONSTRATION`) _(spec #165)_
+- [ ] G2 `HorlogeDemonstrationControleur` + `vues/ecrans/g2-horloge-demonstration.php` · mention du pied de page en lien vers G2 _(spec #165)_
 
 ### 5.2 Lot 2 — gamification
 
