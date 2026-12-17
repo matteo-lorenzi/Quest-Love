@@ -970,6 +970,14 @@
     text-decoration: none;
 }
 
+/* Titre d'en-tête long (G2) en texte ajusté (§ 4.5), réglé sur son mot le plus long : police de texte, au plus --taille-5, plancher --taille-4,
+   où « démonstration » tient à 200 %. Les autres titres d'en-tête, courts, gardent la taille par défaut du h1. */
+.entete-ecran__titre.texte-ajuste {
+    --chasse: var(--chasse-texte);
+    --taille-ajuste-max: var(--taille-5);
+    --taille-ajuste-min: var(--taille-4);
+}
+
 /* Bloc d'événement : un titre en Anton, un texte, une seule action principale ; F2, F3 et G1 sur le fond de la page. */
 .bloc-evenement {
     display: flex;
