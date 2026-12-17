@@ -20,7 +20,9 @@ class DefiDepot
     public function tous(): array
     {
         $defis = [];
-        foreach ($this->pdo->query(self::SELECTION . ' ORDER BY defi.id') as $ligne) {
+        $requete = $this->pdo->prepare(self::SELECTION . ' ORDER BY defi.id');
+        $requete->execute();
+        foreach ($requete as $ligne) {
             $defis[(int) $ligne['id']] = $this->hydrater($ligne);
         }
         return $defis;

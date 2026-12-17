@@ -5,7 +5,7 @@ Rappels courts. La règle fait foi dans `04-technique/doc-technique.md` (§ 2.4,
 ## Frontières de la couche
 
 - Le modèle ne connaît ni l'écran, ni l'adresse, ni la session, ni `header()`. Il rend une valeur (`Evenement[]`, `?Mission`, `bool`) ; le routeur ou le contrôleur la range et redirige. (V : `ecran=`)
-- SQL uniquement dans `depots/`, en requêtes préparées, même pour un entier de l'URL. Un service n'écrit jamais de SQL.
+- SQL uniquement dans `depots/`, en requêtes préparées, même pour un entier de l'URL ou une requête sans paramètre. Un service n'écrit jamais de SQL. (V : `->query(`)
 - Les entités ne lisent ni n'écrivent en base. Pas de classe mère, pas de conteneur : un service s'obtient par `Service::construire(PDO)`.
 - Un refus ne lève pas d'écriture : le service rend `false` ou `null`, le contrôleur redirige, le GET suivant explique.
 

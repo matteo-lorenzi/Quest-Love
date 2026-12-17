@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sert le worktree avec php -S sur un port libre, pour vérifier un écran (docs/agents/verifier-un-ecran.md). Usage : bash scripts/servir.sh [arret | --decalage '<décalage>']
+# Sert le worktree avec php -S sur un port libre, pour vérifier un écran (docs/agents/verifier-un-ecran.md). Usage : bash scripts/servir.sh [arret | --decalage '<décalage>' | --demo]
 
 cd "$(git rev-parse --show-toplevel)" || exit 1
 suivi=.servir
@@ -19,7 +19,7 @@ fi
 
 # Un seul serveur par worktree : on le réutilise s'il tourne encore.
 if [ -f "$suivi" ] && kill -0 "$(sed -n 1p "$suivi")" 2> /dev/null; then
-    echo "Déjà servi : http://localhost:$(sed -n 2p "$suivi")/ (pour changer de décalage : bash scripts/servir.sh arret, puis relancer)"
+    echo "Déjà servi : http://localhost:$(sed -n 2p "$suivi")/ (pour changer de décalage ou de mode : bash scripts/servir.sh arret, puis relancer)"
     exit 0
 fi
 
@@ -33,6 +33,14 @@ until port_libre "$port"; do port=$((port + 1)); done
 options=()
 if [ "${1:-}" = "--decalage" ]; then
     php -r 'file_put_contents($argv[1], "<?php const HORLOGE_SERVEUR_LOCAL = " . var_export($argv[2], true) . ";\n");' "$horloge" "${2:?Usage : bash scripts/servir.sh --decalage '+14 hours'}" || exit 1
+fi
+# --demo : horloge de démonstration active pour ce seul serveur (doc technique § 3.8), pour ouvrir G2 sans écrire dans config.php.
+# Constante dédiée HORLOGE_DEMONSTRATION_LOCALE et non HORLOGE_DEMONSTRATION : config.php définit souvent déjà celle-ci (false),
+# et une seconde définition ne serait qu'un avertissement au journal, l'issue dépendant de l'ordre de chargement. index.php lit l'une ou l'autre.
+if [ "${1:-}" = "--demo" ]; then
+    echo '<?php const HORLOGE_DEMONSTRATION_LOCALE = true;' > "$horloge"
+fi
+if [ "${1:-}" = "--decalage" ] || [ "${1:-}" = "--demo" ]; then
     options=(-d "auto_prepend_file=$(pwd -W 2> /dev/null || pwd)/$horloge" -d display_errors=stderr)
 fi
 
