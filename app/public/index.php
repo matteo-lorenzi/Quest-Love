@@ -16,7 +16,7 @@ $maintenant = new DateTimeImmutable('now');
 // - l'écart enregistré en base (G2), lu seulement si config.php active la démonstration. Absente d'un config.php antérieur, la constante vaut désactivée.
 // Le pied de page signale alors l'heure simulée, pour qu'une démonstration ne soit jamais confondue avec l'heure réelle.
 // $demonstration ouvre G2 au routeur : seulement quand l'écart en base fait l'heure du jeu, jamais sous le réglage local, qui l'ignore.
-// $reelle garde l'heure réelle de cette même lecture : l'inactivité de la session se mesure en heure réelle (routeur, étape 2).
+// $reelle garde l'heure réelle de cette même lecture : l'inactivité de la session se mesure en heure réelle (routeur, étape 2) et G2 règle l'écart à partir d'elle.
 $demonstration = false;
 $reelle = $maintenant;
 if (defined('HORLOGE_SERVEUR_LOCAL')) {
@@ -33,7 +33,7 @@ if (defined('HORLOGE_SERVEUR_LOCAL')) {
 // Une redirection ou une erreur HTTP sort du routeur par exception (ADR-0004) : ce fichier les attrape, répond, puis termine.
 // C'est le seul exit du cycle d'une requête. Seules ces deux exceptions sont attrapées ici : toute autre va au gestionnaire d'amorce.php (G1 en 500).
 try {
-    Routeur::traiter($pdo, $maintenant, $demonstration, $reelle);
+    Routeur::traiter($pdo, $maintenant, $reelle, $demonstration);
 } catch (Redirection $redirection) {
     header('Location: index.php?ecran=' . urlencode($redirection->ecran));
     exit;

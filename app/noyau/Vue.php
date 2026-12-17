@@ -18,8 +18,8 @@ class Vue
     {
         // Chaque vue dispose du jeton pour ses formulaires, sans appeler Securite elle-même.
         $jeton = Securite::jeton();
-        // Le pied de page la lit pour la mention d'horloge de démonstration.
-        $heureSimulee = self::$heureSimulee;
+        // Le pied de page la lit pour la mention d'horloge de démonstration, en texte au format de G2.
+        $heureSimulee = self::$heureSimulee === null ? null : jourEtHeure(self::$heureSimulee);
         $horlogeReglable = self::$horlogeReglable;
         // EXTR_SKIP : une donnée ne peut pas écraser $vue, $titre, $jeton, $heureSimulee ou $horlogeReglable.
         extract($donnees, EXTR_SKIP);
@@ -61,6 +61,15 @@ function longueurMot(string $texte): int
 {
     $mots = preg_split('/[ \t\r\n]+|(?<=-)/u', $texte, -1, PREG_SPLIT_NO_EMPTY) ?: [$texte];
     return max(array_map('longueurVisible', $mots));
+}
+
+// Jour et heure en « jeudi 17/12 à 23 h 59 », en heure de Paris : le seul format de l'heure simulée, pour la mention du pied de page et G2 (§ 3.8).
+// Jours de la semaine par format('N'), du lundi (1) au dimanche (7) : il ne dépend pas de la langue du serveur.
+function jourEtHeure(DateTimeImmutable $heure): string
+{
+    $jours = [1 => 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+    $aParis = JourneeService::enHeureDeParis($heure);
+    return $jours[(int) $aParis->format('N')] . $aParis->format(' d/m à G \h i');
 }
 
 // Durée restante en « 2 h 05 » (C2, C3), à la minute supérieure : 30 s restantes ne s'affichent pas « 0 h 00 ». Même arrondi dans echeance.js.

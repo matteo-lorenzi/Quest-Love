@@ -3,7 +3,7 @@
 // Reçoit de HorlogeDemonstrationControleur : $heure (heure simulée en texte), $reglee et $refus (résultat du dernier réglage), $moments (valeur envoyée => libellé du bouton).
 // Aucune barre de navigation : écran de démonstration, atteint seulement par la mention du pied de page. Aucune heure saisie, seulement trois boutons.
 ?>
-<header class="entete-ecran">
+<header class="entete-ecran entete-ecran--sans-retour">
     <h1 class="entete-ecran__titre">Horloge de démonstration</h1>
 </header>
 <main class="horloge-demonstration bloc-evenement">

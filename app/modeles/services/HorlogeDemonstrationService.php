@@ -1,6 +1,7 @@
 <?php
 // Horloge de démonstration — G2 Horloge de démonstration — parcours de démonstration (soutenance) — Retouches — commun (doc technique § 3.8).
-// Appelé par public/index.php seulement quand la configuration active la démonstration : il ne lit jamais l'horloge, il reçoit l'heure réelle.
+// Appelé seulement quand la configuration active la démonstration : par public/index.php (heure du jeu) et par HorlogeDemonstrationControleur::regler (G2).
+// Il ne lit jamais l'horloge : les deux lui transmettent l'heure réelle.
 
 class HorlogeDemonstrationService
 {
@@ -19,13 +20,11 @@ class HorlogeDemonstrationService
         return $ecart === null ? $reelle : $reelle->setTimestamp($reelle->getTimestamp() + $ecart);
     }
 
-    // G2 : avance l'heure du jeu jusqu'au moment choisi et rend l'heure simulée obtenue.
-    // Reçoit l'heure du jeu, la seule que le routeur transmet (§ 3.8) : l'heure réelle s'en déduit en retirant l'écart en vigueur.
+    // G2 : avance l'heure du jeu jusqu'au moment choisi. Reçoit le moment et l'heure réelle, transmise par le routeur au contrôleur (§ 3.8).
     // La cible est toujours après l'heure du jeu : l'écart ne fait que croître, le temps n'avance que vers l'avant (spec #165).
-    public function regler(MomentDemonstration $moment, DateTimeImmutable $heureDuJeu): DateTimeImmutable
+    public function regler(MomentDemonstration $moment, DateTimeImmutable $reelle): void
     {
-        $ecart = $this->horloge->lireEcart() ?? 0;
-        $aParis = JourneeService::enHeureDeParis($heureDuJeu);
+        $aParis = JourneeService::enHeureDeParis($this->heureDuJeu($reelle));
         // Par le calendrier, jamais par addition de secondes : un jour de changement d'heure dure 23 h ou 25 h (cadrage § 6.3).
         $cible = match ($moment) {
             MomentDemonstration::Midi => $this->prochaine(11, $aParis),
@@ -33,9 +32,7 @@ class HorlogeDemonstrationService
             MomentDemonstration::Lendemain => $aParis->modify('tomorrow')->setTime(9, 0),
         };
         // Le nouvel écart est une durée en secondes réelles, comme celui que lit heureDuJeu.
-        $reelle = $heureDuJeu->setTimestamp($heureDuJeu->getTimestamp() - $ecart);
         $this->horloge->enregistrer($cible->getTimestamp() - $reelle->getTimestamp(), $reelle);
-        return $cible;
     }
 
     // Prochaine heure H h 59 strictement après $aParis : celle du jour si elle n'est pas passée, sinon celle du jour suivant, au calendrier.

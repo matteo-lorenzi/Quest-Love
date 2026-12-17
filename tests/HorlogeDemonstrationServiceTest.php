@@ -97,10 +97,10 @@ class HorlogeDemonstrationServiceTest extends TestCase
         }
     }
 
-    // Règle le moment à l'heure du jeu que le routeur transmettrait pour cette heure réelle, puis rend l'heure simulée obtenue, à la minute.
+    // Règle le moment à cette heure réelle, celle que le routeur transmet au contrôleur, puis rend l'heure simulée obtenue, à la minute.
     private function regler(MomentDemonstration $moment, DateTimeImmutable $reelle): string
     {
-        $this->service->regler($moment, $this->service->heureDuJeu($reelle));
+        $this->service->regler($moment, $reelle);
         return $this->service->heureDuJeu($reelle)->format('Y-m-d H:i');
     }
 }

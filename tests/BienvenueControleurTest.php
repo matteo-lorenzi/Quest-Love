@@ -59,7 +59,7 @@ class BienvenueControleurTest extends TestCase
         $_GET['ecran'] = 'nexiste-pas';
 
         try {
-            Routeur::traiter($this->pdo, $this->midi);
+            Routeur::traiter($this->pdo, $this->midi, $this->midi, false);
             $this->fail('Un écran inconnu aurait dû lever ErreurHttp.');
         } catch (ErreurHttp $erreur) {
             $this->assertSame(404, $erreur->statut);

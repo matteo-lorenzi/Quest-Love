@@ -31,27 +31,24 @@ class Routeur
         'horloge' => ['HorlogeDemonstrationControleur', 'afficher', 'regler', NiveauAcces::Public],
     ];
 
-    // Écrans qui n'existent que pendant une démonstration (§ 3.8) : désactivée, leur route répond comme un écran inconnu.
-    private const ECRANS_DEMONSTRATION = ['horloge'];
-
     // Écran affiché quand l'URL n'en précise aucun.
     private const ECRAN_PAR_DEFAUT = 'bienvenue';
 
+    // $maintenant : heure du jeu. $reelle : heure réelle de la même lecture, égale à $maintenant hors démonstration (§ 3.8).
     // $demonstration : la configuration active l'horloge de démonstration, décidé une fois par index.php.
-    // $reelle : heure réelle de la même lecture, quand $maintenant est une heure simulée (§ 3.8) ; null : $maintenant est l'heure réelle.
-    public static function traiter(PDO $pdo, DateTimeImmutable $maintenant, bool $demonstration = false, ?DateTimeImmutable $reelle = null): void
+    public static function traiter(PDO $pdo, DateTimeImmutable $maintenant, DateTimeImmutable $reelle, bool $demonstration): void
     {
         // Étape 2 — résolution de l'écran.
         // On lit ?ecran= ; un écran absent de la table affiche G1 (404), sans rien exécuter d'autre.
-        // G2 aussi quand la démonstration est désactivée : personne ne peut alors déplacer l'heure du jeu.
+        // G2 (horloge) aussi quand la démonstration est désactivée (§ 3.8) : personne ne peut alors déplacer l'heure du jeu.
         $ecran = $_GET['ecran'] ?? self::ECRAN_PAR_DEFAUT;
-        if (!is_string($ecran) || !isset(self::ECRANS[$ecran]) || (!$demonstration && in_array($ecran, self::ECRANS_DEMONSTRATION, true))) {
+        if (!is_string($ecran) || !isset(self::ECRANS[$ecran]) || (!$demonstration && $ecran === 'horloge')) {
             self::erreur(404);
         }
         [$classe, $methodeGet, $methodePost, $acces] = self::ECRANS[$ecran];
         // Étape 2 (suite) — session inactive depuis plus de 2 h : elle est vidée avant le calcul de $connecte, donc l'étape 5 renvoie vers A3.
         // L'inactivité se mesure en heure réelle : un réglage de G2 qui avance l'heure du jeu de 20 h ne déconnecte pas les joueurs de la démonstration.
-        Securite::expirerSiInactive(($reelle ?? $maintenant)->getTimestamp());
+        Securite::expirerSiInactive($reelle->getTimestamp());
         $connecte = isset($_SESSION['joueur_id']);
 
         // Étape 3 — rattrapage.
@@ -94,8 +91,9 @@ class Routeur
         if ($methode === null) {
             self::erreur(405);
         }
-        // Le routeur ne passe que la connexion et l'heure : le contrôleur construit lui-même ses dépôts et services (ADR-0001).
-        (new $classe($pdo, $maintenant))->$methode();
+        // Le routeur ne passe que la connexion et les deux heures : le contrôleur construit lui-même ses dépôts et services (ADR-0001).
+        // L'heure réelle suit en troisième argument : seul G2 la lit, pour régler l'écart (§ 3.8) ; PHP ignore cet argument pour les autres contrôleurs.
+        (new $classe($pdo, $maintenant, $reelle))->$methode();
         // Étape 6 (suite) — redirection après écriture (§ 2.4) : une méthode POST finit par rediriger(), qui lève Redirection et ne rend pas la main.
         // Arriver ici est un bogue : il part au journal et G1 (500) s'affiche ; scripts/verifier.sh le cherche aussi avant la CI.
         if ($methodeHttp === 'POST') {

@@ -8,7 +8,9 @@ class HorlogeDemonstrationDepot
     // Écart en secondes, null tant que la démonstration n'a jamais été réglée.
     public function lireEcart(): ?int
     {
-        $ecart = $this->pdo->query('SELECT ecart_secondes FROM horloge_demonstration WHERE id = 1')->fetchColumn();
+        $requete = $this->pdo->prepare('SELECT ecart_secondes FROM horloge_demonstration WHERE id = ?');
+        $requete->execute([1]);
+        $ecart = $requete->fetchColumn();
         return $ecart === false ? null : (int) $ecart;
     }
 

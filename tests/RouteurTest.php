@@ -6,13 +6,41 @@ use PHPUnit\Framework\TestCase;
 
 // Le routeur n'est pas dans l'autochargement des tests (couche modèle seulement) ; son fichier n'a aucune dépendance au chargement.
 require_once __DIR__ . '/../app/noyau/Routeur.php';
-// Les exceptions de sortie et le jeton CSRF, pour jouer les étapes 2 à 6 de Routeur::traiter sur G2 (aucun contrôleur n'est appelé).
+// Les exceptions de sortie, le jeton CSRF, le rendu et le contrôleur de G2, pour jouer les étapes 2 à 6 de Routeur::traiter sur G2.
 require_once __DIR__ . '/../app/noyau/ErreurHttp.php';
 require_once __DIR__ . '/../app/noyau/Redirection.php';
 require_once __DIR__ . '/../app/noyau/Securite.php';
+require_once __DIR__ . '/../app/noyau/Vue.php';
+require_once __DIR__ . '/../app/controleurs/HorlogeDemonstrationControleur.php';
 
 class RouteurTest extends TestCase
 {
+    // Superglobales que les tests de Routeur::traiter remplacent : rendues telles quelles après chaque test.
+    private array $session;
+    private array $get;
+    private array $post;
+    private ?string $methodeHttp;
+
+    protected function setUp(): void
+    {
+        $this->session = $_SESSION ?? [];
+        $this->get = $_GET;
+        $this->post = $_POST;
+        $this->methodeHttp = $_SERVER['REQUEST_METHOD'] ?? null;
+    }
+
+    protected function tearDown(): void
+    {
+        $_SESSION = $this->session;
+        $_GET = $this->get;
+        $_POST = $this->post;
+        if ($this->methodeHttp === null) {
+            unset($_SERVER['REQUEST_METHOD']);
+        } else {
+            $_SERVER['REQUEST_METHOD'] = $this->methodeHttp;
+        }
+    }
+
     public static function cas(): array
     {
         return [
@@ -83,6 +111,33 @@ class RouteurTest extends TestCase
         $this->assertSame(403, $this->statutDeLaRequete('POST', true, 'faux-jeton'));
     }
 
+    // Démonstration active : un GET qui porte un moment (lien partagé, rechargement) affiche G2 sans rien régler, l'écart reste celui d'avant (spec #165, § 2.4).
+    // G2 montre l'heure du jeu au format du pied de page.
+    public function testDemonstrationActiveUnGetAvecUnMomentNeChangePasLEcart(): void
+    {
+        $pdo = Bdd::connexion();
+        viderLaBase($pdo);
+        $heure = new DateTimeImmutable('2026-12-17 15:10:00');
+        $_SESSION = ['jeton' => bin2hex(random_bytes(32))];
+        $_GET = ['ecran' => 'horloge', 'moment' => 'minuit'];
+        $_POST = [];
+        $_SERVER['REQUEST_METHOD'] = 'GET';
+
+        // Vue::rendre laisse son tampon ouvert (index.php termine la requête) : le test le referme lui-même.
+        $niveau = ob_get_level();
+        try {
+            Routeur::traiter($pdo, $heure, $heure, true);
+        } finally {
+            $html = '';
+            while (ob_get_level() > $niveau) {
+                $html = ob_get_clean() . $html;
+            }
+        }
+
+        $this->assertNull((new HorlogeDemonstrationDepot($pdo))->lireEcart());
+        $this->assertStringContainsString('jeudi 17/12 à 15 h 10', $html);
+    }
+
     // Joue la requête sur ?ecran=horloge pour un visiteur et rend le code de G1 levé par le routeur.
     private function statutDeLaRequete(string $methode, bool $demonstration, ?string $jeton = null): int
     {
@@ -90,8 +145,9 @@ class RouteurTest extends TestCase
         $_GET = ['ecran' => 'horloge'];
         $_POST = $jeton === null ? [] : ['jeton' => $jeton];
         $_SERVER['REQUEST_METHOD'] = $methode;
+        $heure = new DateTimeImmutable('2026-12-17 15:10:00');
         try {
-            Routeur::traiter(Bdd::connexion(), new DateTimeImmutable('2026-12-17 15:10:00'), $demonstration);
+            Routeur::traiter(Bdd::connexion(), $heure, $heure, $demonstration);
         } catch (ErreurHttp $erreur) {
             return $erreur->statut;
         }
