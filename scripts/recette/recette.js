@@ -1,6 +1,6 @@
-// Recette dans le navigateur des 28 cadres du lot 1 (cadrage § 9) — tous écrans — lancée par bash scripts/recette.sh, en local et par la CI.
+// Recette dans le navigateur des 28 cadres du lot 1 et de G2 (lot Retouches) (cadrage § 9) — tous écrans — lancée par bash scripts/recette.sh, en local et par la CI.
 // Seule carte « cadre → compte de démonstration → adresse » du dépôt : un écran ajouté au lot y ajoute son scénario.
-// Usage : node scripts/recette/recette.js <url de base> <matin|apres-midi> <dossier de sortie>
+// Usage : node scripts/recette/recette.js <url de base> <matin|apres-midi|demonstration> <dossier de sortie>
 
 const fs = require('fs');
 const path = require('path');
@@ -54,6 +54,10 @@ const SCENARIOS = {
     // Après la bascule de midi : le rattrapage annule la mission de Jade, que son partenaire n'a pas suivie.
     'apres-midi': [
         { cadre: 'C1 journée blanche, l\'un n\'a pas choisi', compte: 'jade', etapes: [{ attendu: '.socle-c1--journee-blanche-sans-choix' }] },
+    ],
+    // Horloge de démonstration active (servir.sh --demo, à l'heure réelle) : G2 n'est ouverte que dans ce mode (spec #165).
+    demonstration: [
+        { cadre: 'G2', etapes: [{ url: '?ecran=horloge', attendu: '.horloge-demonstration' }] },
     ],
 };
 
