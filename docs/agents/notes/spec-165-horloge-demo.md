@@ -27,3 +27,8 @@
 - Un seul format de l'heure simulée, « jeudi 17/12 à 23 h 59 » : fonction `jourEtHeure` de `Vue.php` (par `JourneeService::enHeureDeParis`), lue par G2 et par `Vue::rendre` pour le pied, qui reçoit désormais du texte et non un `DateTimeImmutable`.
 - `RouteurTest` rend `$_SESSION`, `$_GET`, `$_POST`, `REQUEST_METHOD` après chaque test. Un test qui passe par `Vue::rendre` doit refermer le tampon que `rendre` laisse ouvert (`while (ob_get_level() > $niveau)`), jamais `Vue::viderTampons`, qui fermerait celui de PHPUnit.
 - Inchangé, décision laissée au binôme : le calcul de « Lendemain 9 h » juste après minuit simulé.
+
+## Titre de G2 ajusté
+
+- Livré : titre « Horloge de démonstration » de G2 en `texte-ajuste` (`longueurMot`, 13 caractères), règle `.entete-ecran__titre.texte-ajuste` de `composants.css` (police de texte, `--chasse-texte`, `--taille-5` au plus, plancher `--taille-4`) ; doc technique § 4.5. Il débordait de 49 px à 200 % (« démonstration » à la taille par défaut du h1).
+- Vérifié dans le navigateur (servir.sh, démonstration active par la configuration) : 390 px, 25,5 px sur une ligne ; 200 %, 16 px sur deux lignes, sans débordement.

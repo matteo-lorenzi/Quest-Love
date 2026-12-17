@@ -2,9 +2,10 @@
 // Vue de l'horloge de démonstration — G2 — parcours de démonstration (soutenance) — Retouches — commun.
 // Reçoit de HorlogeDemonstrationControleur : $heure (heure simulée en texte), $reglee et $refus (résultat du dernier réglage), $moments (valeur envoyée => libellé du bouton).
 // Aucune barre de navigation : écran de démonstration, atteint seulement par la mention du pied de page. Aucune heure saisie, seulement trois boutons.
+// Titre en texte-ajuste, réglé sur son mot le plus long (doc technique § 4.5) : « démonstration » débordait de l'écran à 200 %.
 ?>
 <header class="entete-ecran entete-ecran--sans-retour">
-    <h1 class="entete-ecran__titre">Horloge de démonstration</h1>
+    <h1 class="entete-ecran__titre texte-ajuste" style="--longueur: <?= longueurMot('Horloge de démonstration') ?>">Horloge de démonstration</h1>
 </header>
 <main class="horloge-demonstration bloc-evenement">
     <?php if ($reglee): ?>
