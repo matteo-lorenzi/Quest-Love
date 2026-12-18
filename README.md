@@ -28,7 +28,7 @@ Lecture : case grise = fait ; case jaune au trait épais = en cours ; case blanc
 flowchart TB
   S["Socle · fait<br/>noyau MVC, routeur, horloge, CI"]:::fait
   L1["LOT 1 · Duo et défi du jour<br/>obligatoire · en cours · 15 écrans sur 17"]:::encours
-  L2["LOT 2 · Gamification<br/>conditionnel : seulement si le lot 1 est fini en S11"]:::afaire
+  L2["LOT 2 · Gamification<br/>planifié de février à mi-mars 2027"]:::afaire
   L3["LOT 3 · Confort · optionnel · à faire"]:::afaire
   L4["LOT 4 · Perspectives<br/>non développé, documenté en recul réflexif"]:::afaire
 
@@ -111,9 +111,8 @@ Repli sans diagramme (même contenu) :
 | Couple témoin recruté | S9, 16–22/11 | À confirmer |
 | Lot 1 fonctionnel de bout en bout | S11, 30/11–06/12 | Fait (27/11) |
 | Lot 1 en ligne sur Azrael | S11 | Fait (07/12) |
-| Gel du code, audit d'accessibilité, vidéo et sauvegarde Azrael | 13/12 | À faire |
-| Rendu du dossier | 16/12 | À faire |
-| Soutenance | 18/12 | À faire |
+| Gel du code, audit d'accessibilité, vidéo et sauvegarde Azrael | Mi-mars 2027 (cadrage § 12) | À faire |
+| Rendu du dossier et soutenance | Fin mars 2027, date à confirmer (cadrage § 12) | À faire |
 
 Mise à jour : à la main, dans la même PR que le ticket (`Closes #N`).
 <!-- TODO(simplif): statuts écrits à la main, à automatiser s'ils dérivent du code -->

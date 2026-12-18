@@ -1,9 +1,11 @@
 # Quest & Love — Document de cadrage unifié
 
 > Source unique de vérité du projet. Tient lieu de cahier des charges : il est daté, versionné et figurera en annexe du dossier.
-> Toute modification de règle est reportée ici **avant** d'être codée. Toute évolution après la validation du schéma (S8) part en lot 4.
+> Toute modification de règle est reportée ici **avant** d'être codée. Toute évolution après la validation du schéma (§ 12) part en lot 4.
 >
-> **Version 2.21 — 17 décembre 2026.** Nuance la règle du temps serveur : aucune date ne provient d'un formulaire de jeu, et l'heure de démonstration se règle par l'écran G2 seulement si la configuration l'active, par trois moments qui ne font qu'avancer l'heure (§ 6.3) ; retours de l'encadrant du 17/12 (§ 16, [ADR-0005](../docs/adr/0005-horloge-de-demonstration.md)).
+> **Version 2.22 — 18 décembre 2026.** Ajoute le lot Retouches, intercalé entre la refonte graphique et le lot 2 (§ 11) ; repousse le rendu à fin mars 2027 et réécrit la suite du rétroplanning par mois, le lot 2 passant de février à mi-mars (§ 12) ; la documentation et le pilotage forment une piste hors lot ; retours de l'encadrant du 17/12, remarques 17/12-2 et 17/12-3 (§ 16).
+>
+> La V2.21 (17 décembre 2026) : nuance la règle du temps serveur : aucune date ne provient d'un formulaire de jeu, et l'heure de démonstration se règle par l'écran G2 seulement si la configuration l'active, par trois moments qui ne font qu'avancer l'heure (§ 6.3) ; retours de l'encadrant du 17/12 (§ 16, [ADR-0005](../docs/adr/0005-horloge-de-demonstration.md)).
 >
 > La V2.20 (7 décembre 2026) : Retire la flèche retour d'A2 et A3 : on passe de l'un à l'autre par leur lien alternatif, et le retour vers A1 se fait par le navigateur ; consigne aussi les règles des champs d'A2 raccourcies, le détail n'étant nommé que par les erreurs (§ 6.6 inchangé) ; décisions du 07/12, qui remplacent le retour vers A1 du 16/09 (§ 16).
 >
@@ -232,7 +234,7 @@ Jeunes couples de 20 à 35 ans environ, à l'aise avec le mobile, en recherche d
 
 ### Couple témoin
 
-Aucun testeur identifié à ce jour. Recruter **un couple extérieur au binôme en S9**, qui utilise l'application **trois jours consécutifs en S11 ou S12**, avant le gel du code. Trois jours suffisent pour observer un cycle complet, une expiration et un gage. Les retours alimentent la section « tests utilisateurs » du dossier, rare dans les projets étudiants et systématiquement valorisée.
+Aucun testeur identifié à ce jour. Recruter **un couple extérieur au binôme**, qui utilise l'application **trois jours consécutifs** avant le gel du code de mi-mars 2027 (§ 12). Trois jours suffisent pour observer un cycle complet, une expiration et un gage. Les retours alimentent la section « tests utilisateurs » du dossier, rare dans les projets étudiants et systématiquement valorisée.
 
 ---
 
@@ -465,7 +467,7 @@ Seuil de lisibilité : au-delà de huit annotations sur un cadre, regrouper avan
 
 **Compte à rebours JavaScript** : motif problématique (mise à jour automatique, pression temporelle, annonces répétées). L'échéance doit aussi être lisible en texte statique.
 
-**Vérification en S12** : outil automatique, navigation clavier complète, lecteur d'écran mobile sur le chemin critique. Résultats et écarts forment une section du dossier.
+**Vérification avant le gel du code** (mi-mars 2027, § 12) : outil automatique, navigation clavier complète, lecteur d'écran mobile sur le chemin critique. Résultats et écarts forment une section du dossier.
 
 ---
 
@@ -508,8 +510,9 @@ Les gages sont rédigés librement, sans modération ni signalement. Acceptable 
 | Lot | Contenu | Statut |
 |---|---|---|
 | **1 — Duo et défi du jour** | Inscription, connexion, appairage par code, participation quotidienne, tirage en éventail, choix et attribution, révélation, validation, expiration automatique, **compteur de PV et perte d'1 PV à l'expiration**, accueil face-à-face, dissolution et suppression de compte, pages légales | Obligatoire, complet |
-| **Refonte graphique** | Style définitif de l'application, en deux phases : la phase Figma (trames des sections et des briques, direction graphique, pistes, design system validé), puis la phase CSS (report dans l'application). Reprend la finition graphique du lot 3 ; les initiales du lot 1 sont gardées | Intercalée entre le lot 1 et le lot 2, terminée avant le gel du code |
-| **2 — Gamification** | Contestation, gages (déclenchement, rédaction, liste, contestation), pénalité doublée, historique | Fortement souhaité |
+| **Refonte graphique** | Style définitif de l'application, en deux phases : la phase Figma (trames des sections et des briques, direction graphique, pistes, design system validé), puis la phase CSS (report dans l'application). Reprend la finition graphique du lot 3 ; les initiales du lot 1 sont gardées | Intercalée entre le lot 1 et le lot 2, terminée |
+| **Retouches** | Corrections et améliorations du lot 1 d'après les retours de l'encadrant et de l'usage (glossaire) : horloge de démonstration G2 (spec #165, livrée), mise en service sur Azrael et répétition sur deux téléphones (#168) | Intercalé entre la refonte graphique et le lot 2, en cours |
+| **2 — Gamification** | Contestation, gages (déclenchement, rédaction, liste, contestation), pénalité doublée, historique | Planifié de février à mi-mars 2027 (§ 12) |
 | **3 — Confort** | Catégories et filtres, statistiques du couple, changement de mot de passe et de pseudo, avatars graphiques | Optionnel |
 | **4 — Perspectives** | Défis personnalisés (humain ou IA), preuve photo/vidéo, notification par courriel (suppose une adresse électronique, exclue par le § 10), web push, récupération de compte, punition du joueur passif (aucune au lot 1 : son choix manquant rend la journée blanche pour les deux) | Non développé, documenté en recul réflexif |
 
@@ -517,15 +520,17 @@ Les gages sont rédigés librement, sans modération ni signalement. Acceptable 
 
 **Refonte graphique (01/12).** Le lot 1 est fonctionnel de bout en bout mais garde l'allure d'un fil de fer. La refonte graphique (glossaire) lui donne son style définitif avant le lot 2 : un lot 1 fini et soigné vaut mieux qu'un lot 2 entamé (§ 14, critère 4). Décision consignée dans [`remarques-jury.md`](remarques-jury.md) ; spec #132.
 
+**Retouches (17/12).** Les retours de l'encadrant du 17/12 portent sur le lot 1 déjà livré : ils passent avant la gamification, dans un lot à part (glossaire). Retouches ne contient que des changements du produit ; la documentation et le pilotage du projet (vue d'ensemble, plan de marche, aiguillage du README) forment une piste hors lot, sans écran ni code (§ 12).
+
 La question « qui écrit les défis personnalisés, un humain ou une IA ? » reste ouverte et nourrit la section perspectives.
 
-Le **lot 2 est une variable d'ajustement** : si le lot 1 n'est pas terminé en S11, il est abandonné sans état d'âme et documenté comme tel. Il ne passe qu'après la phase CSS de la refonte graphique (§ 12).
+Le **lot 2 est une variable d'ajustement** : le lot 1 étant terminé (27/11), il est planifié après Retouches, de février à mi-mars 2027 ; ce qui n'est pas fini à mi-mars est abandonné sans état d'âme et documenté comme tel (§ 12).
 
 ## 12. Rétroplanning
 
-**Hypothèse de dates**, à recaler dès communication : rendu du dossier le **mercredi 16 décembre 2026**, soutenance le **vendredi 18 décembre 2026**.
+**Dates** : rendu repoussé à **fin mars 2027** (décision du 18/12), date exacte et date de soutenance à confirmer avec l'encadrant. L'hypothèse initiale (rendu le mercredi 16 décembre 2026, soutenance le vendredi 18) ne tient plus ; le calendrier de septembre à décembre est gardé ci-dessous pour l'historique, la suite est au tableau « De décembre 2026 à mars 2027 ».
 
-**Statut du rétroplanning (14/10)** : indicatif. L'encadrant n'impose pas de calendrier par semaine ; ce qui compte est de lui faire des retours réguliers. Le code peut donc commencer avant S10, par tickets (description technique § 6.2). Les dates de rendu, de soutenance et le gel du code restent fermes.
+**Statut du rétroplanning (14/10)** : indicatif. L'encadrant n'impose pas de calendrier par semaine ; ce qui compte est de lui faire des retours réguliers. Le code peut donc commencer avant S10, par tickets (description technique § 6.2). Une fois confirmées (décision 1, § 16), les dates de rendu, de soutenance et le gel du code sont fermes.
 
 ### Checkpoints avec l'encadrant
 
@@ -544,25 +549,35 @@ Le **lot 2 est une variable d'ajustement** : si le lot 1 n'est pas terminé en S
 | S6 | 19–25 oct | 4 | HTML + CSS statiques, **textes d'interface définitifs**, pages légales | **Livraison lot 1 graphique** |
 | — | 26 oct–1 nov | — | Vacances : rédaction des 35 défis restants | Bibliothèque de 50 défis |
 | S7 | 2–8 nov | 5 | JavaScript lot 1 : sélection, compte à rebours (avec échéance en texte statique). Préparation du schéma BDD | — |
-| S8 | 9–15 nov | 5 + 6 | Fin du JS, doc technique, modèle de données | **Livraison JS + schéma BDD validé** (oral) |
+| S8 | 9–15 nov | 5 + 6 | Fin du JS, doc technique, modèle de données | **Livraison JS + schéma BDD validé** (oral) : validation non tenue, replanifiée en janvier 2027 |
 | S9 | 16–22 nov | 6 | Implémentation MariaDB, jeu de données de démo reproductible. Recrutement du couple témoin | **Livraison BDD** |
 | S10 | 23–29 nov | 7 | PHP : sessions, auth, appairage, tirage | — |
 | S11 | 30 nov–6 déc | 7 | PHP : validation, révélation, expiration paresseuse, PV. Test couple témoin (ou S12). Refonte graphique, phase Figma (trames, pistes, design system validé) | **Lot 1 fonctionnel de bout en bout** |
-| S12 | 7–13 déc | 7 | Refonte graphique, phase CSS, terminée avant le gel du code. Ensuite seulement, lot 2 si le temps le permet (variable d'ajustement, § 11), sinon consolidation. Audit accessibilité, captures sur appareil réel, sauvegarde BDD et vidéo du parcours | **Gel du code (dimanche 13)** |
-| S13 | 14–16 déc | 8 | Rédaction du dossier, tests, recul réflexif, étude de cas portfolio | **Rendu mercredi 16** |
-| S13 | 17–18 déc | 8 | Répétition de la démo sur deux téléphones, support de soutenance. Devenir de l'hébergement | **Soutenance vendredi 18** |
+| S12 | 7–13 déc | 7 | Refonte graphique, phase CSS, terminée avant le gel du code. Ensuite seulement, lot 2 si le temps le permet (variable d'ajustement, § 11), sinon consolidation. Audit accessibilité, captures sur appareil réel, sauvegarde BDD et vidéo du parcours | **Gel du code (dimanche 13)** : repoussé à mi-mars 2027 |
+| S13 | 14–18 déc | — | Retouches : horloge de démonstration G2 (retours de l'encadrant du 17/12). Les jalons prévus (rendu le 16, soutenance le 18) sont repoussés | — |
+
+### De décembre 2026 à mars 2027
+
+Découpage par mois (décision du 18/12) : sur trois mois, un découpage par semaine se périmerait trop vite. L'état réel, lot par lot, sera tenu dans [`etat-avancement.md`](etat-avancement.md) (#173), qui ne fixera aucune date et renverra ici.
+
+| Période | Travail | Jalon |
+|---|---|---|
+| 18–31 déc 2026 | Piste documentation et pilotage, hors lot : cadrage, plan de marche, vue d'ensemble, README en point d'aiguillage (#172 à #175) | Vue d'ensemble et plan de marche fusionnés |
+| Janvier 2027 | Retouches : mise en service de G2 sur Azrael et répétition sur deux téléphones (#168), autres retours d'usage s'il en vient. Validation du schéma de la base, préalable aux tables du lot 2 | **Retouches terminé** |
+| Février – mi-mars 2027 | Lot 2 Gamification : contestation, gages, pénalité doublée, historique (§ 11). Le lot 3 n'entre que si le lot 2 est fini | **Lot 2 fonctionnel de bout en bout** |
+| Mi-mars – fin mars 2027 | Gel du code, audit d'accessibilité, captures sur appareil réel, sauvegarde de la base et vidéo du parcours ; rédaction du dossier, recul réflexif, étude de cas portfolio ; répétition de la démo sur deux téléphones, support de soutenance | **Gel du code** (mi-mars), **rendu** (fin mars, date à confirmer) |
 
 ### Chemin critique
 
 `Arbitrages (S3) → Conception fonctionnelle (S4) → Schéma validé (S8) → BDD (S9) → PHP (S10–S11)`
 
-Tout retard sur la validation du schéma décale mécaniquement la fin : point de vigilance numéro un. Depuis le 14/10, le code avance par tickets en parallèle de ce chemin (§ 12, statut du rétroplanning).
+Tout retard sur la validation du schéma décale mécaniquement la fin : point de vigilance numéro un. Elle n'a pas eu lieu en S8 : replanifiée en janvier 2027, avant les tables du lot 2. Depuis le 14/10, le code avance par tickets en parallèle de ce chemin (§ 12, statut du rétroplanning).
 
 ### Points de vigilance
 
-- **Le gel du code en S12 n'est pas négociable.** Les projets étudiants échouent rarement sur le code, souvent sur le dossier écrit dans l'urgence.
-- **Aucun contenu repoussé en décembre** : défis à la Toussaint, textes d'interface et pages légales en S6.
-- **Douze semaines réellement productives**, pas quinze, une fois retirés les autres cours et les imprévus.
+- **Le gel du code à mi-mars n'est pas négociable.** Les projets étudiants échouent rarement sur le code, souvent sur le dossier écrit dans l'urgence.
+- **Aucun contenu repoussé en mars** : textes du lot 2 (gages, contestation) écrits avec leurs écrans, en février.
+- **Temps réellement productif** : de janvier à mars, les autres cours et les imprévus en retirent une part ; le lot 2 reste la variable d'ajustement (§ 11).
 
 ---
 
@@ -574,21 +589,21 @@ Tout retard sur la validation du schéma décale mécaniquement la fin : point d
 | Absence de validation intermédiaire, dérive non détectée | Élevée | Journal de bord à chaque jalon, validations orales en S4 et S8 |
 | Bibliothèque de défis bâclée | Élevée | Rédaction bloquée sur la semaine de vacances |
 | Textes d'interface repoussés en décembre | Élevée | Rédaction définitive en S6 |
-| Sous-estimation du temps de rédaction du dossier | Élevée | Gel du code en S12, 5 jours pleins pour l'écrit |
+| Sous-estimation du temps de rédaction du dossier | Élevée | Gel du code à mi-mars, deux semaines pleines pour l'écrit (§ 12) |
 | Retard sur la validation du schéma | Moyenne | Schéma préparé dès S7 |
 | Contrainte de point de vue découverte après les 50 défis | Moyenne | 5 prototypes en S3 |
-| Démo impossible sans attendre minuit | Moyenne | Jeu de données reproductible montrant expiration et journée blanche (refus et choix manquant) ; vidéo du parcours complet en S12 |
+| Démo impossible sans attendre minuit | Moyenne | Jeu de données reproductible montrant expiration et journée blanche (refus et choix manquant) ; écran G2 de démonstration (§ 6.3) ; vidéo du parcours complet avant le gel du code (§ 12) |
 | Conflits Git et travail en double | Moyenne | Répartition par écran, branches séparées |
-| Plantage en soutenance | Moyenne | Répétition complète sur deux téléphones réels en S13 |
-| Aucun test hors binôme | Moyenne | Couple témoin recruté en S9, testé en S11 ou S12 |
-| Accessibilité annoncée mais non vérifiée | Moyenne | Contrastes en S5, audit en S12 |
+| Plantage en soutenance | Moyenne | Répétition complète sur deux téléphones réels avant le rendu (§ 12) |
+| Aucun test hors binôme | Moyenne | Couple témoin testé trois jours avant le gel du code (§ 5, § 12) |
+| Accessibilité annoncée mais non vérifiée | Moyenne | Contrastes en S5, audit avant le gel du code (§ 12) |
 | Mot de passe oublié rendant un compte inutilisable | Moyenne | Avertissement explicite à l'inscription |
 | Concurrence entre un choix et l'annulation à 12 h | Moyenne | Transaction avec verrou, horodatage serveur |
 | Lot 1 élargi (PV, éventail) au détriment de la livraison | Moyenne | PV isolés sans conséquences ; animation dégradable ; lot 2 variable d'ajustement |
 | Couple jouant uniquement le soir, journées blanches répétées | Moyenne | Choix assumé (§ 4.2), observé avec le couple témoin, analysé en recul réflexif |
 | Esquive de la pénalité doublée par le « non » répété ou le choix non fait | Faible | Risque accepté, analysé en recul réflexif |
 | Gage sans échéance | Faible | Risque accepté, analysé en recul réflexif |
-| Perte de l'hébergement après la soutenance | Faible | Captures, vidéo et sauvegarde en S12 |
+| Perte de l'hébergement après la soutenance | Faible | Captures, vidéo et sauvegarde avant le gel du code (§ 12) |
 
 ---
 
@@ -608,11 +623,11 @@ Le critère 4 est le plus valorisé : une petite application finie vaut mieux qu
 
 L'application entrera au portfolio, indépendamment de sa survie fonctionnelle. Cela se prépare pendant le projet.
 
-- **Captures de qualité** en S12 sur appareil réel, avant tout démontage.
+- **Captures de qualité** avant le gel du code (§ 12) sur appareil réel, avant tout démontage.
 - **Dépôt public** avec README : contexte, règles, choix techniques, limites.
 - **Compte de démonstration** aux identifiants publics si l'hébergement reste actif.
-- **Étude de cas en trois paragraphes** rédigée en S13 : le problème, les décisions, ce qui serait fait autrement.
-- **Si Azrael est coupé** : export du code, sauvegarde de la base et vidéo de deux minutes du parcours complet, préparés en S12.
+- **Étude de cas en trois paragraphes** rédigée avant le rendu (§ 12) : le problème, les décisions, ce qui serait fait autrement.
+- **Si Azrael est coupé** : export du code, sauvegarde de la base et vidéo de deux minutes du parcours complet, préparés avant le gel du code (§ 12).
 
 ---
 
@@ -627,8 +642,8 @@ L'application entrera au portfolio, indépendamment de sa survie fonctionnelle. 
 | 10 | Catégories de défis, déduites des quinze premiers | S5 | Commun |
 | 11 | Palette et typographie, contrastes vérifiés | S5 | Commun |
 | 12 | Traitement visuel des états d'accueil | S5 | B |
-| 13 | Recrutement du couple témoin | S9 | A |
-| 15 | Devenir de l'hébergement après la soutenance | S13 | Commun |
+| 13 | Recrutement du couple témoin | Avant le gel du code (§ 12) | A |
+| 15 | Devenir de l'hébergement après la soutenance | Avant le rendu (§ 12) | Commun |
 
 **Tranchées le 15/09** : 4 (A1, A2), 6 (A4 et voix), 8 (adresse électronique), 9 (sort des comptes), 16 (0 PV au lot 1), 17 (frontière A / B).
 
@@ -653,6 +668,8 @@ L'application entrera au portfolio, indépendamment de sa survie fonctionnelle. 
 **Tranchées le 07/12** (#152, #156) : A2 et A3 sans flèche retour ; « Déjà un compte ? » et « Pas encore de compte ? » font passer de l'un à l'autre, le retour vers A1 passe par le navigateur. A1 ne propose que le choix entre A2 et A3, et le code d'invitation reçu est déjà rappelé en tête d'A2 et d'A3 : rien d'utile ne se perd. Remplace le retour d'A2 et A3 vers A1 du 16/09. Sur A2, les règles des champs sont raccourcies en une ligne sous le champ, les critères du mot de passe au-dessus du sien, le détail n'étant nommé que par les erreurs (§ 6.6 inchangé, information sur les mots de passe courants maintenue).
 
 **Tranchées le 17/12** (retours de l'encadrant, spec #165) : l'heure de démonstration ne se règle plus par un décalage écrit dans la configuration, mais par l'écran G2, qui n'existe que si la configuration active la démonstration ; trois moments (prochaine 11 h 59, prochaine 23 h 59, lendemain 9 h), jamais une heure saisie ; le temps n'avance que vers l'avant ; G2 public pendant la démonstration, risque accepté (§ 6.3). Écartés : fuseau horaire réglable (il avance par heures entières), code secret, horloge par duo, bouton « heure réelle » (ADR-0005).
+
+**Tranchées le 18/12** (retours de l'encadrant du 17/12, remarques 17/12-2 et 17/12-3, #172) : rendu repoussé à fin mars 2027 ; lot Retouches inscrit au § 11 ; suite du rétroplanning par mois (§ 12) : documentation et pilotage fin décembre, Retouches en janvier, lot 2 de février à mi-mars, gel du code puis rendu en mars. La documentation et le pilotage forment une piste hors lot. Écarté : un découpage semaine par semaine jusqu'en mars, trop vite périmé.
 
 ## 17. Note de fusion
 

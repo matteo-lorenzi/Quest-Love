@@ -525,9 +525,9 @@ Complète les critères de succès du cadrage § 14, qui restent la référence.
 - [x] _(test)_ Un chargement de page après 12 h annule la mission non révélée quand l'autre joueur n'a pas choisi, sans perte de PV ni événement. _(`RattrapageServiceTest::testUnSeulChoixAMidiAnnuleLaMissionSansPerteDePv`)_
 - [ ] La démonstration avec décalage d'horloge (§ 3.8) montre la bascule de 12 h et l'expiration de minuit sur deux téléphones. _(non faite sur téléphone : vue seulement dans deux contextes de navigateur à 375 px, expiration de minuit et D1 compris ; à rejouer sur deux téléphones avant la soutenance)_
 - [x] La dissolution supprime les données de jeu et affiche D3 au partenaire. _(`AppairageServiceTest::testDissoudreRemetLesDeuxJoueursAZeroEtPrevientLePartenaire`, suppression en cascade du schéma ; D3 vu dans le navigateur)_
-- [ ] Le parcours complet se fait au clavier, avec focus visible. _(non vérifié à la clôture du lot 1 : à faire avec les feuilles de style, encore en cours, et l'audit d'accessibilité de S12)_
+- [ ] Le parcours complet se fait au clavier, avec focus visible. _(non vérifié à la clôture du lot 1 : à faire avec les feuilles de style, encore en cours, et l'audit d'accessibilité d'avant le gel, cadrage § 12)_
 - [x] L'application reste utilisable avec JavaScript désactivé. _(parcours 1 et 2 complets vus à la clôture du lot 1, voir la note de la spec #122)_
-- [ ] Avant le gel (S12) : audit d'accessibilité, captures sur appareil réel, vidéo du parcours, export du code et sauvegarde de la base. _(prévu en S12, cadrage § 12)_
+- [ ] Avant le gel (mi-mars 2027) : audit d'accessibilité, captures sur appareil réel, vidéo du parcours, export du code et sauvegarde de la base. _(cadrage § 12)_
 
 ---
 
