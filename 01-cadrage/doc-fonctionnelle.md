@@ -348,7 +348,7 @@ Schéma des enchaînements entre écrans, à l'échelle de l'application. Détai
 
 - **Notifications** : arbitrage A3 tranché le 14/10 (cadrage § 6.5). Au lot 1, aucune notification : la révélation s'affiche à l'ouverture de l'accueil (C1 état 5). Le courriel et le web push restent des pistes documentées du lot 4 ; le courriel supposerait de collecter une adresse électronique, ce que la minimisation des données exclut.
 - **Risques acceptés à observer** : un joueur en dette de gage peut répondre « non », ou dire oui sans choisir, chaque jour pour éviter la pénalité doublée ; un gage n'a pas d'échéance ; un couple qui ne se connecte que le soir subit des journées blanches répétées (conséquence assumée de la bascule à 12 h). Les trois sont des risques acceptés, à observer avec le couple témoin et à analyser en recul réflexif plutôt qu'à corriger maintenant.
-- **Hypothèses à valider avec le couple témoin** (recruté en S9, testé en S11 ou S12) :
+- **Hypothèses à valider avec le couple témoin** (testé avant le gel du code, cadrage § 12) :
   - 3 défis : choix sans paralysie
   - Perte de PV et gage perçus comme ludiques, non punitifs
 - **Défis personnalisés** : qui les écrit — un humain ou une IA ? Question ouverte, hors périmètre de la V1, à nourrir en perspective (lot 4).

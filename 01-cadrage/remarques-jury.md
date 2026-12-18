@@ -3,7 +3,8 @@
 > Toutes les remarques reçues de l'encadrant (Yannis Delmas) et, à terme, du jury : par courriel, en cours ou en soutenance. Chaque remarque est datée, rattachée à sa source et suivie jusqu'à sa résolution.
 > Ce document ne fixe aucune règle : une remarque qui change une règle est d'abord reportée dans le cadrage, puis marquée « traitée » ici avec le renvoi.
 >
-> **Version 1.3 — 17 décembre 2026.** Retours de l'encadrant du 17/12 sur l'horloge de démonstration.
+> **Version 1.4 — 18 décembre 2026.** Retours de l'encadrant du 17/12 sur la vision globale et le pilotage (17/12-2, 17/12-3).
+> Version 1.3 du 17 décembre 2026 : retours de l'encadrant du 17/12 sur l'horloge de démonstration.
 > Version 1.2 du 1er décembre 2026 : décision du 01/12 sur la refonte graphique.
 > Version 1.1 du 14 octobre 2026 : réponses du cours du 14/10 ; remarques 07-2 à 07-4 retenues pour les prochains projets.
 > Version 1.0 du 14 octobre 2026 : remarques des courriels du 17/09, du 18/09, du 07/10 et du 12/10/2026.
@@ -20,7 +21,7 @@
 | Statut | Nombre |
 |---|---|
 | Ouvertes | 0 |
-| En cours | 4 |
+| En cours | 6 |
 | Traitées | 17 |
 | Retenues pour les prochains projets | 3 |
 
@@ -86,6 +87,8 @@ Points positifs relevés : le projet est clair ; le MVP est bien décrit et la r
 | # | Remarque | Statut | Réponse |
 |---|---|---|---|
 | 17/12-1 | Régler l'heure de démonstration autrement que par un décalage écrit dans la configuration du serveur, par exemple « changer l'heure avec le fuseau horaire plutôt qu'un décalage ». | En cours | Spec #165 : écran G2, réglable depuis un téléphone quand la configuration active la démonstration ; ADR-0005, doc technique § 3.8, cadrage § 6.3. Le fuseau n'est pas passé en réglage : les fuseaux avancent par heures entières, l'heure obtenue dépendrait donc de la minute réelle (« 23 h 59 » ne tomberait juste qu'une minute par heure) ; ADR-0005, options écartées. |
+| 17/12-2 | Pas de vision globale du projet : expliquer simplement les éléments de l'application, « comme si on devait le vendre à un fournisseur » ; un document récapitulatif et synoptique, qui serve de point d'aiguillage vers chaque type de documentation. | En cours | Vue d'ensemble (#174) et README en point d'aiguillage (#175) ; lié à 07-3. |
+| 17/12-3 | Côté gestion de projet, pas de plan de marche : on ne voit ni ce qui est fait ni ce qui reste à faire. | En cours | Cadrage V2.22, § 11 et § 12 (#172) ; plan de marche dans `etat-avancement.md` (#173). |
 
 ## Questions de jury anticipées
 
