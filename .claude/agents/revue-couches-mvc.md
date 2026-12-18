@@ -17,7 +17,7 @@ L'appelant te donne : le numéro du ticket, le résultat de `bash scripts/verifi
    - **Couches** : aucune règle du jeu ni SQL dans un contrôleur ou une vue ; SQL uniquement dans les dépôts, en requêtes préparées ; un contrôleur lit la requête, appelle un service, puis redirige ou rend ; la couche modèle ne connaît ni écrans ni adresses.
    - **Un écran, un contrôleur, une vue** ; pas de classe mère, de conteneur d'injection ni d'abstraction « au cas où » (simplicité vérifiable, ADR-0001).
    - **Échappement** : tout texte libre passe par la fonction d'échappement unique dans les vues.
-   - **Commentaires** : ligne d'en-tête présente et exacte (rôle, écran, lot, périmètre) ; commentaires du *pourquoi*, jamais du *quoi* ; fichiers annotés étape par étape (`public/index.php`, `noyau/Routeur.php`, écran A3 `ConnexionControleur`, sa vue, `CompteService`) non allégés.
+   - **Commentaires** : ligne d'en-tête présente et exacte (rôle, écran, lot, périmètre) ; commentaires du *pourquoi*, jamais du *quoi* ; fichiers annotés étape par étape (`app/public/index.php`, `app/noyau/Routeur.php`, écran A3 `ConnexionControleur`, sa vue, `CompteService`) non allégés.
    - **Nommage** : français sans accent, suffixes `Controleur`, `Depot`, `Service`, vocabulaire de `GLOSSARY.md` (`Joueur`, `Duo`, `Tirage`, `Mission`), états en énumérations PHP, jamais en chaînes libres.
    - **HTML** sémantique et classes BEM françaises.
    - **Heure** : `$maintenant` reçu en paramètre, aucune lecture d'horloge ailleurs que dans `index.php`.

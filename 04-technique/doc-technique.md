@@ -502,7 +502,7 @@ Piège de WAMP : le cache d'opcodes d'Apache (`opcache.revalidate_freq=2`) ne re
 - **Outil** : PHPUnit, sous forme d'archive `phpunit.phar` téléchargée une fois et rangée **hors du dépôt**, sans Composer. Version 11, compatible avec PHP 8.2 (11.5.57 vérifiée le 15/10). `phpunit.xml`, à la racine, charge l'amorce des tests. Accord de l'enseignant : courriel du 12/10.
 - **Périmètre** : la couche modèle (entités, dépôts, services). Les contrôleurs et les vues ne sont pas testés automatiquement : leur vérification passe par la recette (§ 6.6).
 - **Où** : sur la base locale de chacun (§ 6.3), et en CI sur une base MySQL éphémère à chaque pull request (job `tests` de `.github/workflows/verifications.yml`). Le dossier `tests/` est versionné mais jamais déployé sur Azrael ; l'enseignant le consulte dans le dépôt GitHub, auquel il a accès (confirmé le 14/10).
-- **Lancement** : `bash scripts/tester.sh` depuis la racine du dépôt. Le script compare les noms des constantes de `config.php` (dossier principal) à ceux de `config.exemple.php`, sans afficher de valeur, et avertit de chaque écart dans un sens ou dans l'autre ; il copie `config.php` depuis le dossier principal si un worktree n'en a pas, lit le chemin du phar dans la variable `PHPUNIT_PHAR` (ou une commande `phpunit` du PATH), démarre au besoin le service MySQL de WAMP, donne à un worktree sa propre base (§ 6.3), lance PHPUnit, puis recharge la base (jeu de démonstration compris). Équivalent à la main : `php chemin/vers/phpunit.phar tests/`.
+- **Lancement** : `bash scripts/tester.sh` depuis la racine du dépôt. Le script compare les noms des constantes de `config.php` (dossier principal) à ceux de `config.exemple.php`, sans afficher de valeur, et avertit de chaque écart dans un sens ou dans l'autre ; il copie `config.php` depuis le dossier principal si un worktree n'en a pas, cherche le phar dans la variable `PHPUNIT_PHAR`, sinon à `~/outils/phpunit.phar`, sinon une commande `phpunit` du PATH, démarre au besoin le service MySQL de WAMP, donne à un worktree sa propre base (§ 6.3), lance PHPUnit, puis recharge la base (jeu de démonstration compris). Équivalent à la main : `php chemin/vers/phpunit.phar tests/`.
 - **État de départ** : le fichier d'amorce des tests réinitialise la base (mêmes fichiers, mêmes garde-fous qu'au § 6.3), puis chaque classe de test repart d'une base réinitialisée.
 - **L'heure** : chaque test passe aux services le `$maintenant` de son choix (§ 3.8).
 - **Nommage** : un test cite l'écran et le parcours couverts (`AGENTS.md`).
@@ -554,9 +554,6 @@ Outillage d'aide au développement :
 |---|---|---|
 | Ponytail (plugin) | Pousse vers le changement le plus petit, sans toucher aux couches MVC ; audit (`/ponytail-audit`) et registre des raccourcis (`/ponytail-debt TODO(simplif)`) | proposé à l'ouverture du projet (`.claude/settings.json`) |
 | claude-code-setup (plugin) | Recommandations de configuration de Claude Code, appliquées seulement après accord | idem |
-| Graphify (CLI Python) | Graphe local du code (analyse syntaxique, aucun envoi à un LLM ni au cloud) | `winget install --id=astral-sh.uv -e`, puis `uv tool install graphifyy` |
-
-Graphe : `graphify extract . --code-only` (résultat dans `graphify-out/`, non versionné).
 
 ---
 
