@@ -59,7 +59,7 @@ Détail des contraintes : cadrage § 3.
 - **MVC à contrôleur frontal, rendu côté serveur** — un point d'entrée unique, un contrôleur et une vue par écran de l'inventaire ; le JavaScript n'ajoute que du confort (§ 4.3).
 - **Aucune étape de construction** — le dossier `app/` est déployable par simple copie.
 - **Aucune API** — pas d'échange JSON en lot 1 ; les formulaires postent puis redirigent (motif POST / redirection / GET).
-- **Français dans le code** — fichiers, fonctions, tables et colonnes en français sans accent, conformément à la convention du `README.md`.
+- **Français dans le code** — fichiers, fonctions, tables et colonnes en français sans accent, conformément à la convention de nommage (§ 6.2).
 - **Une transaction par écriture métier** — toute écriture touchant les points de vie ou une mission s'exécute dans une transaction avec verrou (§ 3.2).
 
 ---
@@ -434,6 +434,15 @@ Non développé. Pistes en § 7, à reprendre en recul réflexif.
 - Point de synchronisation hebdomadaire maintenu.
 - Jamais de configuration ni de vidage de base dans le dépôt.
 
+**Nommage des fichiers et des documents** :
+
+- Noms de fichiers en minuscules, mots séparés par des tirets, **sans accent ni espace** (les accents cassent l'encodage entre systèmes ; ils restent obligatoires dans le contenu des documents).
+- Contenu en français. Exceptions tolérées : termes métier sans équivalent (`lean-canvas`, `lo-fi`).
+- Numérotation des dossiers (`01-`, `02-`…) pour forcer l'ordre de lecture. `00-` est réservé à la vue d'ensemble, lue en premier, et aux dossiers locaux non versionnés ; `99-` aux archives.
+- Les fichiers `.json` sont les fichiers de travail générés par l'outil de conception (proto-personas, parcours utilisateur, Lean Canvas) ; les `.md` du même nom en sont la version lisible. Les deux se modifient ensemble.
+- Pas de date dans le nom des documents vivants : git en assure le suivi. Date obligatoire en préfixe `AAAA-MM-JJ_` dès qu'un fichier part dans `99-archives/`.
+- Version suffixée `-vNN` uniquement sur un document figé. Jamais `final`, `final2`, `vraiment-final`.
+
 ### 6.3 Bases de données : méthode
 
 #### Principe
@@ -528,6 +537,26 @@ Complète les critères de succès du cadrage § 14, qui restent la référence.
 - [ ] Le parcours complet se fait au clavier, avec focus visible. _(non vérifié à la clôture du lot 1 : à faire avec les feuilles de style, encore en cours, et l'audit d'accessibilité d'avant le gel, cadrage § 12)_
 - [x] L'application reste utilisable avec JavaScript désactivé. _(parcours 1 et 2 complets vus à la clôture du lot 1, voir la note de la spec #122)_
 - [ ] Avant le gel (mi-mars 2027) : audit d'accessibilité, captures sur appareil réel, vidéo du parcours, export du code et sauvegarde de la base. _(cadrage § 12)_
+
+### 6.7 Poste de développement
+
+| Outil | Rôle | Installation |
+|---|---|---|
+| WAMP, PHP 8.2, MySQL | Faire tourner l'application et `sql/reinitialiser.php` | `bash scripts/installer-wamp.sh` dans Git Bash (§ 6.3) |
+| GitHub CLI (`gh`) | Tickets et PR depuis le terminal | `winget install --id GitHub.cli`, puis `gh auth login` |
+| Garde-fous | Refus des commits attribués à un outil d'IA | `git config core.hooksPath .githooks`, une fois par clone |
+
+Vérifications mécaniques du code, aussi lancées par la CI à chaque PR : `bash scripts/verifier.sh`. Après une installation, relancer VS Code pour qu'il voie le nouveau PATH.
+
+Outillage d'aide au développement :
+
+| Outil | Rôle | Installation |
+|---|---|---|
+| Ponytail (plugin) | Pousse vers le changement le plus petit, sans toucher aux couches MVC ; audit (`/ponytail-audit`) et registre des raccourcis (`/ponytail-debt TODO(simplif)`) | proposé à l'ouverture du projet (`.claude/settings.json`) |
+| claude-code-setup (plugin) | Recommandations de configuration de Claude Code, appliquées seulement après accord | idem |
+| Graphify (CLI Python) | Graphe local du code (analyse syntaxique, aucun envoi à un LLM ni au cloud) | `winget install --id=astral-sh.uv -e`, puis `uv tool install graphifyy` |
+
+Graphe : `graphify extract . --code-only` (résultat dans `graphify-out/`, non versionné).
 
 ---
 

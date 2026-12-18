@@ -3,7 +3,8 @@
 > Toutes les remarques reçues de l'encadrant (Yannis Delmas) et, à terme, du jury : par courriel, en cours ou en soutenance. Chaque remarque est datée, rattachée à sa source et suivie jusqu'à sa résolution.
 > Ce document ne fixe aucune règle : une remarque qui change une règle est d'abord reportée dans le cadrage, puis marquée « traitée » ici avec le renvoi.
 >
-> **Version 1.4 — 18 décembre 2026.** Retours de l'encadrant du 17/12 sur la vision globale et le pilotage (17/12-2, 17/12-3).
+> **Version 1.5 — 18 décembre 2026.** Remarques 17/12-2 et 17/12-3 traitées (vue d'ensemble, plan de marche, README en point d'aiguillage) ; 07-3 traitée par la vue d'ensemble.
+> Version 1.4 du 18 décembre 2026 : retours de l'encadrant du 17/12 sur la vision globale et le pilotage (17/12-2, 17/12-3).
 > Version 1.3 du 17 décembre 2026 : retours de l'encadrant du 17/12 sur l'horloge de démonstration.
 > Version 1.2 du 1er décembre 2026 : décision du 01/12 sur la refonte graphique.
 > Version 1.1 du 14 octobre 2026 : réponses du cours du 14/10 ; remarques 07-2 à 07-4 retenues pour les prochains projets.
@@ -21,11 +22,11 @@
 | Statut | Nombre |
 |---|---|
 | Ouvertes | 0 |
-| En cours | 6 |
-| Traitées | 17 |
-| Retenues pour les prochains projets | 3 |
+| En cours | 4 |
+| Traitées | 20 |
+| Retenues pour les prochains projets | 2 |
 
-Aucune remarque n'est bloquante. Les trois remarques du 07/10 sur les maquettes (07-2, 07-3, 07-4) sont retenues comme enseignements pour les prochains projets, sans être intégrées à celui-ci (décision du binôme du 14/10).
+Aucune remarque n'est bloquante. Deux remarques du 07/10 sur les maquettes (07-2, 07-4) sont retenues comme enseignements pour les prochains projets, sans être intégrées à celui-ci (décision du binôme du 14/10) ; la troisième, 07-3, est traitée le 18/12 par la vue d'ensemble.
 
 ## Courriel du 17/09/2026 — maquettes de zonage
 
@@ -51,7 +52,7 @@ Points positifs relevés : le projet est clair ; le MVP est bien décrit et la r
 |---|---|---|---|
 | 07-1 | (Oral) Architecture MVC attendue, « pensée entité et vue ». | Traitée | ADR-0001 ; doc technique V1.1 puis V1.2, § 2. |
 | 07-2 | Schéma de navigation pas toujours clair (plusieurs sorties de F1) ; le relier au scénario d'utilisation, en langage d'organigramme (Mermaid possible). | Retenue | Décision du binôme (14/10) : non intégrée au projet, retenue pour les prochains. Enseignement : relier chaque sortie d'écran à une étape du scénario, et la tracer en organigramme. |
-| 07-3 | Maquettes lisibles dans l'ensemble, mais pas de vision synoptique. | Retenue | Décision du binôme (14/10) : non intégrée au projet, retenue pour les prochains. Enseignement : prévoir dès le départ une planche d'ensemble des écrans. |
+| 07-3 | Maquettes lisibles dans l'ensemble, mais pas de vision synoptique. | Traitée | Retenue le 14/10 pour les prochains projets, puis traitée le 18/12 avec 17/12-2 : [vue d'ensemble](../00-vue-ensemble.md) § 3, parcours principal avec les codes d'écran (#174). Enseignement gardé : prévoir dès le départ une planche d'ensemble des écrans. |
 | 07-4 | Statut des maquettes un peu intermédiaire entre maquette fonctionnelle et maquette graphique. | Retenue | Décision du binôme (14/10) : non intégrée au projet, retenue pour les prochains. Enseignement : annoncer le statut d'une maquette (fonctionnelle ou graphique) et s'y tenir. |
 | 07-5 | Ajouter les codes d'écran dans la répartition en lots. | Traitée | Doc fonctionnelle V1.1, § Lots ; doc technique § 5 (PR #1). |
 | 07-6 | Le lot 1 est accessible ; reste à voir comment effectuer ou simuler la gestion du temps. | Traitée | Doc technique V1.2, § 3.8 (horloge unique, décalage de démonstration réglé côté serveur) ; doc fonctionnelle § Lots (PR #1). Le courriel mentionne « une utilisation de SAI » [à vérifier : sens du sigle]. |
@@ -87,8 +88,8 @@ Points positifs relevés : le projet est clair ; le MVP est bien décrit et la r
 | # | Remarque | Statut | Réponse |
 |---|---|---|---|
 | 17/12-1 | Régler l'heure de démonstration autrement que par un décalage écrit dans la configuration du serveur, par exemple « changer l'heure avec le fuseau horaire plutôt qu'un décalage ». | En cours | Spec #165 : écran G2, réglable depuis un téléphone quand la configuration active la démonstration ; ADR-0005, doc technique § 3.8, cadrage § 6.3. Le fuseau n'est pas passé en réglage : les fuseaux avancent par heures entières, l'heure obtenue dépendrait donc de la minute réelle (« 23 h 59 » ne tomberait juste qu'une minute par heure) ; ADR-0005, options écartées. |
-| 17/12-2 | Pas de vision globale du projet : expliquer simplement les éléments de l'application, « comme si on devait le vendre à un fournisseur » ; un document récapitulatif et synoptique, qui serve de point d'aiguillage vers chaque type de documentation. | En cours | Vue d'ensemble (#174) et README en point d'aiguillage (#175) ; lié à 07-3. |
-| 17/12-3 | Côté gestion de projet, pas de plan de marche : on ne voit ni ce qui est fait ni ce qui reste à faire. | En cours | Cadrage V2.22, § 11 et § 12 (#172) ; plan de marche dans `etat-avancement.md` (#173). |
+| 17/12-2 | Pas de vision globale du projet : expliquer simplement les éléments de l'application, « comme si on devait le vendre à un fournisseur » ; un document récapitulatif et synoptique, qui serve de point d'aiguillage vers chaque type de documentation. | Traitée | [Vue d'ensemble](../00-vue-ensemble.md) (#174) et [README](../README.md) en point d'aiguillage, classé par besoin (#175) ; traite aussi 07-3. |
+| 17/12-3 | Côté gestion de projet, pas de plan de marche : on ne voit ni ce qui est fait ni ce qui reste à faire. | Traitée | Cadrage V2.22, § 11 et § 12 (#172) ; [plan de marche](etat-avancement.md) (#173). |
 
 ## Questions de jury anticipées
 
