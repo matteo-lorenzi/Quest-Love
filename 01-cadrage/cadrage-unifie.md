@@ -558,7 +558,7 @@ Le **lot 2 est une variable d'ajustement** : le lot 1 étant terminé (27/11), i
 
 ### De décembre 2026 à mars 2027
 
-Découpage par mois (décision du 18/12) : sur trois mois, un découpage par semaine se périmerait trop vite. L'état réel, lot par lot, sera tenu dans [`etat-avancement.md`](etat-avancement.md) (#173), qui ne fixera aucune date et renverra ici.
+Découpage par mois (décision du 18/12) : sur trois mois, un découpage par semaine se périmerait trop vite. L'état réel, lot par lot, est tenu dans [`etat-avancement.md`](etat-avancement.md) (plan de marche), qui ne fixe aucune date et renvoie ici.
 
 | Période | Travail | Jalon |
 |---|---|---|

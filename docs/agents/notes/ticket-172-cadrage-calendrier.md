@@ -7,6 +7,6 @@ Piste documentation et pilotage (hors lot), retours de l'encadrant du 17/12 (rem
 - Le calendrier S1–S12 du § 12 est gardé pour l'historique ; seule la ligne S13 change. La suite est découpée par mois, pas par semaine (décision du 18/12).
 - Validation du schéma : jamais tenue en S8 (README « à faire »), replanifiée en janvier 2027 au § 12. La règle « évolution après validation → lot 4 » renvoie désormais au § 12.
 - `remarques-jury.md` v1.4 : 17/12-2 et 17/12-3 ajoutées « en cours » ; #175 les passe à « traitée » avec 07-3 et recompte la synthèse.
-- Laissé à #173 : `etat-avancement.md` est encore daté du 07/12, annonce la gamification abandonnée et ne renvoie pas au § 12 ; le § 12 en parle au futur (« sera tenu »).
+- Laissé à #173, traité par lui : `etat-avancement.md` refondu, le § 12 en parle au présent.
 - Pour #173 : le plan de marche ne fixe aucune date et renvoie au tableau « De décembre 2026 à mars 2027 ». La feuille de route du README garde des jalons provisoires (« Mi-mars 2027 », « Fin mars 2027 ») qui disparaissent avec elle.
 - Ouvert : date exacte du rendu et de la soutenance en mars, à confirmer avec l'encadrant ; elle s'écrit dans le cadrage § 12 seulement.
