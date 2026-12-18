@@ -15,6 +15,18 @@ if ! cle_presente "$principal/app/config/config.php"; then
     echo "ÉCHEC : CLE_SECRETE_TENTATIVES absente ou vide dans $principal/app/config/config.php. La recopier de config.exemple.php avec une valeur tirée par : php -r \"echo bin2hex(random_bytes(32)), PHP_EOL;\"" >&2
     exit 1
 fi
+# Constantes de config.php et de config.exemple.php comparées par leur nom, jamais par leur valeur (rétro du lot Retouches) :
+# une constante ajoutée à l'exemple et oubliée dans config.php (ou retirée de l'exemple et restée dans config.php, comme HORLOGE_DECALAGE) passait inaperçue.
+# Simple avertissement. comm en ordre d'octets (LC_ALL=C), celui du sort() de PHP. Chaque fichier se charge dans son propre processus php : les deux définissent les mêmes noms, une seconde définition échouerait.
+noms_constantes() { php -r 'require $argv[1]; $noms = array_keys(get_defined_constants(true)["user"] ?? []); sort($noms); echo implode("\n", $noms), "\n";' "$1"; }
+noms_config=$(noms_constantes "$principal/app/config/config.php")
+noms_exemple=$(noms_constantes app/config/config.exemple.php)
+for nom in $(LC_ALL=C comm -23 <(printf '%s\n' "$noms_exemple") <(printf '%s\n' "$noms_config")); do
+    echo "ATTENTION : $nom figure dans config.exemple.php mais pas dans $principal/app/config/config.php. L'y recopier (valeur à adapter)." >&2
+done
+for nom in $(LC_ALL=C comm -13 <(printf '%s\n' "$noms_exemple") <(printf '%s\n' "$noms_config")); do
+    echo "ATTENTION : $nom figure dans $principal/app/config/config.php mais plus dans config.exemple.php. La retirer de config.php si plus rien ne la lit." >&2
+done
 if [ "$(git rev-parse --show-toplevel)" != "$principal" ]; then
     # Copie absente, ou antérieure à la clé : on reprend celle du dossier principal.
     if [ ! -f app/config/config.php ] || ! cle_presente app/config/config.php; then

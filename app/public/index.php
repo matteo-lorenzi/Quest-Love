@@ -14,6 +14,7 @@ $maintenant = new DateTimeImmutable('now');
 // Deux sources, la première l'emporte :
 // - HORLOGE_SERVEUR_LOCAL, posée par scripts/servir.sh pour la recette et la vérification d'un écran en local, jamais présente sur Azrael ;
 // - l'écart enregistré en base (G2), lu seulement si config.php active la démonstration. Absente d'un config.php antérieur, la constante vaut désactivée.
+//   En local, scripts/servir.sh --demo l'active pour son seul serveur par HORLOGE_DEMONSTRATION_LOCALE, sans toucher à config.php.
 // Le pied de page signale alors l'heure simulée, pour qu'une démonstration ne soit jamais confondue avec l'heure réelle.
 // $demonstration ouvre G2 au routeur : seulement quand l'écart en base fait l'heure du jeu, jamais sous le réglage local, qui l'ignore.
 // $reelle garde l'heure réelle de cette même lecture : l'inactivité de la session se mesure en heure réelle (routeur, étape 2) et G2 règle l'écart à partir d'elle.
@@ -23,7 +24,7 @@ if (defined('HORLOGE_SERVEUR_LOCAL')) {
     $maintenant = $maintenant->modify(HORLOGE_SERVEUR_LOCAL)
         ?: throw new RuntimeException('HORLOGE_SERVEUR_LOCAL invalide (scripts/servir.sh --decalage).');
     Vue::signalerHeureSimulee($maintenant);
-} elseif (defined('HORLOGE_DEMONSTRATION') && HORLOGE_DEMONSTRATION === true) {
+} elseif (defined('HORLOGE_DEMONSTRATION_LOCALE') || (defined('HORLOGE_DEMONSTRATION') && HORLOGE_DEMONSTRATION === true)) {
     $maintenant = HorlogeDemonstrationService::construire($pdo)->heureDuJeu($maintenant);
     $demonstration = true;
     Vue::signalerHeureSimulee($maintenant, true);

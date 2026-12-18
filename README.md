@@ -218,7 +218,7 @@ Dans Git Bash, à la racine du dépôt :
 4. Ouvrir cette adresse et se connecter avec un compte de démonstration, par exemple `lea` (duo formé, mène à l'accueil). Mot de passe commun : `Quest-Love-demo-2026!`. Les autres comptes et leur rôle : commentaires de `sql/demonstration.sql`.
 5. `bash scripts/servir.sh arret` pour arrêter le serveur.
 
-Autre moment de la journée : `bash scripts/servir.sh --decalage '+14 hours'`. Si `php` est introuvable, préfixer le PATH : `export PATH="/c/wamp64/bin/php/php8.2.36:$PATH"`. Procédure de vérification d'un écran : [`docs/agents/verifier-un-ecran.md`](docs/agents/verifier-un-ecran.md).
+Autre moment de la journée : `bash scripts/servir.sh --decalage '+14 hours'`. Horloge de démonstration (G2) sans toucher à `config.php` : `bash scripts/servir.sh --demo`. Si `php` est introuvable, préfixer le PATH : `export PATH="/c/wamp64/bin/php/php8.2.36:$PATH"`. Procédure de vérification d'un écran : [`docs/agents/verifier-un-ecran.md`](docs/agents/verifier-un-ecran.md).
 
 ## Convention de nommage
 

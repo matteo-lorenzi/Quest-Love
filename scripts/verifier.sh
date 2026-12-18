@@ -122,5 +122,10 @@ for autre in base composants; do
         && signaler "ecrans.css plus gros que $autre.css (§ 4.5) : extraire le style répété en composant"
 done
 
+# 17. Requêtes préparées sans exception dans les dépôts (§ 2.4), même sans paramètre : ->query( y est refusé, prepare puis execute à la place.
+#     Une requête d'abord écrite sans paramètre en gagne souvent un, et la concaténation suit (rétro du lot Retouches, DefiDepot::tous).
+directes=$(grep -nF -- '->query(' $(printf '%s\n' "${fichiers[@]}" | grep '^app/modeles/depots/.*\.php$') /dev/null)
+[ -n "$directes" ] && signaler "->query( dans un dépôt (requêtes préparées sans exception, § 2.4) :"$'\n'"$directes"
+
 [ "$echec" -eq 0 ] && echo "Vérifications : tout est conforme."
 exit "$echec"
