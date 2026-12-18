@@ -156,6 +156,10 @@ _Éviter_ : punition, sanction
 Lot intercalé entre le lot 1 et le lot 2 qui donne à l'application son style définitif. Deux phases : la phase Figma (trames, direction graphique, pistes, design system validé), puis la phase CSS (report dans l'application).
 _Éviter_ : lot A, lot B (« A » et « B » nomment déjà un périmètre et les colonnes de l'accueil), habillage, relooking
 
+**Retouches** :
+Lot intercalé entre la refonte graphique et le lot 2 qui corrige et améliore le lot 1 d'après les retours de l'encadrant et de l'usage, avant d'ajouter la gamification. Ne contient que des changements du produit ; la documentation et le pilotage du projet n'en font pas partie.
+_Éviter_ : mise au point, rodage, consolidation, améliorations, lot 1 bis
+
 **Section** :
 Bloc d'un écran qui remplit un seul rôle : présenter le jeu, montrer le duo face à face, confirmer une action. Un même type de section peut servir sur plusieurs écrans.
 _Éviter_ : zone (réservé au zonage), bloc, composant (désigne la réalisation d'une section dans Figma ou dans le code)

@@ -59,6 +59,7 @@ Tous les états de C1 : \`entete-ecran\`, \`socle-c1\`, \`zone-action\`, \`navig
 | F2 | Dissolution du duo (écran dédié, retour à l'écran d'origine) | \`entete-ecran\`, \`bloc-evenement\` | 1 | ✅ |
 | F3 | Suppression de compte (écran dédié, sans mot de passe) | \`entete-ecran\`, \`bloc-evenement\` | 1 | ✅ |
 | G1 | Écrans d'erreur (page introuvable ; variante : erreur serveur ou action impossible, ex-G2) | \`bloc-evenement\` | 1 | ✅ |
+| G2 | Horloge de démonstration (heure simulée, trois boutons « 11 h 59 », « 23 h 59 », « Lendemain 9 h », confirmation « il est maintenant… » ; n'existe que démonstration active, atteinte par la mention du pied de page, sans barre basse) | \`entete-ecran\`, \`bloc-evenement\` | Retouches | ⬜ |
 
 ## Bande 05 — Lot 2 · gamification
 

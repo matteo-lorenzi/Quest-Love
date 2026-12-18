@@ -28,11 +28,11 @@ port_libre() { ! (exec 3<> "/dev/tcp/127.0.0.1/$1") 2> /dev/null; }
 port=8765
 until port_libre "$port"; do port=$((port + 1)); done
 
-# --decalage : horloge décalée pour ce seul serveur (doc technique § 3.8), par exemple '+14 hours' pour voir l'après-midi, sans écrire dans config.php.
-# La constante est définie avant config.php ; sa redéfinition n'émet qu'un avertissement, envoyé sur la sortie d'erreur et non dans la page.
+# --decalage : horloge réglée pour ce seul serveur (doc technique § 3.8), par exemple '+14 hours' pour voir l'après-midi ou '09:00' pour une heure fixe, sans écrire dans config.php.
+# La constante HORLOGE_SERVEUR_LOCAL, posée avant config.php, n'existe que sur ce serveur local (jamais sur Azrael) et prime sur l'écart en base de la démonstration.
 options=()
 if [ "${1:-}" = "--decalage" ]; then
-    php -r 'file_put_contents($argv[1], "<?php const HORLOGE_DECALAGE = " . var_export($argv[2], true) . ";\n");' "$horloge" "${2:?Usage : bash scripts/servir.sh --decalage '+14 hours'}" || exit 1
+    php -r 'file_put_contents($argv[1], "<?php const HORLOGE_SERVEUR_LOCAL = " . var_export($argv[2], true) . ";\n");' "$horloge" "${2:?Usage : bash scripts/servir.sh --decalage '+14 hours'}" || exit 1
     options=(-d "auto_prepend_file=$(pwd -W 2> /dev/null || pwd)/$horloge" -d display_errors=stderr)
 fi
 

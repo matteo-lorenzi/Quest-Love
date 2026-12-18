@@ -30,14 +30,14 @@ Notes des implémenteurs des tickets de la spec #59, sur la branche d'intégrati
 - `EtatAccueil::JourneeBlancheSansChoix` : branche « deux oui » de `etatAccueil`, après le test de l'état 5 : passé 12 h sans révélation, pour les deux joueurs (l'heure seule décide, pas le statut `annule`). `ATirer` n'existe plus après 12 h.
 - C2 : `TirageControleur` montre `MIDI_PASSE` sur `JourneeBlancheSansChoix` (plus sur `ATirer`). Limite : celui qui avait choisi et rouvre C2 après 12 h lit ce message au lieu d'être renvoyé à l'accueil.
 - Socle C1 : variante sans action, texte `[TEXTE À RÉDIGER : …]`.
-- Démonstration : duo 8, Jade (112) et Owen (113), mission de Jade non révélée ; la variante se constate après 12 h (ou avec `HORLOGE_DECALAGE`), quand le rattrapage l'annule. Ana et Noé (duo 6) basculent aussi.
+- Démonstration : duo 8, Jade (112) et Owen (113), mission de Jade non révélée ; la variante se constate après 12 h (ou avec une heure de démonstration, `servir.sh --decalage` en local), quand le rattrapage l'annule. Ana et Noé (duo 6) basculent aussi.
 - Aucun événement empilé pour l'annulation (doc technique § 3.2) : seul C1 l'affiche.
 
 ## Revue de la spec #59
 
 - Verrou : `JoueurDepot::verrouillerAvecPartenaire(id)` lit le partenaire sans verrou, verrouille les deux lignes triées en une requête, puis rend `null` si un `duo_id` a changé entre-temps. `RattrapageService::rattraper` abandonne alors (`[]`, la requête suivante rejoue) et `AppairageService::dissoudre` rend faux. À réutiliser pour toute opération qui verrouille le duo (expiration #61, validation) : ne jamais verrouiller le joueur seul puis les deux.
 - `AppairageService::terminerOnboarding` passe aussi par `verrouillerAvecPartenaire` (#88). `scripts/verifier.sh` refuse désormais un joueur verrouillé seul dans un service.
-- Démonstration : elle passe par le code réel. Un état difficile à obtenir s'obtient par l'heure (`HORLOGE_DECALAGE`) ou par des lignes que le rattrapage fera évoluer, jamais par une branche du modèle écrite pour les données de démonstration (constat de la revue, duo 8).
+- Démonstration : elle passe par le code réel. Un état difficile à obtenir s'obtient par l'heure (`servir.sh --decalage`, horloge de démonstration) ou par des lignes que le rattrapage fera évoluer, jamais par une branche du modèle écrite pour les données de démonstration (constat de la revue, duo 8).
 - Aucun test de l'interblocage ni du duo changé : il faudrait deux connexions concurrentes.
 
 ## Pièges

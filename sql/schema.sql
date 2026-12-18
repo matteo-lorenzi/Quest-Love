@@ -4,6 +4,7 @@
 SET NAMES utf8mb4;
 
 -- Ordre : une table est supprimée avant celles qu'elle référence et créée après elles.
+DROP TABLE IF EXISTS horloge_demonstration;
 DROP TABLE IF EXISTS mission;
 DROP TABLE IF EXISTS tirage_proposition;
 DROP TABLE IF EXISTS tirage;
@@ -137,4 +138,16 @@ CREATE TABLE mission (
   CONSTRAINT fk_mission_proposition FOREIGN KEY (tirage_id, defi_id) REFERENCES tirage_proposition (tirage_id, defi_id) ON DELETE CASCADE,
   CONSTRAINT fk_mission_emetteur FOREIGN KEY (emetteur_id) REFERENCES joueur (id),
   CONSTRAINT fk_mission_destinataire FOREIGN KEY (destinataire_id) REFERENCES joueur (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Horloge de démonstration (spec #165, G2) : l'écart entre l'heure du jeu et l'heure réelle, lu seulement quand la configuration active la démonstration (doc technique § 3.8).
+-- Aucune clé vers les autres tables : l'écart vaut pour tout le serveur, les deux téléphones d'un duo voient la même heure.
+CREATE TABLE horloge_demonstration (
+  -- Toujours 1 : la clé primaire et la contrainte gardent une ligne au plus.
+  id TINYINT UNSIGNED NOT NULL PRIMARY KEY,
+  -- Secondes ajoutées à l'heure réelle ; l'heure simulée avance donc avec elle.
+  ecart_secondes INT NOT NULL,
+  -- Heure réelle (et non simulée) du dernier réglage.
+  date_reglage DATETIME NOT NULL,
+  CONSTRAINT ck_horloge_demonstration_une_ligne CHECK (id = 1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

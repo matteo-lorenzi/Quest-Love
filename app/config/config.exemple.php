@@ -17,6 +17,6 @@ const BDD_MOT_DE_PASSE = /*secret(*/''/*)*/;
 // La changer remet à zéro les compteurs en cours, sans autre effet.
 const CLE_SECRETE_TENTATIVES = /*secret(*/''/*)*/;
 
-// Décalage de démonstration appliqué à l'horloge par index.php, par exemple '+11 hours 55 minutes' (doc technique § 3.8).
-// Vide en fonctionnement normal.
-const HORLOGE_DECALAGE = '';
+// Horloge de démonstration (doc technique § 3.8) : true le temps d'une soutenance, l'heure du jeu prend alors l'écart enregistré en base.
+// false en fonctionnement normal : l'heure du jeu est l'heure réelle, l'écart en base est ignoré (il y reste pour la démonstration suivante).
+const HORLOGE_DEMONSTRATION = false;

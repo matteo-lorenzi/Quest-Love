@@ -3,11 +3,25 @@
 
 class Vue
 {
+    // Heure du jeu quand elle n'est pas l'heure réelle (démonstration, § 3.8), posée par public/index.php ; null sinon.
+    private static ?DateTimeImmutable $heureSimulee = null;
+    // Vrai quand l'heure vient de la démonstration réglable par G2 : la mention du pied mène alors à G2. Faux pour le réglage local des scripts.
+    private static bool $horlogeReglable = false;
+
+    public static function signalerHeureSimulee(DateTimeImmutable $maintenant, bool $reglable = false): void
+    {
+        self::$heureSimulee = $maintenant;
+        self::$horlogeReglable = $reglable;
+    }
+
     public static function rendre(string $vue, string $titre, array $donnees = []): void
     {
         // Chaque vue dispose du jeton pour ses formulaires, sans appeler Securite elle-même.
         $jeton = Securite::jeton();
-        // EXTR_SKIP : une donnée ne peut pas écraser $vue, $titre ou $jeton.
+        // Le pied de page la lit pour la mention d'horloge de démonstration, en texte au format de G2.
+        $heureSimulee = self::$heureSimulee === null ? null : jourEtHeure(self::$heureSimulee);
+        $horlogeReglable = self::$horlogeReglable;
+        // EXTR_SKIP : une donnée ne peut pas écraser $vue, $titre, $jeton, $heureSimulee ou $horlogeReglable.
         extract($donnees, EXTR_SKIP);
         $dossier = dirname(__DIR__) . '/vues';
         // Tampon de sortie : une exception en plein rendu n'a rien envoyé, le gestionnaire d'amorce.php (ou le catch d'ErreurHttp de index.php) vide ce tampon et pose encore le code d'erreur.
@@ -47,6 +61,15 @@ function longueurMot(string $texte): int
 {
     $mots = preg_split('/[ \t\r\n]+|(?<=-)/u', $texte, -1, PREG_SPLIT_NO_EMPTY) ?: [$texte];
     return max(array_map('longueurVisible', $mots));
+}
+
+// Jour et heure en « jeudi 17/12 à 23 h 59 », en heure de Paris : le seul format de l'heure simulée, pour la mention du pied de page et G2 (§ 3.8).
+// Jours de la semaine par format('N'), du lundi (1) au dimanche (7) : il ne dépend pas de la langue du serveur.
+function jourEtHeure(DateTimeImmutable $heure): string
+{
+    $jours = [1 => 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+    $aParis = JourneeService::enHeureDeParis($heure);
+    return $jours[(int) $aParis->format('N')] . $aParis->format(' d/m à G \h i');
 }
 
 // Durée restante en « 2 h 05 » (C2, C3), à la minute supérieure : 30 s restantes ne s'affichent pas « 0 h 00 ». Même arrondi dans echeance.js.
