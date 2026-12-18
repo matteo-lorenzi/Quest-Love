@@ -12,7 +12,6 @@ Fin d'un ticket, lancée avant la revue de code pour que la doc soit à jour qua
 1. `bash scripts/verifier.sh` : doit finir par « tout est conforme » (environ 2 min : délai de 5 min pour la commande).
 2. `bash scripts/tester.sh` : tests de la couche modèle (prépare `config.php`, le phar et la base ; environ 1 min 15 s).
 3. Si le ticket touche un écran : le vérifier dans le navigateur, procédure dans `docs/agents/verifier-un-ecran.md`.
-4. Si `app/` a changé : `graphify update .` (analyse locale, jamais `/graphify .`).
 
 ## 2. Contraintes du projet
 

@@ -39,12 +39,6 @@ if [ "$(git rev-parse --show-toplevel)" != "$principal" ]; then
     sed -i "s/^const BDD_NOM = .*/const BDD_NOM = '$base';/" app/config/config.php
 fi
 
-# Le graphe graphify n'est pas versionné non plus : un worktree neuf reprend celui du dossier principal (graphify update . le remet à jour).
-if [ ! -d graphify-out ] && [ -d "$principal/graphify-out" ]; then
-    cp -r "$principal/graphify-out" graphify-out
-    echo "graphify-out copié depuis $principal"
-fi
-
 # Les skills et agents du projet sont lus dans le dossier principal, même depuis un worktree : s'il est en retard, /cloture-ticket est introuvable.
 # Simple avertissement, les tests tournent quand même.
 if [ "$(git rev-parse --show-toplevel)" != "$principal" ]; then
