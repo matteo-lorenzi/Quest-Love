@@ -9,7 +9,7 @@ Dépôt GitHub : https://github.com/matteo-lorenzi/Quest-Love · Application en 
 
 ## Prochaine action
 
-Écrire la vue d'ensemble du projet (#174), puis ramener le README à un point d'aiguillage (#175).
+Retouches : mettre en service l'horloge de démonstration sur Azrael et la répéter sur deux téléphones (#168).
 
 ## Vue par lot
 
@@ -18,7 +18,7 @@ Chaque case porte son statut en toutes lettres ; la couleur ne fait que le redou
 ```mermaid
 flowchart TB
   accTitle: État d'avancement de Quest & Love, lot par lot
-  accDescr: Les lots se suivent de haut en bas. Socle, lot 1 (17 écrans sur 17) et refonte graphique sont faits. Retouches est en cours, un ticket sur deux fait. Lot 2 est à faire, 10 écrans. Lot 3 est à faire, optionnel. Lot 4 n'est pas développé. À côté des lots, la piste documentation et pilotage est en cours, deux tickets sur quatre faits.
+  accDescr: Les lots se suivent de haut en bas. Socle, lot 1 (17 écrans sur 17) et refonte graphique sont faits. Retouches est en cours, un ticket sur deux fait. Lot 2 est à faire, 10 écrans. Lot 3 est à faire, optionnel. Lot 4 n'est pas développé. À côté des lots, la piste documentation et pilotage est faite, quatre tickets sur quatre.
 
   S["Socle<br/>FAIT"]:::fait
   L1["Lot 1 · Duo et défi du jour<br/>FAIT · 17 écrans sur 17"]:::fait
@@ -27,7 +27,7 @@ flowchart TB
   L2["Lot 2 · Gamification<br/>À FAIRE · 10 écrans"]:::afaire
   L3["Lot 3 · Confort<br/>À FAIRE · optionnel"]:::afaire
   L4["Lot 4 · Perspectives<br/>NON DÉVELOPPÉ"]:::afaire
-  DP["Hors lot · Documentation et pilotage<br/>EN COURS · 2 tickets sur 4"]:::encours
+  DP["Hors lot · Documentation et pilotage<br/>FAIT · 4 tickets sur 4"]:::fait
 
   S --> L1 --> RG --> RT --> L2 --> L3 --> L4
 
@@ -45,7 +45,7 @@ flowchart TB
 | 2 — Gamification | À faire | — | C3+, D1+, D4, D5+, D6, D7, E1, E2, E3, E4 : contestation, gages, pénalité doublée, historique |
 | 3 — Confort | À faire, optionnel (cadrage § 11) : n'entre que si le lot 2 est fini (cadrage § 12) | — | Catégories, statistiques (F4), changement de mot de passe et de pseudo (F5, #103), avatars |
 | 4 — Perspectives | Non développé, documenté en recul réflexif | — | Défis personnalisés, preuve photo, courriel, web push, récupération de compte |
-| Hors lot — Documentation et pilotage | En cours | Cadrage : lot Retouches et calendrier jusqu'en mars 2027 (#172) ; plan de marche (#173) | Vue d'ensemble (#174), README en point d'aiguillage (#175) |
+| Hors lot — Documentation et pilotage | Fait | Cadrage : lot Retouches et calendrier jusqu'en mars 2027 (#172) ; plan de marche (#173) ; vue d'ensemble (#174) ; README en point d'aiguillage (#175) | — |
 
 ## Hors code
 
